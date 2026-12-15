@@ -1,0 +1,92 @@
+Title: The Code
+Intro: 米拉把纸条带给西奥和退休教师阿尔瓦雷斯太太——密码开始松动。
+
+The village school stood at the end of the main street: a long yellow building with a bell on the roof. It was closed for the summer. But the door of the library, in the same building, was open, and inside, at a table by the window, sat a boy with black hair and a green shirt. He was reading a book about engines.
+
+"You must be Erik's granddaughter," he said, without looking up. "I'm Theo. My father has the blue fishing boat, the Sea Queen."
+
+"I'm Mira," she said. "How did you know?"
+
+"Everyone knows," Theo said, and turned a page. "The whole village talked about you at the shop. The girl from the city with the sad grandfather." He closed the book. "Is it true he turned off the light himself?"
+
+Mira sat down across from him. "Why does everyone ask me that? I have been here two days."
+
+"Because it is the strangest thing that ever happened here," Theo said. "That light burned every night for forty years. My father says he would rather lose his right hand than let it go out. And then, one night last spring, old Erik climbed the tower, turned the key, and the light died. Just like that. No reason. No warning."
+
+"Last spring," Mira said slowly. That was around the time her mother died. She had never asked why her grandfather retired. No one had ever explained.
+
+She took the paper from her pocket and laid it on the table, folded small. "I found this," she said. "In the tower room behind his house. It was inside a bottle."
+
+Theo's eyes grew wide. He read the numbers first, moving his lips. Then the letters. Then he turned the paper over and read the sentence. He read it twice.
+
+"The light did not go out by accident," he said quietly.
+
+"What do the numbers mean?" Mira asked. "Seven, twelve, three, nineteen. I tried to read them as letters. Seven is G. Twelve is L. Three is C. Nineteen is S. But that gives nothing."
+
+"Wait," Theo said. "Some numbers are bigger than twenty-six. Look. Thirty-one. Forty-four. They cannot be letters."
+
+They sat in silence. Outside, a gull walked on the library steps.
+
+"Mrs. Alvarez will know," Theo said at last.
+
+"Who is Mrs. Alvarez?"
+
+"Our teacher. She taught at this school for thirty years. She taught my father, and his father. Now she is old, but she still reads every book in this library, twice. If anyone can break a code, it is her. She lives in the white house behind the church."
+
+The white house was small, with a red door and a wall of red roses. Mrs. Alvarez was a thin old woman with gray hair and sharp black eyes. She listened to Mira's story without moving. When Mira put the paper on the table, the old woman put on her glasses and read every word, slowly, as if the paper were a prayer.
+
+"Where did you find this?" she asked.
+
+"In the tower room. Behind my grandfather's house. In a bottle."
+
+"And Erik does not know?"
+
+"I think he knows it is there," Mira said. "But he has never opened the bottle. Or he has. I do not know."
+
+Mrs. Alvarez was quiet for a long moment. Then she said, "This is a substitution cipher. A simple one, from an old book of games. Each number stands for a letter of the alphabet. But which number stands for which letter? That is the question." She tapped the circle with three lines. "And this picture is the key."
+
+"The key?" Theo and Mira said together.
+
+"Look," Mrs. Alvarez said, and drew on a piece of paper. She wrote the alphabet in a circle, then drew three straight lines through it, crossing in the middle. "A wheel with three spokes. Now, if you begin at the top and read along each spoke, the letters fall into three groups. Count them."
+
+Mira counted. Nine letters. Nine. Eight.
+
+"Three groups," Mrs. Alvarez said. "The first group is your clue. These letters stand for the most common letters in English: E, T, A. Now, in the message, the most common number is..."
+
+"Seven," Theo said. "It appears eleven times."
+
+"Then seven is E," Mrs. Alvarez said. "And the next most common number is twelve, so twelve is T. The third is three, so three is A."
+
+They worked for two hours. The sun moved across the floor of the small room. The old woman brought them bread and honey and tea, and did not let them stop until every letter had a number.
+
+By four o'clock, the paper said:
+
+THE LIGHT SAW WHAT THE SEA TOOK. TELL NO ONE. THE TRUTH IS IN THE STAR.
+
+Mira read the words again and again. The sea took. Ships, she thought. The sea took ships. And the light saw. Her grandfather's light had watched something, long ago, on a night of storm.
+
+"The star," Theo said. "Do you think it means a real star? Or a ship? Ships have names."
+
+"A ship named Star," Mira said. Her heart began to beat faster. "Theo, do you know a ship that sank near the lighthouse?"
+
+Theo's face went white. "Everyone knows it," he whispered. "But nobody talks about it. The Northern Star. It went down in the great storm, forty years ago this autumn. All hands were lost. Thirty men. They found nothing. No bodies. No wood. Nothing."
+
+"Forty years ago," Mira said. "That is when my grandfather became the keeper."
+
+"Before that, the keeper was his brother," Mrs. Alvarez said quietly. "Your grandfather's younger brother. Thomas."
+
+The room was very quiet. Outside, the church clock struck five.
+
+"Thomas was the keeper on the night of the storm," the old woman said. "The ship signaled for help. The light was burning. But no boat went out. And in the morning, the sea gave back nothing. After that, Erik took the light. He never spoke of his brother again. Not once in forty years."
+
+Mira folded the paper with slow, careful hands. "The light did not go out by accident," she read. "The light saw what the sea took. Grandfather turned it off himself, last spring. The same spring my mother died."
+
+"She was his daughter," Theo said softly. "Your mother. Mira, she was Erik's daughter. He lost his brother, and then he lost her."
+
+Mira had never thought of it in that way. Her grandfather had not come to the city for the funeral. He had sent a short letter and a check, and stayed in his gray house by the sea. Her father had been angry for years. But now, sitting in the small white house with the smell of roses in the air, Mira began to understand: her grandfather was a man made of silence, a man who had turned off the light because the light had shown him something he could not forget.
+
+"We must find out what happened that night," she said. "The paper says the truth is in the star. The star is the ship. So the truth is in the story of the ship."
+
+"Then we must find someone who remembers," Theo said. "Someone who was there. Someone old."
+
+Mrs. Alvarez looked at them both for a long moment. "Tomorrow is market day," she said. "The whole village comes to the square. Old sailors. Old fishermen. Ask your questions there. But be careful, children. Some stories are better left in the dark."

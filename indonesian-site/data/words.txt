@@ -1,0 +1,497 @@
+saya|我|1|代
+aku|我（亲密/口语）|1|代
+kamu|你|1|代
+anda|您（礼貌）|1|代
+dia|他 / 她|1|代
+kita|咱们（含对方）|1|代
+kami|我们（不含对方）|1|代
+mereka|他们|1|代
+ini|这|1|代
+itu|那|1|代
+sini|这里|1|副
+situ|那里（中间距离）|1|副
+sana|那里（远）|1|副
+apa|什么|1|疑
+siapa|谁|1|疑
+mana|哪里 / 哪个|1|疑
+kapan|什么时候|1|疑
+kenapa|为什么|1|疑
+bagaimana|怎么样|1|疑
+berapa|多少|1|疑
+ya|是 / 对（语气）|1|助
+tidak|不（动词/形容词前）|1|副
+bukan|不是（名词前）|1|副
+belum|还没|1|副
+sudah|已经|1|副
+sedang|正在|1|副
+akan|将要|1|副
+pernah|曾经|1|副
+bisa|能 / 会|1|动
+dapat|能够|1|动
+harus|必须|1|动
+mau|想要|1|动
+ingin|想要（正式）|2|动
+perlu|需要|1|动
+boleh|可以（许可）|1|动
+jangan|别 / 不要|1|副
+ada|有 / 在|1|动
+adalah|是（等同）|2|动
+punya|有 / 拥有|1|动
+memiliki|拥有（正式）|3|动
+pergi|去|1|动
+datang|来|1|动
+pulang|回家 / 回去|1|动
+tinggal|住 / 留下|1|动
+makan|吃|1|动
+minum|喝|1|动
+tidur|睡觉|1|动
+bangun|起床 / 醒|1|动
+mandi|洗澡|2|动
+kerja|工作|1|名
+bekerja|工作（动词）|1|动
+belajar|学习|1|动
+ajar|教|2|动
+main|玩|1|动
+bicara|说话|1|动
+kata|话 / 词|2|名
+berkata|说道|2|动
+tanya|问|1|动
+jawab|回答|2|动
+dengar|听|1|动
+lihat|看|1|动
+tonton|观看|3|动
+baca|读|1|动
+tulis|写|1|动
+beli|买|1|动
+jual|卖|1|动
+bayar|付钱|1|动
+pakai|用 / 穿 / 戴|1|动
+guna|用途|3|名
+bawa|带 / 拿|1|动
+ambil|拿 / 取|1|动
+beri|给|2|动
+terima|收到 / 接受|1|动
+kasih|给（口语）|2|动
+tunggu|等|1|动
+cari|找|1|动
+temukan|找到 / 发现|2|动
+bantu|帮助|1|动
+minta|请求 / 要|1|动
+pesan|订 / 点（餐）/ 信息|1|动
+masak|做饭|1|动
+cuci|洗|2|动
+bersih|干净|2|形
+buka|打开|1|动
+tutup|关|2|动
+masuk|进|1|动
+keluar|出|1|动
+naik|上 / 乘坐 / 涨|1|动
+turun|下 / 降|1|动
+jalan|走 / 路|1|动
+lari|跑|2|动
+duduk|坐|1|动
+berdiri|站|2|动
+tahu|知道|1|动
+kenal|认识（人）|1|动
+paham|明白|2|动
+erti|意义|3|名
+mengerti|理解|2|动
+lupa|忘记|1|动
+ingat|记得|2|动
+cinta|爱|2|名
+suka|喜欢|1|动
+senang|高兴 / 喜欢|1|形
+merasa|感觉|2|动
+pikir|想 / 认为|2|动
+bilang|说（口语）|1|动
+dan|和|1|连
+atau|或者|1|连
+tetapi|但是|1|连
+tapi|但是（口语）|1|连
+karena|因为|1|连
+jadi|所以 / 成为|1|连
+kalau|如果 / 当…时|1|连
+ketika|当…时（书面）|3|连
+sebelum|之前|2|介
+sesudah|之后|2|介
+setelah|之后|2|介
+sampai|直到 / 到达|1|介
+dari|从|1|介
+ke|到 / 向|1|介
+di|在|1|介
+dengan|和 / 用|1|介
+untuk|为了 / 给|1|介
+oleh|被 / 由|2|介
+tentang|关于|2|介
+seperti|像|2|介
+antara|之间|3|介
+dalam|里面|2|名
+luar|外面|2|名
+atas|上面|2|名
+bawah|下面|2|名
+depan|前面|2|名
+belakang|后面|2|名
+samping|旁边|3|名
+sebelah|旁边 / 隔壁|2|名
+juga|也|1|副
+hanya|只|1|副
+saja|仅（语气）|1|助
+sangat|很|1|副
+sekali|非常（后置）|1|副
+terlalu|太|1|副
+lebih|更|1|副
+paling|最|1|副
+kurang|少 / 不太|1|副
+agak|有点|2|副
+hampir|几乎|2|副
+masih|还 / 仍然|1|副
+lagi|再 / 又|1|副
+selalu|总是|1|副
+sering|经常|1|副
+kadang|有时|2|副
+jarang|很少|2|副
+sekarang|现在|1|副
+nanti|待会儿|1|副
+tadi|刚才|1|副
+hari|天 / 日|1|名
+minggu|周|1|名
+bulan|月 / 月亮|1|名
+tahun|年|1|名
+waktu|时间|1|名
+jam|小时 / 点钟|1|名
+menit|分钟|1|名
+pagi|早上|1|名
+siang|中午 / 白天|1|名
+sore|下午|1|名
+malam|晚上|1|名
+kemarin|昨天|1|副
+besok|明天|1|副
+orang|人 / 人们|1|名
+teman|朋友|1|名
+keluarga|家庭|1|名
+ayah|爸爸|1|名
+ibu|妈妈 / 女士|1|名
+anak|孩子|1|名
+adik|弟弟 / 妹妹|2|名
+kakak|哥哥 / 姐姐|2|名
+saudara|兄弟姐妹 / 亲戚|2|名
+suami|丈夫|2|名
+istri|妻子|2|名
+nama|名字|1|名
+rumah|房子 / 家|1|名
+kamar|房间|1|名
+kunci|钥匙|1|名
+pintu|门|1|名
+mobil|汽车|1|名
+motor|摩托车|1|名
+sepeda|自行车|2|名
+bus|公交车|2|名
+kereta|火车|1|名
+pesawat|飞机|2|名
+bandara|机场|2|名
+stasiun|车站|1|名
+hotel|酒店|1|名
+restoran|餐厅|1|名
+warung|小摊 / 小饭馆|2|名
+pasar|市场|1|名
+toko|商店|1|名
+kantor|办公室|1|名
+sekolah|学校|1|名
+dokter|医生|1|名
+obat|药|1|名
+uang|钱|1|名
+harga|价格|1|名
+murah|便宜|1|形
+mahal|贵|1|形
+gratis|免费|2|形
+diskon|折扣|2|名
+air|水|1|名
+nasi|米饭|1|名
+mie|面条|1|名
+roti|面包|1|名
+kopi|咖啡|1|名
+teh|茶|1|名
+susu|牛奶|1|名
+jus|果汁|2|名
+ayam|鸡 / 鸡肉|1|名
+ikan|鱼|1|名
+daging|肉|1|名
+sayur|蔬菜|2|名
+buah|水果 / 量词「个」|1|名
+pedas|辣|1|形
+manis|甜|1|形
+asin|咸|2|形
+panas|热 / 烫|1|形
+dingin|冷|1|形
+enak|好吃|1|形
+lapar|饿|1|形
+haus|渴|1|形
+kenyang|饱|1|形
+baik|好|1|形
+bagus|棒 / 好|1|形
+buruk|坏|2|形
+jelek|差 / 难看|2|形
+besar|大|1|形
+kecil|小|1|形
+panjang|长|2|形
+pendek|短 / 矮|2|形
+cepat|快|1|形
+lambat|慢|2|形
+mudah|容易|1|形
+sulit|难|1|形
+baru|新 / 刚刚|1|形
+lama|旧 / 久|1|形
+tua|老|2|形
+muda|年轻|2|形
+jauh|远|1|形
+dekat|近|1|形
+benar|对 / 正确|1|形
+salah|错|1|形
+sama|相同|1|形
+beda|不同|2|形
+lain|别的|2|形
+semua|所有|1|代
+banyak|很多|1|形
+sedikit|一点|1|形
+beberapa|几个|2|数
+setiap|每个|2|代
+satu|一|1|数
+dua|二|1|数
+tiga|三|1|数
+empat|四|1|数
+lima|五|1|数
+enam|六|1|数
+tujuh|七|1|数
+delapan|八|1|数
+sembilan|九|1|数
+sepuluh|十|1|数
+sebelas|十一|1|数
+puluh|…十（构词）|1|数
+ratus|百|2|数
+seratus|一百|2|数
+ribu|千|1|数
+seribu|一千|1|数
+juta|百万|2|数
+setengah|半|1|数
+pertama|第一|2|数
+terakhir|最后|2|形
+warna|颜色|2|名
+merah|红|1|形
+biru|蓝|1|形
+hijau|绿|2|形
+kuning|黄|2|形
+putih|白|1|形
+hitam|黑|2|形
+cuaca|天气|2|名
+hujan|雨 / 下雨|1|名
+sakit|病 / 痛|1|形
+sehat|健康|1|形
+capek|累|1|形
+lelah|累（书面）|2|形
+bahagia|幸福|2|形
+sedih|伤心|2|形
+marah|生气|2|形
+takut|怕|1|形
+khawatir|担心|2|形
+bosan|无聊 / 烦|2|形
+penting|重要|1|形
+siap|准备好|1|形
+habis|用完 / 之后|2|副
+selamat|平安 / 祝贺|1|叹
+silakan|请（自便）|1|叹
+tolong|请帮…|1|动
+coba|试|1|动
+maaf|对不起|1|叹
+halo|喂 / 你好|1|叹
+permisi|劳驾 / 借过|1|叹
+lurus|直|2|形
+belok|拐 / 转弯|2|动
+kiri|左|1|名
+kanan|右|1|名
+lampu|灯|1|名
+kaki|脚 / 步行|1|名
+gampang|容易（口语）|1|形
+lewat|经过 / 通过|1|介
+aplikasi|应用（App）|2|名
+unduh|下载|2|动
+berisik|吵|2|形
+lantai|楼层|2|名
+hadap|朝向|2|动
+taman|花园 / 公园|2|名
+sarapan|早餐|1|名
+mulai|开始|1|动
+taksi|出租车|1|名
+telepon|电话 / 打电话|1|动
+resepsionis|前台|3|名
+mangga|芒果|2|名
+kilo|公斤|1|名
+matang|成熟|2|形
+jeruk|橙子|1|名
+tambah|加 / 添|1|动
+aksen|口音|3|名
+lancar|流利|2|形
+bingung|困惑|2|形
+apalagi|尤其 / 更何况|2|连
+jelas|清楚|2|形
+guru|老师|1|名
+perusahaan|公司|2|名
+teknologi|技术|3|名
+daerah|地区|2|名
+nyaman|舒服|1|形
+kampung|乡村|2|名
+halaman|院子 / 页面|3|名
+repot|麻烦|2|形
+foto|照片|1|名
+kuliah|上大学 / 课程|2|动
+wangi|香|2|形
+rendang|仁当（印尼名菜）|3|名
+menu|菜单|1|名
+rekomendasi|推荐|2|名
+goreng|炒 / 炸|1|动
+kecap|酱油|2|名
+es|冰|1|名
+normal|正常|2|形
+sambal|辣椒酱|2|名
+pisah|分开|2|动
+empuk|嫩|3|形
+bon|账单（口语）|2|名
+struk|小票|3|名
+rupiah|印尼盾|1|名
+kartu|卡|1|名
+antar|送 / 接送|2|动
+tenggorokan|喉咙|3|名
+badan|身体|1|名
+derajat|度|2|名
+batuk|咳嗽|2|动
+pilek|流鼻涕|3|动
+telan|吞咽|3|动
+mulut|嘴|1|名
+radang|发炎|3|动
+parah|严重|3|形
+sembuh|痊愈|2|动
+hangat|温暖|2|形
+apotek|药店|2|名
+lobby|大厅|2|名
+jadwal|日程|2|名
+ubah|改变|2|动
+kabar|消息|1|名
+sampaikan|转达|2|动
+alamat|地址|1|名
+gedung|大楼|2|名
+sesat|迷路|3|动
+jumpa|见面|1|动
+mimpi|梦|2|名
+batik|蜡染|2|名
+koper|行李箱|2|名
+muat|装得下|3|动
+berat|重|2|形
+semoga|希望|2|助
+rajin|勤奋|2|形
+kirim|寄 / 发|1|动
+janji|承诺 / 约定|1|名
+kembali|回来 / 归还|1|动
+ikut|跟 / 参加|1|动
+bahasa|语言|1|名
+negara|国家|2|名
+kota|城市|1|名
+dunia|世界|2|名
+hidup|生活 / 活|2|动
+cara|方法|2|名
+hal|事情|2|名
+masalah|问题|2|名
+cerita|故事|2|名
+pertanyaan|问题（提问）|2|名
+jawaban|答案|3|名
+kata-kata|话语|3|名
+kalimat|句子|2|名
+suara|声音|2|名
+lagu|歌|2|名
+film|电影|2|名
+musik|音乐|2|名
+olahraga|运动|3|名
+pantai|海滩|2|名
+gunung|山|2|名
+pulau|岛|2|名
+libur|假期 / 休假|1|名
+jalan-jalan|逛街 / 游玩|2|动
+oleh-oleh|手信 / 礼物|2|名
+gaji|工资|2|名
+rapat|会议|2|名
+buku|书|1|名
+tas|包|2|名
+baju|衣服|2|名
+sepatu|鞋|2|名
+meja|桌子|1|名
+kursi|椅子|2|名
+tempat|地方|2|名
+kucing|猫|2|名
+anjing|狗|2|名
+mata|眼睛|2|名
+tangan|手|2|名
+kepala|头|2|名
+hati|心 / 肝|2|名
+senyum|微笑|2|动
+buka-bukaan|开放|4|形
+bagian|部分|2|名
+awal|开始|3|名
+akhir|结束|2|名
+tengah|中间|3|名
+tadi pagi|今天早上|2|短语
+hari ini|今天|1|短语
+selamat pagi|早上好|1|短语
+selamat siang|中午好|1|短语
+selamat sore|下午好|1|短语
+selamat malam|晚上好|1|短语
+terima kasih|谢谢|1|短语
+sama-sama|不客气|1|短语
+apa kabar|你好吗|1|短语
+sampai jumpa|再见|1|短语
+hati-hati|小心|1|短语
+nasi goreng|炒饭|1|短语
+es teh|冰茶|1|短语
+kopi susu|奶咖|1|短语
+jalan kaki|步行|2|短语
+tahun ini|今年|2|短语
+Tiongkok|中国|1|名
+Indonesia|印度尼西亚|1|名
+Jakarta|雅加达|1|名
+Bali|巴厘岛|1|名
+Bandung|万隆|2|名
+Surabaya|泗水|3|名
+SD|小学|2|名
+internet|互联网|1|名
+WhatsApp|WhatsApp（通讯软件）|2|名
+taksi online|网约车|2|短语
+lampu merah|红绿灯|2|短语
+luar kota|外地|2|短语
+kampung halaman|家乡|2|短语
+sudah matang|已经熟了|3|短语
+bakar|烤 / 烧|2|动
+tiket|票|1|名
+spesial|特别|2|形
+memang|确实|2|副
+pilih|选择|1|动
+sekitar|大约|2|副
+biasa|平常|2|形
+pandu|引导|3|动
+ringan|轻|2|形
+sebentar|一会儿|1|副
+tentu|当然|1|副
+panggil|呼叫 / 叫|1|动
+dulu|先 / 从前|1|副
+langsung|直接|1|副
+buat|为了 / 做（口语）|2|动
+kali|次 / 倍|1|数
+rasa|感觉 / 味道|1|名
+usah|需要（用于 tidak usah）|2|动
+kira|猜想|2|动
+kira-kira|大约|2|短语
+semalam|昨晚|1|副
+belas|…十几（构词）|1|数
+tamu|客人|2|名
+lalu|然后 / 经过|2|连
+yang|的 / 那个（关系词）|1|连
+iya|是的（口语）|1|叹
+tanpa|没有 / 无|1|介
+pasti|一定 / 肯定|1|形
+cek|检查|2|动

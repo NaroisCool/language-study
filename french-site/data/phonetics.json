@@ -1,0 +1,143 @@
+[
+  {
+    "cat": "一、词末辅音：写出来 ≠ 读出来",
+    "rules": [
+      {
+        "name": "词末辅音大多静默",
+        "rule": "法语单词末尾的辅音绝大多数不发音；只有以 c / f / l / r / t 结尾的少数词才发音。记忆口诀：CaFeLR（咖啡厅）。这是法语‘看词难读对’的根源，也是联诵的前提。",
+        "ex": [
+          {"fr":"petit","ipa":"pə.ti","zh":"小的","note":"末尾 t 不发音"},
+          {"fr":"Paris","ipa":"pa.ʁi","zh":"巴黎","note":"末尾 s 不发音"},
+          {"fr":"avec","ipa":"a.vɛk","zh":"和","note":"末尾 c 发音（CaFeLR 中的 c）"},
+          {"fr":"voir","ipa":"vwaʁ","zh":"看见","note":"末尾 r 发音（CaFeLR 中的 r）"},
+          {"fr":"votre","ipa":"vɔtʁ","zh":"您的","note":"末尾 re 中 r 发音"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "二、联诵 liaison：词与词黏合",
+    "rules": [
+      {
+        "name": "联诵",
+        "rule": "当前词以不发音辅音结尾、后词以元音开头时，这个辅音要‘发出来’并连到下一个词。s/x→[z]，d/t→[t]，n→[n]，z 不变。这是法语‘连成一串’听觉感的核心。",
+        "ex": [
+          {"fr":"les amis","ipa":"le.z‿a.mi","zh":"朋友们","note":"s 联诵读作 z"},
+          {"fr":"petit enfant","ipa":"pə.ti.t‿ɑ̃.fɑ̃","zh":"小孩","note":"t 联诵读作 t"},
+          {"fr":"vous êtes","ipa":"vu.z‿ɛt","zh":"您是","note":"s 联诵读作 z"},
+          {"fr":"très aimable","ipa":"tʁɛ.z‿ɛ.mabl","zh":"很亲切","note":"s 联诵读作 z"}
+        ]
+      },
+      {
+        "name": "连读 enchaînement",
+        "rule": "即使没有联诵，词与词之间也几乎不停顿，整体像一整个词。法语节奏均匀（音节等时），不像英语重重轻轻。",
+        "ex": [
+          {"fr":"il est à","ipa":"i.lɛ.ta","zh":"他在","note":"三词无缝连读"},
+          {"fr":"elle habite","ipa":"ɛ.la.bit","zh":"她住在","note":"不拆开读"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "三、省音与 h",
+    "rules": [
+      {
+        "name": "省音（省音撇 '）",
+        "rule": "元音开头的词前，单音节词尾的 e/i/a 被省略并加撇：le→l'、la→l'、je→j'、me→m'、te→t'、de→d'、ne→n'、ce→c'、que→qu'、se→s'。",
+        "ex": [
+          {"fr":"l'arbre","ipa":"laʁbʁ","zh":"树","note":"le arbre → l'arbre"},
+          {"fr":"j'aime","ipa":"ʒɛm","zh":"我爱","note":"je aime → j'aime"},
+          {"fr":"c'est","ipa":"sɛ","zh":"这是","note":"ce est → c'est"},
+          {"fr":"qu'il","ipa":"kil","zh":"他（que il）","note":"que il → qu'il"}
+        ]
+      },
+      {
+        "name": "嘘音 h 与哑音 h",
+        "rule": "h 永远不发音。哑音 h（h muet）允许省音与联诵（l'heure）；嘘音 h（h aspiré）禁止省音与联诵（le héros，不连读）。初学者先记常见嘘音词即可。",
+        "ex": [
+          {"fr":"l'heure","ipa":"lœʁ","zh":"小时","note":"哑音 h：可省音"},
+          {"fr":"le héros","ipa":"lə.e.ʁo","zh":"英雄","note":"嘘音 h：不省音不联诵"},
+          {"fr":"habiter","ipa":"a.bi.te","zh":"居住","note":"h 不发音"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "四、鼻化元音",
+    "rules": [
+      {
+        "name": "鼻化元音",
+        "rule": "元音字母 + m/n（其后无元音）构成鼻化音：an/en→[ɑ̃]，in/ain/ein→[ɛ̃]，on→[ɔ̃]，un→[œ̃]。若 m/n 后紧跟元音，则不再鼻化（如 une [yn]）。",
+        "ex": [
+          {"fr":"bon","ipa":"bɔ̃","zh":"好的","note":"on → [ɔ̃]"},
+          {"fr":"vin","ipa":"vɛ̃","zh":"葡萄酒","note":"in → [ɛ̃]"},
+          {"fr":"grand","ipa":"ɡʁɑ̃","zh":"大的","note":"an → [ɑ̃]"},
+          {"fr":"brun","ipa":"bʁœ̃","zh":"棕色的","note":"un → [œ̃]"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "五、元音字母组合",
+    "rules": [
+      {
+        "name": "元音组合读音",
+        "rule": "au/eau→[o]；eu→[ø]/[œ]；ou→[u]（圆唇，不是英语的 [aʊ]）；oi→[wa]；ai/ei→[ɛ]；词尾 ez/er→[e]；ain/ein→[ɛ̃]（鼻化）。",
+        "ex": [
+          {"fr":"eau","ipa":"o","zh":"水","note":"eau → [o]"},
+          {"fr":"oiseau","ipa":"wa.zo","zh":"鸟","note":"oi→[wa]，eau→[o]"},
+          {"fr":"mai","ipa":"mɛ","zh":"五月","note":"ai → [ɛ]"},
+          {"fr":"feu","ipa":"fø","zh":"火","note":"eu → [ø]"},
+          {"fr":"roue","ipa":"ʁu","zh":"轮子","note":"ou → [u]"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "六、音符、c/g 与固定组合",
+    "rules": [
+      {
+        "name": "音符改变读音",
+        "rule": "é 读 [e]（闭口、嘴角展开）；è/ê 读 [ɛ]（开口）；à 同 a [a]；ç 读 [s]（强制软化 c）。音符只定读音，不改变词性。",
+        "ex": [
+          {"fr":"été","ipa":"e.te","zh":"夏天 / 是(过分)","note":"é → [e]"},
+          {"fr":"père","ipa":"pɛʁ","zh":"父亲","note":"è → [ɛ]"},
+          {"fr":"garçon","ipa":"ɡaʁ.sɔ̃","zh":"男孩","note":"ç → [s]"}
+        ]
+      },
+      {
+        "name": "c / g 的软硬",
+        "rule": "c 在 a/o/u 前读 [k]，在 e/i/y 前读 [s]（加 ç 可强制软化）；g 在 e/i/y 前读 [ʒ]，在 a/o/u 前读 [ɡ]（加 u 如 -gue- 可保留硬音）。",
+        "ex": [
+          {"fr":"ce","ipa":"sə","zh":"这","note":"c 在 e 前 → [s]"},
+          {"fr":"cas","ipa":"ka","zh":"情况","note":"c 在 a 前 → [k]"},
+          {"fr":"gage","ipa":"ɡaʒ","zh":"抵押","note":"g 在 a 后软化为 [ʒ]"},
+          {"fr":"gare","ipa":"ɡaʁ","zh":"车站","note":"g 在 a 前 → [ɡ]"}
+        ]
+      },
+      {
+        "name": "固定字母组合",
+        "rule": "gn→[ɲ]；ill 在元音后→[j]；ch→[ʃ]；ph→[f]；th→[t]；ss→[s]（区别于 s 在元音间读 [z]）。",
+        "ex": [
+          {"fr":"montagne","ipa":"mɔ̃.taɲ","zh":"山","note":"gn → [ɲ]"},
+          {"fr":"château","ipa":"ʃa.to","zh":"城堡","note":"ch → [ʃ]"},
+          {"fr":"photo","ipa":"fɔ.to","zh":"照片","note":"ph → [f]"},
+          {"fr":"travailler","ipa":"tʁa.va.je","zh":"工作","note":"ill → [j]"}
+        ]
+      }
+    ]
+  },
+  {
+    "cat": "七、重音与节奏",
+    "rules": [
+      {
+        "name": "重音永远在末音节",
+        "rule": "法语单词重音落在最后一个音节，整句节奏均匀，句末语调通常略降。这与英语‘重轻重轻’截然不同，是‘法语腔’的关键。",
+        "ex": [
+          {"fr":"téléphone","ipa":"te.le.fɔn","zh":"电话","note":"重音在 phone"},
+          {"fr":"professeur","ipa":"pʁɔ.fɛ.sœʁ","zh":"老师","note":"重音在末音节"}
+        ]
+      }
+    ]
+  }
+]

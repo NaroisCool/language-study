@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不背单词 · 英语的底层逻辑</title>
+<style>
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --border:#E8E6DE; --border2:#D6D3C8;
+  --tx:#2C2C2A; --tx2:#6B6A63; --tx3:#96938A;
+  --blue:#185FA5; --blue-bg:#E6F1FB; --blue-bd:#B5D4F4;
+  --teal:#0F6E56; --teal-bg:#E1F5EE;
+  --amber:#854F0B; --amber-bg:#FAEEDA;
+  --gray:#5F5E5A; --gray-bg:#F1EFE8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header.top{background:var(--card);border-bottom:1px solid var(--border);padding:34px 24px 26px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:26px;font-weight:600;letter-spacing:.5px}
+h1 .sub{font-size:15px;font-weight:400;color:var(--tx2);margin-left:14px;letter-spacing:0}
+.lead{color:var(--tx2);font-size:14px;margin-top:10px;max-width:860px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--gray-bg);border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--tx2)}
+.chip b{color:var(--tx);font-weight:600}
+
+.layout{display:flex;gap:28px;max-width:1180px;margin:24px auto;padding:0 24px;align-items:flex-start}
+nav.side{width:196px;flex:none;position:sticky;top:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+nav.side button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--tx2);cursor:pointer;line-height:1.4}
+nav.side button small{display:block;font-size:11.5px;color:var(--tx3);margin-top:1px}
+nav.side button:hover{background:var(--gray-bg);color:var(--tx)}
+nav.side button.on{background:var(--blue-bg);color:var(--blue);font-weight:600}
+nav.side button.on small{color:var(--blue)}
+main{flex:1;min-width:0}
+section{display:none}
+section.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+h2{font-size:19px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.muted{color:var(--tx2);font-size:13.5px}
+.big-quote{font-size:17px;font-weight:600;line-height:1.6;margin:2px 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pillar{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card)}
+.pillar .n{display:inline-block;background:var(--blue);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.pillar h4{font-size:14.5px;font-weight:600;margin-bottom:6px}
+.pillar p{font-size:12.5px;color:var(--tx2);line-height:1.65}
+.steps{counter-reset:s;margin-top:10px}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 40px;font-size:13.5px;color:var(--tx2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-weight:600;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--tx)}
+
+.part-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.part-btn{border:1px solid var(--border);background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left}
+.part-btn:hover{border-color:var(--blue-bd)}
+.part-btn.on{border-color:var(--blue);background:var(--blue-bg)}
+.part-btn .p{font-size:17px;font-weight:600;color:var(--blue)}
+.part-btn .m{font-size:12px;color:var(--tx2);margin-top:2px}
+.formula{background:var(--gray-bg);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--tx2);margin-bottom:14px}
+.formula b{color:var(--tx)}
+table.verbs{width:100%;border-collapse:collapse;font-size:13.5px}
+table.verbs th{text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border)}
+table.verbs td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.verbs tr:last-child td{border-bottom:none}
+table.verbs .v{font-weight:600;color:var(--blue);white-space:nowrap}
+table.verbs .h{color:var(--tx2);font-size:12.5px}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.toolbar input[type=search]{flex:1;min-width:220px;border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:14px;background:var(--card);color:var(--tx)}
+.toolbar input[type=search]:focus{outline:2px solid var(--blue-bd);border-color:var(--blue)}
+.fchip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 13px;font-size:12.5px;color:var(--tx2);cursor:pointer}
+.fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:12.5px;color:var(--tx3);margin-left:auto}
+
+.root-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.root-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.root-card .rh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.root-card .rt{font-size:18px;font-weight:600;color:var(--blue)}
+.root-card .rm{font-size:13px;color:var(--tx2)}
+.badge{font-size:11px;border-radius:5px;padding:1px 7px;font-weight:500}
+.badge.lat{background:var(--blue-bg);color:var(--blue)}
+.badge.grk{background:var(--teal-bg);color:var(--teal)}
+.root-card ul{list-style:none;margin-top:8px}
+.root-card li{font-size:12.5px;color:var(--tx2);padding:2.5px 0;border-top:1px dashed var(--border)}
+.root-card li b{color:var(--tx);font-weight:600}
+.root-card.flash{outline:2px solid var(--blue)}
+
+.story-layout{display:flex;gap:18px;align-items:flex-start}
+.ch-list{width:250px;flex:none;position:sticky;top:16px;max-height:calc(100vh - 60px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+.ch-group{font-size:11.5px;color:var(--tx3);padding:10px 8px 4px;font-weight:600}
+.ch-item{display:block;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px;color:var(--tx2);line-height:1.45}
+.ch-item:hover{background:var(--gray-bg)}
+.ch-item.on{background:var(--blue-bg);color:var(--blue)}
+.ch-item .t{font-weight:600;font-size:13px}
+.ch-item .m{font-size:11px;color:var(--tx3);margin-top:1px}
+.ch-item .rd{color:var(--teal);font-size:11px;margin-left:5px}
+.reader{flex:1;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px 30px}
+.reader h2{font-size:21px}
+.reader .intro{color:var(--tx2);font-size:13px;background:var(--gray-bg);border-left:3px solid var(--border2);padding:8px 14px;border-radius:0 8px 8px 0;margin:10px 0 18px}
+.reader p.story{font-size:15.5px;line-height:1.95;margin-bottom:1.1em;color:var(--tx)}
+.reader .nav{display:flex;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.btn{border:1px solid var(--border2);background:var(--card);border-radius:8px;padding:7px 16px;font-size:13px;color:var(--tx);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0F4C85;color:#fff}
+.btn.done{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+.vocab{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.vocab .vg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vchip{border:1px solid var(--border);border-radius:6px;padding:2px 9px;font-size:12px;color:var(--tx2);cursor:pointer;background:var(--card)}
+.vchip:hover{border-color:var(--blue);color:var(--blue)}
+.vchip.t1{border-color:var(--blue-bd);color:var(--blue)}
+.vchip.t2{border-color:#9FE1CB;color:var(--teal)}
+.vchip.t3{border-color:#FAC775;color:var(--amber)}
+.vchip.t4{border-color:var(--border2);color:var(--gray)}
+.progress{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.pbar{height:8px;background:var(--gray-bg);border-radius:99px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--tx2);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.w{cursor:pointer;border-radius:2px}
+.w:hover{background:var(--blue-bg)}
+.t1{border-bottom:2px solid rgba(24,95,165,.5)}
+.t2{border-bottom:2px solid rgba(15,110,86,.5)}
+.t3{border-bottom:2px solid rgba(133,79,11,.45)}
+.t4{border-bottom:2px solid rgba(95,94,90,.4)}
+.t0{border-bottom:2px dotted #B4B2A9}
+body.nohl .w{border-bottom:none}
+body.nohl .w:hover{background:none}
+
+#pop{position:fixed;z-index:50;background:var(--card);border:1px solid var(--border2);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:12px 16px;max-width:280px;display:none;font-size:13px}
+#pop .pw{font-size:16px;font-weight:600;color:var(--tx)}
+#pop .pt{font-size:11.5px;color:var(--tx3);margin:2px 0 6px}
+#pop .pg{color:var(--tx2);line-height:1.6}
+#pop .pr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--tx2)}
+#pop .pr b{color:var(--blue)}
+#pop .pa{margin-top:8px}
+#pop .pa a{font-size:12.5px}
+
+.word-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+.word-table th{position:sticky;top:0;background:var(--card);text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--border2);z-index:2}
+.word-table td{padding:6.5px 10px;border-bottom:1px solid var(--border)}
+.word-table tr:hover td{background:var(--gray-bg)}
+.word-table .ww{font-weight:600}
+.word-table .wg{color:var(--tx2);font-size:12.5px}
+.tier{font-size:10.5px;border-radius:5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.tier.t1{background:var(--blue-bg);color:var(--blue)}
+.tier.t2{background:var(--teal-bg);color:var(--teal)}
+.tier.t3{background:var(--amber-bg);color:var(--amber)}
+.tier.t4{background:var(--gray-bg);color:var(--gray)}
+.tier.t5{background:#F5F4EF;color:var(--tx3)}
+.sbadge{font-size:11px;color:var(--teal);cursor:pointer;white-space:nowrap}
+.sbadge:hover{text-decoration:underline}
+.tablewrap{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+
+footer{border-top:1px solid var(--border);padding:26px 24px 40px;color:var(--tx3);font-size:12.5px;text-align:center}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  nav.side{width:100%;position:static;display:flex;flex-wrap:wrap;gap:4px}
+  nav.side button{width:auto}
+  .story-layout{flex-direction:column}
+  .ch-list{width:100%;position:static;max-height:220px}
+  .reader{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>不背单词<span class="sub">英语的底层逻辑：空间粒子 × 词根系统 × 故事沉浸 —— 不是记单词，是读懂系统</span></h1>
+    <p class="lead">英语不是一张三万词的清单。它由三套可以<b>推导</b>的系统构成：10 个空间粒子生成几百个短语动词，一两百个拉丁/希腊词根拼装全部学术词汇，而 2000 个高频词则被织进 20 篇原创故事里——点开即查，读过即得。</p>
+    <div class="chips" id="statChips"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main>
+    <section id="sec-method" class="on">
+      <div class="card">
+        <div class="big-quote">“那些看起来千变万化的 up，意思其实从来没变过——永远是「向高处 / 到顶」。”</div>
+        <p class="muted">这是全站的起点。人类几乎所有的抽象概念，都是空间概念的隐喻延伸：价格<b>上涨</b>是 go up，<b>彻底</b>吃完是 eat up，情绪<b>爆发</b>是 blow up。英语的介词/小品词（up, down, in, out…）是这门语言的“基本粒子”；英语的上层词汇则几乎全部由词根拼装而成（pre- + dict = predict）；而流利的表达靠的不是单词，是语块（make a decision）。三套系统 + 故事语境 = 可以不靠死记硬背学会的英语。</p>
+        <div class="grid3">
+          <div class="pillar"><span class="n">系统一</span><h4>空间逻辑</h4><p>小品词是基本粒子。10 个粒子 + 一条推导规则 = 几百个短语动词不用背。</p></div>
+          <div class="pillar"><span class="n">系统二</span><h4>构词系统</h4><p>词根 + 词缀 = 词汇公式。pre-（前）+ dict（说）= predict。一两百个词根，解码全部学术词。</p></div>
+          <div class="pillar"><span class="n">系统三</span><h4>语块系统</h4><p>语言是预制模块。母语者大脑存的是 make a decision、heavy rain，不是孤立单词。</p></div>
+        </div>
+        <h3>故事层：2000 高频词，织进 20 篇原创作品</h3>
+        <p class="muted">一部十章小说《The Lighthouse Code》（灯塔、密码与四十年沉船之谜）+ 十部短篇（农场、车站面包房、无线电俱乐部、城市邮差、市政办公、校园话剧、冬季救援、科学展览、模拟法庭、城市之旅），共约 1.6 万词。核心 2000 高频词中约 <b id="covInline"></b> 个在故事中真实出现——阅读时点开任意带下划线的单词即可查看释义、词频层级和词根拆解。未覆盖的词多为抽象名词，恰可在「词根」页用公式破解。</p>
+        <h3>如何使用本站</h3>
+        <ol class="steps">
+          <li><b>读故事。</b>从第 1 章开始每天读一两篇，遇到带下划线的词点开看释义，不要每个词都查——猜意思比查词典更重要。</li>
+          <li><b>标记已读。</b>每读完一篇点「标记读完」，顶部进度条会显示你已解锁的高频词。</li>
+          <li><b>破解难词。</b>在「词根」页搜索或按语源浏览，学会把单词拆成公式。</li>
+          <li><b>理解短语。</b>在「粒子」页点开任意小品词，看它如何推导出一整组短语动词。</li>
+          <li><b>查漏补缺。</b>在「词表」页搜索任意单词，标有「故事」的说明你已经在哪篇里遇到过它。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="sec-particles">
+      <div class="card">
+        <h2>空间粒子 · 短语动词的推导系统</h2>
+        <p class="muted">点开一个粒子，看它的核心意象如何推导一整组短语。推导公式：<b>动词的动作 + 粒子的「向顶/向底/进出」意象 = 短语含义</b>。</p>
+        <div class="part-grid" id="partGrid"></div>
+        <div id="partDetail"></div>
+      </div>
+    </section>
+
+    <section id="sec-roots">
+      <div class="card">
+        <h2>词根系统 · 学术词汇的拆装公式</h2>
+        <p class="muted">英语最上层词汇几乎全部由拉丁/希腊词根拼装。学会拆装，词汇量就从随机符号变成公式。</p>
+        <div class="toolbar">
+          <input type="search" id="rootSearch" placeholder="搜索词根、释义或例词，如 port / 搬运 / transport…">
+          <span class="fchip on" data-o="all">全部</span>
+          <span class="fchip" data-o="拉丁">拉丁</span>
+          <span class="fchip" data-o="希腊">希腊</span>
+          <span class="count" id="rootCount"></span>
+        </div>
+        <div class="root-grid" id="rootGrid"></div>
+      </div>
+    </section>
+
+    <section id="sec-story">
+      <div class="progress" id="progCard"></div>
+      <div class="story-layout">
+        <div class="ch-list" id="chList"></div>
+        <div class="reader" id="reader"></div>
+      </div>
+    </section>
+
+    <section id="sec-words">
+      <div class="card">
+        <h2>高频词表 · 完整参考</h2>
+        <p class="muted">按大致频率排序的核心 2000 词 + 1239 个拓展词。层级为近似分组；「故事」列显示该词在作品中出现的章节。</p>
+        <div class="toolbar">
+          <input type="search" id="wordSearch" placeholder="搜索单词或释义…">
+          <span class="fchip on" data-t="0">全部</span>
+          <span class="fchip" data-t="1">前 500</span>
+          <span class="fchip" data-t="2">501–1000</span>
+          <span class="fchip" data-t="3">1001–1500</span>
+          <span class="fchip" data-t="4">1501–2000</span>
+          <span class="fchip" data-t="5">拓展</span>
+          <span class="fchip" id="onlyStory">只看故事出现过</span>
+          <span class="count" id="wordCount"></span>
+        </div>
+        <div class="tablewrap">
+          <table class="word-table">
+            <thead><tr><th style="width:150px">单词</th><th style="width:90px">层级</th><th>释义</th><th style="width:110px">故事</th></tr></thead>
+            <tbody id="wordBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="pop"></div>
+<footer>不背单词 · 英语的底层逻辑 · 词频分层为基于通用语料的近似排序 · 故事覆盖率以词目（base form）统计 · 全部内容可离线使用</footer>
+
+<script>
+const DATA = __DATA__;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const TIER_NAME = {1:"第 1 级 · 最高频核心",2:"第 2 级 · 高频",3:"第 3 级 · 次高频",4:"第 4 级 · 常用",5:"拓展词汇",0:"故事词汇"};
+const PROG_KEY = "el_logic_progress_v1";
+
+function getProgress(){ try{ return JSON.parse(localStorage.getItem(PROG_KEY)||"[]"); }catch(e){ return []; } }
+function setProgress(a){ localStorage.setItem(PROG_KEY, JSON.stringify(a)); }
+
+function renderStats(){
+  const s = DATA.stats;
+  $("#statChips").innerHTML = [
+    ["空间粒子", s.particles+" 个"],["词根", s.roots+" 个"],["词根例词", s.rootEx+" 个"],
+    ["词汇总量", s.words+" 个"],["原创故事", s.chapters+" 篇"],["故事词数", s.tokens.toLocaleString()+" 词"],
+    ["故事覆盖核心高频词", s.covered+" / 2000（"+s.coveredPct+"%）"]
+  ].map(c=>'<span class="chip">'+c[0]+' <b>'+c[1]+'</b></span>').join("");
+  $("#covInline").textContent = s.covered;
+}
+
+/* ---------- nav ---------- */
+const NAV = [["method","方法 · 三套系统","为什么英语可以不靠背"],["particles","空间粒子","11 个粒子 · 推导短语动词"],["roots","词根系统",DATA.stats.roots+" 个词根 · 可搜索"],["story","故事",DATA.stats.chapters+" 篇原创 · 点词即查"],["words","高频词表",DATA.stats.words+" 词 · 完整参考"]];
+function renderNav(){
+  $("#nav").innerHTML = NAV.map(n=>'<button data-s="'+n[0]+'">'+n[1]+'<small>'+n[2]+'</small></button>').join("");
+  $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+}
+function show(id){
+  $$("section").forEach(s=>s.classList.remove("on"));
+  $("#sec-"+id).classList.add("on");
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.s===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- particles ---------- */
+function renderParticles(){
+  $("#partGrid").innerHTML = Object.keys(DATA.particles).map(k=>{
+    const p = DATA.particles[k];
+    return '<button class="part-btn" data-p="'+k+'"><div class="p">'+k+'</div><div class="m">'+p.core+'</div></button>';
+  }).join("");
+  $$("#partGrid .part-btn").forEach(b=>b.onclick=()=>{
+    $$("#partGrid .part-btn").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    renderParticleDetail(b.dataset.p);
+  });
+  const first = Object.keys(DATA.particles)[0];
+  renderParticleDetail(first);
+  $$("#partGrid .part-btn")[0].classList.add("on");
+}
+function renderParticleDetail(k){
+  const p = DATA.particles[k];
+  $("#partDetail").innerHTML =
+    '<div class="formula"><b>'+k+'</b> 的核心意象：<b>'+p.core+'</b> —— '+p.logic+'</div>'+
+    '<table class="verbs"><thead><tr><th style="width:170px">短语</th><th style="width:180px">释义</th><th>推导逻辑</th></tr></thead><tbody>'+
+    p.verbs.map(v=>'<tr><td class="v">'+v[0]+'</td><td>'+v[1]+'</td><td class="h">'+v[2]+'</td></tr>').join("")+
+    '</tbody></table>';
+}
+
+/* ---------- roots ---------- */
+let rootFilter = {q:"", o:"all"};
+function renderRoots(){
+  const q = rootFilter.q.trim().toLowerCase();
+  const list = DATA.roots.map((r,i)=>[r,i]).filter(([r])=>{
+    if(rootFilter.o!=="all" && r[2]!==rootFilter.o) return false;
+    if(!q) return true;
+    const hay = (r[0]+" "+r[1]+" "+r[3].map(e=>e[0]+" "+e[1]).join(" ")).toLowerCase();
+    return hay.includes(q);
+  });
+  $("#rootCount").textContent = list.length+" / "+DATA.roots.length+" 个词根";
+  $("#rootGrid").innerHTML = list.map(([r])=>
+    '<div class="root-card" data-root="'+r[0]+'"><div class="rh"><span class="rt">'+r[0]+'</span><span class="rm">'+r[1]+'</span>'+
+    '<span class="badge '+(r[2]==="拉丁"?"lat":"grk")+'">'+r[2]+'</span></div><ul>'+
+    r[3].map(e=>'<li><b>'+e[0]+'</b> '+e[1]+'</li>').join("")+'</ul></div>'
+  ).join("");
+}
+
+/* ---------- story ---------- */
+let curCh = 0;
+function renderChapterList(){
+  const prog = getProgress();
+  let html = "";
+  let lastGroup = "";
+  DATA.chapters.forEach((c,i)=>{
+    if(c.group!==lastGroup){ html += '<div class="ch-group">'+c.group+'</div>'; lastGroup = c.group; }
+    const rd = prog.includes(c.id) ? '<span class="rd">✓ 已读</span>' : "";
+    html += '<button class="ch-item" data-i="'+i+'"><span class="t">'+(i+1)+'. '+c.title+'</span>'+rd+'<div class="m">'+c.ntok+' 词 · 核心词 '+c.core.length+'</div></button>';
+  });
+  $("#chList").innerHTML = html;
+  $$("#chList .ch-item").forEach(b=>b.onclick=()=>openChapter(+b.dataset.i));
+}
+function openChapter(i){
+  curCh = i;
+  const c = DATA.chapters[i];
+  const prog = getProgress();
+  const done = prog.includes(c.id);
+  $("#reader").innerHTML =
+    '<h2>'+(i+1)+'. '+c.title+'</h2>'+
+    '<div class="intro">'+c.intro+'</div>'+
+    c.paras.map(p=>'<p class="story">'+p+'</p>').join("")+
+    '<div class="legend">'+
+      '<span><span class="dot" style="background:#185FA5"></span>第 1 级（前 500）</span>'+
+      '<span><span class="dot" style="background:#0F6E56"></span>第 2 级</span>'+
+      '<span><span class="dot" style="background:#854F0B"></span>第 3 级</span>'+
+      '<span><span class="dot" style="background:#5F5E5A"></span>第 4 级</span>'+
+      '<span><span class="dot" style="background:#B4B2A9"></span>故事词</span>'+
+      '<span style="margin-left:auto">点击带下划线的单词查看释义与词根</span>'+
+    '</div>'+
+    '<div class="vocab"><h3 style="margin:0">本篇核心词（'+c.core.length+'）</h3><div class="vg">'+
+      c.core.map(w=>'<span class="vchip t'+tierOf(w)+'" data-w="'+w+'">'+w+'</span>').join("")+
+    '</div></div>'+
+    '<div class="nav">'+
+      '<button class="btn" id="prevCh" '+(i===0?"disabled":"")+'>← 上一篇</button>'+
+      '<button class="btn '+(done?"done":"primary")+'" id="markCh">'+(done?"✓ 已读完（点击取消）":"标记读完本篇")+'</button>'+
+      '<button class="btn" id="nextCh" '+(i===DATA.chapters.length-1?"disabled":"")+'>下一篇 →</button>'+
+    '</div>';
+  $$("#reader .w, #reader .vchip").forEach(el=>el.onclick=e=>{ e.stopPropagation(); showPop(el, e); });
+  if(!done){} else {}
+  const mk = $("#markCh");
+  if(mk) mk.onclick=()=>{
+    let p = getProgress();
+    if(p.includes(c.id)) p = p.filter(x=>x!==c.id); else p.push(c.id);
+    setProgress(p); renderProgress(); renderChapterList(); openChapter(i);
+  };
+  const pv = $("#prevCh"); if(pv) pv.onclick=()=>openChapter(i-1);
+  const nx = $("#nextCh"); if(nx) nx.onclick=()=>openChapter(i+1);
+  $$("#chList .ch-item").forEach(b=>b.classList.toggle("on", +b.dataset.i===i));
+  $("#reader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function tierOf(w){
+  const r = DATA.words.find(x=>x[0]===w);
+  return r ? r[2] : 5;
+}
+function renderProgress(){
+  const prog = getProgress();
+  const covered = new Set();
+  DATA.chapters.forEach(c=>{ if(prog.includes(c.id)) c.core.forEach(w=>covered.add(w)); });
+  const pct = DATA.stats.covered ? Math.round(covered.size/DATA.stats.covered*100) : 0;
+  const nohl = document.body.classList.contains("nohl");
+  $("#progCard").innerHTML =
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px">'+
+    '<span><b>阅读进度</b>　已读 <b>'+prog.length+'</b> / '+DATA.chapters.length+' 篇</span>'+
+    '<span><b>词汇解锁</b>　<b>'+covered.size+'</b> / '+DATA.stats.covered+' 个核心高频词（'+pct+'%）</span>'+
+    '<button class="btn" id="hlBtn" style="padding:3px 12px;font-size:12px">'+(nohl?"显示高亮":"隐藏高亮")+'</button></div>'+
+    '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="legend" style="margin-top:10px"><span style="color:var(--tx3)">提示：先读完 10 章小说，再读短篇集，效果最佳。遇到不懂的词先猜，再点开验证。</span></div>';
+  const hb = $("#hlBtn");
+  if(hb) hb.onclick = ()=>{ document.body.classList.toggle("nohl"); renderProgress(); };
+}
+
+/* ---------- popover ---------- */
+function showPop(el, e){
+  const w = el.dataset.w;
+  if(!w) return;
+  const row = DATA.words.find(x=>x[0]===w);
+  let tier = row ? row[2] : 0;
+  let g = row ? row[1] : (DATA.extra[w] || DATA.extra[w.toLowerCase()] || "");
+  const root = DATA.wordRoot[w];
+  let html = '<div class="pw">'+w+'</div><div class="pt">'+(TIER_NAME[tier]||"")+'</div>'+
+    '<div class="pg">'+(g||"（未收录释义）")+'</div>';
+  if(root) html += '<div class="pr">词根：<b>'+root[0]+'</b>（'+root[1]+' · '+root[2]+'语源）</div>';
+  html += '<div class="pa"><a href="#" id="popRoot">查看词根详情 →</a></div>';
+  const pop = $("#pop");
+  pop.innerHTML = html;
+  pop.style.display = "block";
+  const r = el.getBoundingClientRect();
+  const x = Math.min(e.clientX+12, window.innerWidth-300);
+  const y = Math.min(e.clientY+14, window.innerHeight-190);
+  pop.style.left = x+"px"; pop.style.top = y+"px";
+  $("#popRoot").onclick = ev=>{
+    ev.preventDefault();
+    show("roots");
+    setTimeout(()=>{
+      const target = root ? root[0] : w;
+      const card = document.querySelector('.root-card[data-root="'+target+'"]') || document.querySelector('.root-card[data-root="'+target.split("/")[0]+'"]');
+      if(card){ card.scrollIntoView({behavior:"smooth",block:"center"}); card.classList.add("flash"); setTimeout(()=>card.classList.remove("flash"),1600); }
+    },80);
+  };
+}
+document.addEventListener("click", e=>{
+  const pop = $("#pop");
+  if(pop && !pop.contains(e.target) && !e.target.classList.contains("w") && !e.target.classList.contains("vchip")) pop.style.display="none";
+});
+
+/* ---------- words ---------- */
+let wordFilter = {q:"", t:0, story:false};
+let wordLimit = 800;
+function renderWords(){
+  const q = wordFilter.q.trim().toLowerCase();
+  const list = DATA.words.filter(r=>{
+    if(wordFilter.t && r[2]!==wordFilter.t) return false;
+    if(wordFilter.story && !r[3]) return false;
+    if(!q) return true;
+    return r[0].toLowerCase().includes(q) || r[1].toLowerCase().includes(q);
+  });
+  $("#wordCount").textContent = list.length+" 个";
+  const shown = list.slice(0, wordLimit);
+  $("#wordBody").innerHTML = shown.map(r=>{
+    const sb = r[3] ? '<span class="sbadge" data-ch="'+r[3]+'">'+(r[3].indexOf("ch")===0?("第"+parseInt(r[3].slice(2))+"章"):("短篇"+r[3].replace("short","")))+(r[4]>1?' +'+(r[4]-1):'')+'</span>' : '<span style="color:var(--tx3);font-size:11.5px">词表独有</span>';
+    return '<tr><td class="ww">'+r[0]+'</td><td><span class="tier t'+r[2]+'">T'+r[2]+'</span></td><td class="wg">'+r[1]+'</td><td>'+sb+'</td></tr>';
+  }).join("");
+  const more = list.length > shown.length ? '<tr><td colspan="4" style="text-align:center;padding:14px"><button class="btn" id="loadMore">显示更多（还有 '+(list.length-shown.length)+' 个）</button></td></tr>' : "";
+  $("#wordBody").innerHTML += more;
+  const lm = $("#loadMore");
+  if(lm) lm.onclick = ()=>{ wordLimit += 800; renderWords(); };
+  $$("#wordBody .sbadge").forEach(b=>b.onclick=()=>{
+    const i = DATA.chapters.findIndex(c=>c.id===b.dataset.ch);
+    if(i>=0){ show("story"); openChapter(i); }
+  });
+}
+
+/* ---------- init ---------- */
+renderStats(); renderNav(); renderParticles(); renderRoots(); renderChapterList(); openChapter(0); renderProgress(); renderWords();
+$("#rootSearch").oninput = e=>{ rootFilter.q = e.target.value; renderRoots(); };
+$$("#sec-roots .fchip[data-o]").forEach(c=>c.onclick=()=>{
+  $$("#sec-roots .fchip[data-o]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); rootFilter.o = c.dataset.o; renderRoots();
+});
+$("#wordSearch").oninput = e=>{ wordFilter.q = e.target.value; wordLimit = 800; renderWords(); };
+$$("#sec-words .fchip[data-t]").forEach(c=>c.onclick=()=>{
+  $$("#sec-words .fchip[data-t]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); wordFilter.t = +c.dataset.t; wordLimit = 800; renderWords();
+});
+$("#onlyStory").onclick = ()=>{
+  wordFilter.story = !wordFilter.story;
+  $("#onlyStory").classList.toggle("on", wordFilter.story);
+  wordLimit = 800; renderWords();
+};
+</script>
+</body>
+</html>

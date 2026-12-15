@@ -1,0 +1,11 @@
+Title:咖啡馆点单 · Di Kedai Kopi
+Intro:雅加达的一家咖啡馆。学习用礼貌语块点单、问价格、付款。
+— Selamat pagi! Selamat datang. Mau pesan apa?
+— Pagi. Saya mau kopi susu satu, sama roti bakar satu.
+— Kopi susunya panas atau dingin?
+— Dingin saja, ya. Berapa semuanya?
+— Kopi susu dua puluh ribu, roti bakar lima belas ribu. Jadi tiga puluh lima ribu rupiah.
+— Bisa bayar pakai kartu?
+— Bisa, silakan. Ini struknya.
+— Terima kasih.
+— Sama-sama. Silakan duduk, nanti saya antar kopinya.

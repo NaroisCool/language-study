@@ -1,0 +1,38 @@
+Title: The Weather Project
+Intro: 一场校园科学展览：数据、假设、实验，和一场关于天气的探索。
+
+The science fair was held every spring, and every spring the students of Bridgewater School filled the hall with projects: volcanoes made of paper, electric circuits, plants grown in glass jars, and one unforgettable year, a working robot built from an old radio and a toy motor.
+
+This year, the class decided to study the weather.
+
+"The weather," said Mr. Owen, the physics teacher, "is the biggest machine on earth. It has no engineer. It has no designer. It simply works, day and night, by laws that we did not make and cannot break. Our project will be a small attempt to understand it."
+
+They divided the work into teams. Sam's team measured the temperature, every day at noon, with a thermometer in the shade, and wrote the numbers in a notebook. Lily's team measured the rain, with a simple instrument: a cylinder, a ruler, and patience. Two boys built a wind machine from paper cups and recorded the direction of the wind. The girls studied the clouds and learned their names: the high thin feathers, the gray heavy blankets, the great white mountains that bring storms.
+
+They collected data for six weeks. The numbers grew in the notebooks, page after page. Then came the difficult part: the analysis.
+
+"What do the numbers mean?" Mr. Owen asked. "A list of numbers is not science. Science is a question, a guess, a test, and a conclusion. That is the method. That is the process. Without it, data is only dust."
+
+They made a graph: temperature on one side, days on the other. The line rose and fell with the weeks. They compared their numbers with the numbers of the city, thirty kilometers away. They discovered that the village was colder by two degrees, and wetter by a measure they could not explain.
+
+"The river," said Lily. "The valley holds the water. The water makes the clouds."
+
+"A hypothesis," said Mr. Owen. "Now test it. Find the evidence."
+
+They found it in the library, in an old book about the climate of the region: the river, the hills, the direction of the wind, and the reason the valley was a garden and the plain beyond was dry. The factor was water. The element was wind. The system was simple, and enormous, and beautiful.
+
+Sam's team went further. They built a simple weather station on the roof of the school, with a thermometer, a rain cylinder, and a wind machine, and connected it to a small computer that recorded the numbers automatically. "Data," Sam explained to the head teacher, "is only useful if you can see the pattern. The computer sees the pattern. We see the weather."
+
+But the weather had its own opinion. On the day before the fair, the sky turned gray at noon, and by evening the wind was strong, and in the night a storm came: rain like a river, wind that took a branch from a tree in the school yard, and thunder that shook the windows. In the morning the school had no electricity, and the road was under water, and the fair, everyone agreed, was finished.
+
+"Not finished," said Mr. Owen, standing in the hall with a flashlight, his glasses gray with dust. "Postponed. There is a difference. A delay is not a defeat. We have a project. The project will be shown when the power returns."
+
+They waited two days. The sun came out. The water ran off the fields into the river, and the river ran off to the sea, and the air was clean and cold, and the whole valley smelled of wet earth. And on Friday, the fair opened at last.
+
+The judges were the doctor, the mayor, and a scientist from the university in the city. They walked from table to table, asked questions, took notes, and argued quietly among themselves. The weather project stood at the center of the hall: the notebooks, the graphs, the machine on the roof, the photographs of the clouds, and a map of the valley with the wind drawn on it in blue arrows.
+
+"The standard of work is high," the scientist said at the end. "The data is accurate. The analysis is careful. But I will tell you what I like most. You measured something real. You asked a question, you made a guess, you tested it, and you changed your minds when the evidence changed. That is not a school project. That is science. The rest is only homework."
+
+The project won the first prize: a medal, a certificate, and a small telescope for the school roof. Sam gave a short speech, which he had prepared for three days and which lasted forty seconds. Lily showed the graph. Mr. Owen stood at the back and said nothing at all, which, for Mr. Owen, was a speech of the highest praise.
+
+And on the roof of the school, the little weather station turned in the wind and wrote its numbers into its small metal brain, day after day, season after season, patient as a stone, while above it the great machine of the weather moved on: the sun and the rain, the wind and the clouds, the flood and the drought, the slow change of the climate, degree by degree, into an unknown future.

@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "pattern": "-er 类",
+      "model": "parler（说）",
+      "zh": "约 90% 的法语动词属于 -er 类，变位完全规律：去掉 -er 加 -e / -es / -e / -ons / -ez / -ent。注意 parlent 词末 t 不发音，与 parle 同音。",
+      "present": ["je parle","tu parles","il / elle parle","nous parlons","vous parlez","ils / elles parlent"],
+      "note": "记住这一套，你就掌握了绝大多数法语动词的现在时。"
+    },
+    {
+      "pattern": "-ir 类（finir 型）",
+      "model": "finir（完成）",
+      "zh": "第二组 -ir：词根 + -is / -is / -it / -issons / -issez / -issent。",
+      "present": ["je finis","tu finis","il / elle finit","nous finissons","vous finissez","ils / elles finissent"],
+      "note": "与 -er 不同，单数用 -is/-it，复数才出现 -iss-。"
+    },
+    {
+      "pattern": "-re 类（规则型）",
+      "model": "vendre（卖）",
+      "zh": "第三组 -re（规则型）：去 e 加 -s / -s / -d / -ons / -ez / -ent。",
+      "present": ["je vends","tu vends","il / elle vend","nous vendons","vous vendez","ils / elles vendent"],
+      "note": "注意 il vend 词末 d 不发音。"
+    }
+  ],
+  "irregulars": [
+    {"verb":"être","zh":"是","present":["je suis","tu es","il / elle est","nous sommes","vous êtes","ils / elles sont"],"passe":["j'ai été","tu as été","il a été","nous avons été","vous avez été","ils ont été"],"imparfait":["j'étais","tu étais","il était","nous étions","vous étiez","ils étaient"],"futur":["je serai","tu seras","il sera","nous serons","vous serez","ils seront"]},
+    {"verb":"avoir","zh":"有","present":["j'ai","tu as","il / elle a","nous avons","vous avez","ils / elles ont"],"passe":["j'ai eu","tu as eu","il a eu","nous avons eu","vous avez eu","ils ont eu"],"imparfait":["j'avais","tu avais","il avait","nous avions","vous aviez","ils avaient"],"futur":["j'aurai","tu auras","il aura","nous aurons","vous aurez","ils auront"]},
+    {"verb":"aller","zh":"去","present":["je vais","tu vas","il / elle va","nous allons","vous allez","ils / elles vont"],"passe":["je suis allé(e)","tu es allé(e)","il est allé","nous sommes allé(e)s","vous êtes allé(e)s","ils sont allés"],"imparfait":["j'allais","tu allais","il allait","nous allions","vous alliez","ils allaient"],"futur":["j'irai","tu iras","il ira","nous irons","vous irez","ils iront"]},
+    {"verb":"faire","zh":"做 / 使","present":["je fais","tu fais","il / elle fait","nous faisons","vous faites","ils / elles font"],"passe":["j'ai fait","tu as fait","il a fait","nous avons fait","vous avez fait","ils ont fait"],"imparfait":["je faisais","tu faisais","il faisait","nous faisions","vous faisiez","ils faisaient"],"futur":["je ferai","tu feras","il fera","nous ferons","vous ferez","ils feront"]},
+    {"verb":"pouvoir","zh":"能","present":["je peux","tu peux","il / elle peut","nous pouvons","vous pouvez","ils / elles peuvent"],"passe":["j'ai pu","tu as pu","il a pu","nous avons pu","vous avez pu","ils ont pu"],"imparfait":["je pouvais","tu pouvais","il pouvait","nous pouvions","vous pouviez","ils pouvaient"],"futur":["je pourrai","tu pourras","il pourra","nous pourrons","vous pourrez","ils pourront"]},
+    {"verb":"vouloir","zh":"想","present":["je veux","tu veux","il / elle veut","nous voulons","vous voulez","ils / elles veulent"],"passe":["j'ai voulu","tu as voulu","il a voulu","nous avons voulu","vous avez voulu","ils ont voulu"],"imparfait":["je voulais","tu voulais","il voulait","nous voulions","vous vouliez","ils voulaient"],"futur":["je voudrai","tu voudras","il voudra","nous voudrons","vous voudrez","ils voudront"]},
+    {"verb":"devoir","zh":"必须 / 应该","present":["je dois","tu dois","il / elle doit","nous devons","vous devez","ils / elles doivent"],"passe":["j'ai dû","tu as dû","il a dû","nous avons dû","vous avez dû","ils ont dû"],"imparfait":["je devais","tu devais","il devait","nous devions","vous deviez","ils devaient"],"futur":["je devrai","tu devras","il devra","nous devrons","vous devrez","ils devront"]},
+    {"verb":"savoir","zh":"知道","present":["je sais","tu sais","il / elle sait","nous savons","vous savez","ils / elles savent"],"passe":["j'ai su","tu as su","il a su","nous avons su","vous avez su","ils ont su"],"imparfait":["je savais","tu savais","il savait","nous savions","vous saviez","ils savaient"],"futur":["je saurai","tu sauras","il saura","nous saurons","vous saurez","ils sauront"]},
+    {"verb":"venir","zh":"来","present":["je viens","tu viens","il / elle vient","nous venons","vous venez","ils / elles viennent"],"passe":["je suis venu(e)","tu es venu(e)","il est venu","nous sommes venus","vous êtes venus","ils sont venus"],"imparfait":["je venais","tu venais","il venait","nous venions","vous veniez","ils venaient"],"futur":["je viendrai","tu viendras","il viendra","nous viendrons","vous viendrez","ils viendront"],"note":"venir 类（tenir, devenir, revenir…）变位同形。"},
+    {"verb":"prendre","zh":"拿 / 吃","present":["je prends","tu prends","il / elle prend","nous prenons","vous prenez","ils / elles prennent"],"passe":["j'ai pris","tu as pris","il a pris","nous avons pris","vous avez pris","ils ont pris"],"imparfait":["je prenais","tu prenais","il prenait","nous prenions","vous preniez","ils prenaient"],"futur":["je prendrai","tu prendras","il prendra","nous prendrons","vous prendrez","ils prendront"]},
+    {"verb":"voir","zh":"看见","present":["je vois","tu vois","il / elle voit","nous voyons","vous voyez","ils / elles voient"],"passe":["j'ai vu","tu as vu","il a vu","nous avons vu","vous avez vu","ils ont vu"],"imparfait":["je voyais","tu voyais","il voyait","nous voyions","vous voyiez","ils voyaient"],"futur":["je verrai","tu verras","il verra","nous verrons","vous verrez","ils verront"]},
+    {"verb":"dire","zh":"说","present":["je dis","tu dis","il / elle dit","nous disons","vous dites","ils / elles disent"],"passe":["j'ai dit","tu as dit","il a dit","nous avons dit","vous avez dit","ils ont dit"],"imparfait":["je disais","tu disais","il disait","nous disions","vous disiez","ils disaient"],"futur":["je dirai","tu diras","il dira","nous dirons","vous direz","ils diront"]},
+    {"verb":"mettre","zh":"放 / 穿","present":["je mets","tu mets","il / elle met","nous mettons","vous mettez","ils / elles mettent"],"passe":["j'ai mis","tu as mis","il a mis","nous avons mis","vous avez mis","ils ont mis"],"imparfait":["je mettais","tu mettais","il mettait","nous mettions","vous mettiez","ils mettaient"],"futur":["je mettrai","tu mettras","il mettra","nous mettrons","vous mettrez","ils mettront"]}
+  ],
+  "tenses": [
+    {"name":"复合过去时 Passé composé","build":"构成：助动词 avoir 或 être 的现在时 + 过去分词。绝大多数动词用 avoir；约 15 个表‘位移/状态变化’的动词用 être（aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, devenir, revenir, passer）。用 être 时，过去分词要与主语性数配合。","ex":[{"fr":"j'ai mangé","zh":"我吃了"},{"fr":"elle est allée","zh":"她去了"},{"fr":"nous sommes partis","zh":"我们离开了"}]},
+    {"name":"最近将来时 Futur proche","build":"构成：aller 现在时 + 动词不定式。最口语、最高频的‘将来’，相当于‘我正要去…’。","ex":[{"fr":"je vais manger","zh":"我要去吃"},{"fr":"il va pleuvoir","zh":"要下雨了"},{"fr":"nous allons partir","zh":"我们这就出发"}]},
+    {"name":"简单将来时 Futur simple","build":"构成：-er/-ir 取不定式（er 先去 e）加 -ai/-as/-a/-ons/-ez/-ont；-re 去 e 加同样词尾。可在上表不规则动词的‘简单将来时’列直接查。","ex":[{"fr":"je parlerai","zh":"我将说"},{"fr":"tu finiras","zh":"你将完成"},{"fr":"ils vendront","zh":"他们将卖"}]},
+    {"name":"未完成过去时 Imparfait","build":"构成：现在时 nous 形式去 -ons，加 -ais/-ais/-ait/-ions/-iez/-aient。用于描述过去的状态、习惯、背景（‘以前常…’）。","ex":[{"fr":"je mangeais","zh":"我（那时）吃 / 以前常吃"},{"fr":"il était","zh":"他当时是"},{"fr":"nous habitions","zh":"我们（那时）住"}]},
+    {"name":"命令式 Impératif","build":"构成：去掉主语，用 tu/nous/vous 形式；-er 动词的 tu 要去掉 s（parle! 而非 parles!）。用于祈使、建议。","ex":[{"fr":"viens !","zh":"来！"},{"fr":"parlons !","zh":"我们说吧！"},{"fr":"excusez-moi","zh":"抱歉（命令式 + 代词）"}]}
+  ],
+  "gender": [
+    {"rule":"以 -tion / -sion / -té / -ure / -ie / -ance / -ence / -ette 结尾 → 多数为阴性","gender":"f","ex":[{"w":"nation","zh":"民族 / 国家"},{"w":"question","zh":"问题"},{"w":"liberté","zh":"自由"},{"w":"nature","zh":"自然"},{"w":"cuisine","zh":"厨房"},{"w":"chance","zh":"运气"},{"w":"fourchette","zh":"叉子"}]},
+    {"rule":"以 -age / -ment / -isme / -eau / -in / -ong / 多数 -er(名词) 结尾 → 多数为阳性","gender":"m","ex":[{"w":"voyage","zh":"旅行"},{"w":"département","zh":"部门 / 省"},{"w":"bateau","zh":"船"},{"w":"vin","zh":"葡萄酒"},{"w":"pain","zh":"面包"},{"w":"chocolat","zh":"巧克力"}]},
+    {"rule":"以 -e 结尾的名词约 80% 为阴性，但有一批常见例外是阳性","gender":"f","ex":[{"w":"table","zh":"桌子"},{"w":"porte","zh":"门"},{"w":"femme","zh":"女人"},{"w":"ville","zh":"城市"}],"note":"常见阳性例外要单独记：le livre（书）、le nom（名字）、le jour（白天）、le garçon（男孩）。"},
+    {"rule":"以辅音结尾（非上述阴性后缀）的名词多为阳性","gender":"m","ex":[{"w":"livre","zh":"书"},{"w":"chat","zh":"猫"},{"w":"train","zh":"火车"},{"w":"garçon","zh":"男孩"}]}
+  ],
+  "struct": [
+    {"name":"一般疑问 est-ce que","pattern":"在陈述句前加 est-ce que，最口语、最安全：Tu parles français ? → Est-ce que tu parles français ?","ex":[{"fr":"est-ce que vous avez... ?","zh":"您有…吗？"},{"fr":"est-ce que c'est... ?","zh":"这是…吗？"}]},
+    {"name":"主谓倒装疑问","pattern":"把代词主语倒装到动词后并加连字符，较正式：Parlez-vous français ? / Où habitez-vous ?","ex":[{"fr":"Parlez-vous français ?","zh":"您讲法语吗？"},{"fr":"Où habitez-vous ?","zh":"您住哪儿？"}]},
+    {"name":"否定 ne...pas","pattern":"在变位动词前后夹 ne...pas：Je ne parle pas. 口语中 ne 常省略（je parle pas）。","ex":[{"fr":"je ne comprends pas","zh":"我不懂"},{"fr":"il n'est pas","zh":"他不是（n' 为省音）"}]},
+    {"name":"礼貌请求公式","pattern":"Je voudrais...（我想要…，比 je veux 礼貌）；Pourriez-vous...?（您能否…？）；句末加 s'il vous plaît（请）。","ex":[{"fr":"je voudrais un café","zh":"我想要一杯咖啡"},{"fr":"l'addition, s'il vous plaît","zh":"买单，谢谢"}]}
+  ]
+}

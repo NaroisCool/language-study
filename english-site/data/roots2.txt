@@ -1,0 +1,79 @@
+arch|统治|希腊|monarch 君主;anarchy 无政府状态;architect 建筑师;matriarchy 母权制
+astro|星|希腊|astronomy 天文学;astronaut 宇航员;asterisk 星号
+aster|星|希腊|asteroid 小行星;disaster 灾难;astral 星的
+auto|自己|希腊|automatic 自动的;autonomy 自治;autobiography 自传;autopsy 验尸
+bibl|书|希腊|Bible 圣经;bibliography 书目;bibliophile 爱书者
+bio|生命|希腊|biology 生物学;biography 传记;antibiotic 抗生素;biosphere 生物圈
+cardi|心脏|希腊|cardiac 心脏的;cardiogram 心电图;cardiovascular 心血管的
+cata|向下|希腊|catalogue 目录;catastrophe 灾难;category 类别;cataract 大瀑布
+chron|时间|希腊|chronic 慢性的;chronology 年表;synchronize 同步;chronometer 精密计时器
+cosm|宇宙|希腊|cosmos 宇宙;cosmetic 化妆品;cosmonaut 宇航员;microcosm 微观世界
+crat|统治|希腊|democracy 民主;bureaucracy 官僚政治;aristocrat 贵族;autocrat 独裁者
+demo|人民|希腊|democracy 民主;demographic 人口统计的;epidemic 流行病;endemic 地方性的
+dendr|树|希腊|rhododendron 杜鹃花;dendrite 树枝石
+derm|皮肤|希腊|dermatology 皮肤病学;epidermis 表皮;hypodermic 皮下的
+dia|穿过|希腊|diameter 直径;dialogue 对话;diagonal 对角线的;diagnosis 诊断
+dox|观点|希腊|orthodox 正统的;paradox 悖论;doxology 荣耀颂
+dyn|力量|希腊|dynamic 动力的;dynamite 炸药;dynasty 王朝;dynamo 发电机
+eco|家;环境|希腊|ecology 生态学;economy 经济;ecosystem 生态系统;ecotourism 生态旅游
+ego|我|希腊|ego 自我;egotism 自负;egocentric 自我中心的
+ethno|民族|希腊|ethnic 种族的;ethnology 民族学;ethnocentrism 民族中心主义
+gam|婚姻|希腊|monogamy 一夫一妻制;polygamy 一夫多妻;bigamy 重婚
+geo|土地|希腊|geography 地理;geology 地质学;geometry 几何学;geothermal 地热的
+gram|写;字母|希腊|telegram 电报;grammar 语法;program 节目;diagram 图表;anagram 变位词
+graph|写|希腊|photograph 照片;paragraph 段落;biography 传记;autograph 签名;telegraph 电报机
+gymno|裸体|希腊|gymnasium 体育馆;gymnastics 体操
+helio|太阳|希腊|heliocentric 日心的;heliotherapy 日光疗法;heliotrope 向日葵
+hemi|半|希腊|hemisphere 半球
+hetero|不同|希腊|heterogeneous 异质的;heterosexual 异性恋的;heterodox 异端的
+hipp|马|希腊|hippopotamus 河马;hippodrome 赛马场
+holo|整体|希腊|hologram 全息图;holistic 整体的;Catholic 天主教的
+hydr|水|希腊|hydrant 消防栓;hydraulic 水力的;dehydrate 脱水;hydrogen 氢
+hyper|超过|希腊|hyperactive 过度活跃的;hypertension 高血压;hypermarket 大型超市
+hypo|下面|希腊|hypothesis 假设;hypocrite 伪君子;hypothermia 低体温
+kine|运动|希腊|kinetic 运动的;cinema 电影院;kinematics 运动学
+lith|石|希腊|monolith 独石;lithosphere 岩石圈;Neolithic 新石器时代的;lithograph 平版画
+log|言;学|希腊|biology 生物学;psychology 心理学;logic 逻辑;apology 道歉;geology 地质学
+macro|长;大|希腊|macroeconomics 宏观经济学;macroscopic 宏观的;macrocosm 大宇宙
+mega|大|希腊|megaphone 扩音器;megacity 特大城市;megabyte 兆字节
+meter|测量|希腊|thermometer 温度计;symmetry 对称;diameter 直径;barometer 气压计
+metr|测量|希腊|geometry 几何学;metric 公制的;metronome 节拍器
+micro|小|希腊|microscope 显微镜;microphone 麦克风;microbe 微生物;microchip 微芯片
+miso|恨|希腊|misanthrope 厌世者;misogyny 厌恶女人
+mono|一|希腊|monologue 独白;monotony 单调;monopoly 垄断;monarch 君主
+morph|形状|希腊|metamorphosis 变形;amorphous 无定形的;morphology 形态学
+necro|死|希腊|necropolis 墓地;necrosis 坏死
+neo|新|希腊|neonate 新生儿;neologism 新词;Neolithic 新石器时代的
+olig|少|希腊|oligarchy 寡头政治
+onym|名字|希腊|synonym 同义词;anonymous 匿名的;antonym 反义词;homonym 同音异义词
+op|视|希腊|optic 视觉的;synopsis 摘要;autopsy 验尸;optometrist 验光师
+ops|视|希腊|optical 光学的;optics 光学
+ortho|正;直|希腊|orthodox 正统的;orthodontics 畸齿矫正;orthopedic 整形外科的
+paleo|古|希腊|Paleolithic 旧石器时代的;paleontology 古生物学;paleography 古文字学
+pan|全|希腊|panorama 全景;pandemic 大流行;pantheon 万神殿;panacea 万灵药
+path|感情|希腊|sympathy 同情;apathy 冷漠;empathy 同理心;pathetic 可怜的;pathology 病理学
+penta|五|希腊|pentagon 五角大楼;pentathlon 五项全能;Pentecost 五旬节
+pharm|药|希腊|pharmacy 药房;pharmaceutical 制药的;pharmacology 药理学
+phil|爱|希腊|philosophy 哲学;philanthropy 慈善;philharmonic 爱乐的;philately 集邮
+phob|恐惧|希腊|phobia 恐惧症;claustrophobia 幽闭恐惧症;hydrophobia 恐水症;xenophobia 仇外
+phon|声音|希腊|telephone 电话;symphony 交响乐;microphone 麦克风;phonetics 语音学;euphonium 次中音号
+photo|光|希腊|photograph 照片;photosynthesis 光合作用;photon 光子;photogenic 上相的
+phys|自然;身体|希腊|physics 物理学;physical 身体的;physician 医生;physiology 生理学
+polit|城市;公民|希腊|politics 政治;politician 政治家;metropolitan 大都市的;policy 政策
+pseud|假|希腊|pseudonym 假名;pseudoscience 伪科学
+pyr|火|希腊|pyre 火葬柴堆;pyromaniac 纵火狂;pyrotechnics 烟火制造术
+scop|看|希腊|telescope 望远镜;microscope 显微镜;horoscope 占星术;periscope 潜望镜
+soph|智慧|希腊|sophomore 二年级学生;sophisticated 老练的;philosophy 哲学
+sphere|球|希腊|atmosphere 大气层;hemisphere 半球;biosphere 生物圈;stratosphere 平流层
+stere|立体|希腊|stereo 立体声;stereotype 刻板印象
+techn|技艺|希腊|technology 技术;technique 技巧;architect 建筑师;polytechnic 理工的
+tele|远|希腊|telephone 电话;television 电视;telescope 望远镜;telegram 电报;telepathy 心灵感应
+terr|怪物|希腊|dinosaur 恐龙;terrible 可怕的
+the|神|希腊|theology 神学;atheist 无神论者;theocracy 神权政治;pantheon 万神殿
+therm|热|希腊|thermal 热的;thermometer 温度计;thermos 热水瓶;thermodynamics 热力学
+tom|切|希腊|anatomy 解剖;epitome 缩影;appendectomy 阑尾切除术;atom 原子
+topo|地方|希腊|topography 地形;topology 拓扑学;topic 话题;utopia 乌托邦
+trop|转向|希腊|trophy 奖品;tropical 热带的;trope 比喻;heliotrope 天芥菜
+typ|模型|希腊|type 类型;prototype 原型;typography 排版;stereotype 铅版
+xeno|外来|希腊|xenophobia 仇外;xenon 氙;xenograft 异种移植
+zoon|动物|希腊|zoo 动物园;protozoa 原生动物;protozoon 原虫

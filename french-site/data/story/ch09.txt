@@ -1,0 +1,8 @@
+Title: Dans le magasin
+Intro: 你在服装店买一件衣服，试了尺码。注意颜色形容词的阴阳性变化（bleu → bleue）。
+Bonjour, mademoiselle. Je cherche une robe bleue.
+Voici une robe. Quelle est votre taille ?
+Je fais du 38. Cette couleur est très jolie.
+Vous pouvez essayer la robe dans la cabine.
+Elle est parfaite ! Je prends la robe et je paie à la caisse.
+Très bien, monsieur. Voilà votre carte et le sac. Merci !

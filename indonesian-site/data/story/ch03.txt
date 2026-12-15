@@ -1,0 +1,11 @@
+Title:酒店入住 · Check-in di Hotel
+Intro:晚上到酒店办理入住。学习预订、提要求、问时间。
+— Selamat malam, ada yang bisa saya bantu?
+— Malam. Saya sudah pesan kamar lewat internet, atas nama Li Wei.
+— Sebentar, saya cek dulu… Ya, ada. Kamar untuk dua malam, benar?
+— Benar. Boleh minta kamar yang tidak berisik?
+— Tentu. Kamar Anda di lantai lima, menghadap taman. Ini kuncinya.
+— Sarapan mulai jam berapa?
+— Dari jam enam sampai jam sepuluh pagi, di lantai dua.
+— Baik, terima kasih. Oh ya, kalau besok pagi mau panggil taksi, bisa?
+— Bisa, tinggal telepon resepsionis saja.

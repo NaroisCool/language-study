@@ -1,0 +1,13 @@
+Title:餐厅吃饭 · Di Restoran
+Intro:在餐厅点餐。学习要推荐、说明口味、加菜和结账。
+— Malam. Meja untuk dua orang, ada?
+— Ada, silakan ikut saya. Ini menunya.
+— Terima kasih. Hmm, ada rekomendasi? Aku tidak terlalu bisa makan pedas.
+— Coba nasi goreng ayam, tidak pedas. Kalau mau sedikit pedas, ada ayam bakar kecap.
+— Baik, nasi goreng satu, ayam bakar satu. Minumnya es teh dua.
+— Ayam bakarnya pedas normal atau sedikit?
+— Sedikit saja, ya. Oh, sambalnya pisah saja, bisa?
+— Bisa. Ditunggu sekitar lima belas menit, ya.
+— … Makanannya enak sekali! Nasi gorengnya wangi, ayamnya empuk.
+— Terima kasih! Mau tambah apa lagi?
+— Tidak usah, sudah kenyang. Minta bonnya, ya.

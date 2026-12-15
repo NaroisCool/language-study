@@ -1,0 +1,14 @@
+Title:看医生 · Ke Dokter
+Intro:感冒发烧去看医生。学习描述症状、听懂医嘱。
+— Selamat pagi, Dokter.
+— Pagi. Kenapa? Badannya tidak enak?
+— Dari kemarin tenggorokanku sakit, dan badanku panas. Semalam tidak bisa tidur.
+— Panasnya berapa derajat?
+— Tadi pagi tiga puluh delapan setengah.
+— Batuk atau pilek juga?
+— Batuk sedikit. Tenggorokan sakit kalau menelan.
+— Coba buka mulut… Ya, radang. Tidak parah. Saya kasih obat, diminum tiga kali sehari sesudah makan.
+— Berapa hari sembuhnya, Dok?
+— Biasanya tiga sampai lima hari. Banyak minum air hangat, jangan makan yang pedas dulu.
+— Baik, terima kasih, Dokter. Obatnya saya ambil di mana?
+— Di apotek sebelah lobby. Cepat sembuh, ya!

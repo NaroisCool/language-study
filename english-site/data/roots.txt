@@ -1,0 +1,197 @@
+port|搬运|拉丁|transport 运输;porter 搬运工;portable 便携的;export 出口
+form|形状;形成|拉丁|transform 转变;uniform 统一的;informal 非正式的;reform 改革
+dict|说|拉丁|predict 预言;contradict 反驳;dictionary 词典;dictate 口述
+spect|看|拉丁|inspect 检查;respect 尊重;prospect 前景;spectator 观众
+mit|送|拉丁|transmit 传送;dismiss 解散;mission 任务;admit 承认
+mis|送|拉丁|permit 允许;commit 承诺;omit 省略;submit 提交
+duc|引导|拉丁|introduce 介绍;reduce 减少;conduct 指挥;produce 生产
+duct|引导|拉丁|educate 教育;product 产品;seduce 引诱;aqueduct 高架渠
+fac|做|拉丁|manufacture 制造;factory 工厂;benefit 益处;factor 因素
+fic|做|拉丁|difficult 困难的;perfect 完美的;office 办公室;efficient 高效的
+fer|携带|拉丁|transfer 转移;prefer 更喜欢;confer 商议;differ 不同
+ced|走;退让|拉丁|proceed 继续;precede 先于;recede 后退
+cess|走;退让|拉丁|succeed 成功;exceed 超过;process 过程;access 进入
+ject|扔|拉丁|project 项目;reject 拒绝;inject 注射;object 物体
+rupt|破裂|拉丁|interrupt 打断;erupt 爆发;bankrupt 破产;abrupt 突然的
+struct|建造|拉丁|construct 建造;destroy 毁坏;structure 结构;instruct 指导
+scrib|写|拉丁|describe 描述;prescribe 开处方;subscribe 订阅;script 剧本
+script|写|拉丁|manuscript 手稿;transcript 抄本;postscript 附言
+tract|拉|拉丁|attract 吸引;distract 使分心;tractor 拖拉机;subtract 减去
+vert|转|拉丁|convert 转变;reverse 相反的;anniversary 周年纪念;divert 转移
+vers|转|拉丁|diverse 多样的;universe 宇宙;versatile 多才多艺的;adverse 不利的
+vid|看|拉丁|visible 可见的;evidence 证据;provide 提供;individual 个人的
+vis|看|拉丁|visit 拜访;vision 视觉;television 电视;revise 修订
+viv|活|拉丁|survive 幸存;vivid 生动的;revive 复苏
+vit|活|拉丁|vital 至关重要的;vitamin 维生素;survival 生存
+cred|相信|拉丁|incredible 难以置信的;credit 信用;creed 信条
+aud|听|拉丁|audience 观众;audio 音频的;auditorium 礼堂
+cap|拿;抓|拉丁|capacity 容量;capture 捕获;escape 逃脱
+cept|拿;抓|拉丁|accept 接受;except 除了;concept 概念;reception 接待
+cip|拿;抓|拉丁|participate 参与;anticipate 预期;principal 主要的;discipline 纪律
+ten|持有|拉丁|contain 包含;maintain 维持;tenant 租户;content 内容
+tin|持有|拉丁|continue 继续;continent 大陆;constant 不断的
+tend|伸展|拉丁|extend 延伸;intend 打算;tendency 倾向;pretend 假装
+tens|伸展|拉丁|tension 紧张;attention 注意;extensive 广泛的
+press|压|拉丁|express 表达;impress 使印象深刻;pressure 压力;compress 压缩
+pel|驱动|拉丁|compel 强迫;propel 推进;expel 开除
+puls|驱动|拉丁|impulse 冲动;repulse 击退;propulsion 推进力
+pend|悬挂;称重|拉丁|depend 依靠;suspend 悬挂;append 附加;pencil 铅笔
+pens|悬挂;称重|拉丁|expense 费用;pension 养老金;compensate 补偿;dispense 分配
+pon|放置|拉丁|opponent 对手;component 部件;postpone 推迟
+pos|放置|拉丁|position 位置;compose 组成;propose 提议;opposite 相反的
+sed|坐|拉丁|president 总统;residence 住宅;sediment 沉淀
+sid|坐|拉丁|consider 考虑;preside 主持;residual 残留的
+sess|坐|拉丁|possess 拥有;session 会议;assess 评估
+sta|站立|拉丁|station 车站;stable 稳定的;distance 距离;instance 例子
+stat|站立|拉丁|status 地位;statue 雕像;statistics 统计;estate 地产
+clud|关闭|拉丁|include 包括;conclude 结论;exclude 排除;preclude 阻止
+clus|关闭|拉丁|conclusion 结论;recluse 隐士;seclusion 隐居
+cur|跑|拉丁|occur 发生;curious 好奇的;secure 安全的;excursion 远足
+curs|跑|拉丁|course 课程;current 当前的;cursor 光标;precursor 先驱
+flu|流|拉丁|influence 影响;fluent 流利的;fluid 液体;affluent 富裕的
+flux|流|拉丁|flux 流动;influx 涌入
+fus|倾泻|拉丁|confuse 混淆;refuse 拒绝;infuse 注入;profuse 极其丰富的
+gen|出生;种类|拉丁|generate 产生;generous 慷慨的;genius 天才;gender 性别
+grad|步;走|拉丁|gradual 逐渐的;graduate 毕业;grade 年级;degrade 降级
+gress|步;走|拉丁|progress 进步;congress 国会;aggressive 侵略的;digress 离题
+greg|群|拉丁|aggregate 合计;segregate 隔离
+habit|居住;有|拉丁|inhabit 居住;habit 习惯;inhabitant 居民
+her|粘附|拉丁|adhere 遵守;coherent 连贯的
+hes|粘附|拉丁|adhesive 粘合剂;hesitate 犹豫
+lat|携带|拉丁|translate 翻译;relate 关联;dilate 膨胀;collate 整理
+leg|读;选|拉丁|collect 收集;elect 选举;select 选择;elegant 优雅的
+lect|读;选|拉丁|intelligent 聪明的;neglect 忽视;dialect 方言
+lig|绑|拉丁|league 联盟;oblige 迫使;ligament 韧带;religion 宗教
+loc|地方|拉丁|local 当地的;locate 位于;allocate 分配;locomotive 机车
+loqu|说话|拉丁|eloquent 雄辩的;colloquial 口语的;loquacious 多嘴的
+magn|大|拉丁|magnificent 壮丽的;magnify 放大;magnitude 巨大;magnifier 放大镜
+man|手|拉丁|manage 管理;manual 手工的;maneuver 调遣
+manu|手|拉丁|manuscript 手稿;manufacture 制造;manipulate 操作
+mar|海|拉丁|marine 海的;submarine 潜艇;mariner 水手
+medi|中间|拉丁|medium 媒介;immediate 立即的;medieval 中世纪的;intermediate 中间的
+memor|记住|拉丁|memory 记忆;memorial 纪念碑;memorize 记住
+ment|头脑|拉丁|mental 精神的;mention 提到;comment 评论;mental 精神的
+merg|沉|拉丁|emerge 浮现;merge 合并;submerge 淹没
+migr|移动|拉丁|migrate 迁移;immigrant 移民;migration 迁徙
+mir|惊奇|拉丁|admire 钦佩;miracle 奇迹;mirror 镜子
+mod|方式;尺度|拉丁|modern 现代的;model 模型;moderate 适度的;modify 修改
+mon|警告|拉丁|monitor 监视器;admonish 告诫;summon 召唤
+monstr|显示|拉丁|demonstrate 演示;monster 怪物
+mor|死|拉丁|mortal 终有一死的;mortality 死亡率
+mort|死|拉丁|mortgage 抵押;immortal 不朽的;morgue 太平间
+mult|多|拉丁|multiple 多重的;multiply 乘;multitude 大量;multimedia 多媒体
+mut|变|拉丁|mutual 相互的;commute 通勤;mutation 突变;permutation 排列
+nat|出生|拉丁|native 本土的;nation 国家;nature 自然;international 国际的
+nav|船|拉丁|navigate 航行;navy 海军;navigation 导航
+neg|否认|拉丁|negative 否定的;neglect 忽视;negotiate 谈判;renege 背信
+nect|绑|拉丁|connect 连接;disconnect 断开;interconnect 互连
+nomin|名字|拉丁|nominate 提名;nominal 名义上的;ignominy 耻辱
+norm|规则|拉丁|normal 正常的;enormous 巨大的;abnormal 反常的
+not|标记|拉丁|note 笔记;notify 通知;denote 表示;notion 观念
+nov|新|拉丁|novel 小说;innovation 创新;novice 新手;renovate 翻新
+numer|数|拉丁|number 数字;numerous 众多的;enumerate 列举;numeral 数字
+ocul|眼|拉丁|binoculars 双筒望远镜;ocular 眼睛的
+oper|工作|拉丁|operate 操作;cooperate 合作;opera 歌剧
+opt|选择;眼|拉丁|option 选择;optional 可选的;optic 视觉的;adopt 采纳
+ord|顺序|拉丁|order 顺序;ordinary 普通的;coordinate 协调;disorder 混乱
+ori|升起|拉丁|origin 起源;orient 使适应;abort 中止
+par|相等;准备|拉丁|compare 比较;separate 分开;prepare 准备;repair 修理
+part|部分|拉丁|participate 参与;depart 离开;partition 隔墙;partial 部分的
+patr|父亲|拉丁|patriot 爱国者;patron 赞助人;patronize 赞助
+ped|脚|拉丁|pedestrian 行人;expedition 远征;impede 阻碍;pedal 踏板
+pod|脚|拉丁|tripod 三脚架;podium 讲台
+pet|寻求|拉丁|compete 竞争;petition 请愿;appetite 食欲;repeat 重复
+pit|寻求|拉丁|compete 竞争;pitiful 可怜的
+petr|石|拉丁|petroleum 石油;petrify 使石化
+plen|满|拉丁|plenty 大量;complete 完成;plentiful 丰富的;implement 实施
+plic|折叠|拉丁|complicate 使复杂;duplicate 复制;explicit 明确的;reply 回复
+plus|更多|拉丁|plus 加;plural 复数;surplus 过剩
+plur|更多|拉丁|plural 复数;pluralism 多元主义
+polis|城市|拉丁|police 警察;policy 政策;metropolis 大都市;cosmopolitan 世界性的
+popul|人民|拉丁|popular 流行的;population 人口;populous 人口稠密的
+pot|能够|拉丁|possible 可能的;potent 强有力的;potential 潜力;omnipotent 全能的
+preci|价值|拉丁|precious 珍贵的;appreciate 欣赏;depreciate 贬值
+prend|抓|拉丁|comprehend 理解;apprehend 逮捕;misapprehend 误解
+prob|测试|拉丁|probe 探测;probable 很可能的;approbation 赞许
+prov|证明|拉丁|prove 证明;approve 赞成;improve 改进;proof 证据
+propri|自己的|拉丁|proper 适当的;property 财产;appropriate 合适的;proprietor 业主
+proxim|近|拉丁|approximate 近似的;proximity 接近
+publ|人民|拉丁|public 公共的;publish 出版;republic 共和国;publicity 公开
+punct|点;刺|拉丁|punctual 准时的;puncture 刺穿;point 点;punctuate 加标点
+pur|纯|拉丁|pure 纯的;purify 净化;puritan 清教徒
+put|思考|拉丁|compute 计算;dispute 争论;reputation 声誉;deputy 代理人
+quer|寻求;问|拉丁|query 询问;inquire 询问;require 需要;query 查询
+quest|寻求;问|拉丁|question 问题;request 请求;conquest 征服
+radi|根;光线|拉丁|radical 根本的;radiate 辐射;radar 雷达;radish 萝卜
+rap|抓取|拉丁|rapid 迅速的;rapture 狂喜;rape 掠夺
+rect|正;直|拉丁|correct 正确的;direct 直接的;rectangle 长方形;erect 建造
+reg|统治;整理|拉丁|regular 有规律的;region 地区;regulate 管理;reign 统治
+rid|笑|拉丁|ridiculous 可笑的;deride 嘲笑;ridicule 奚落
+ros|啃|拉丁|erode 侵蚀;corrode 腐蚀;rodent 啮齿动物
+rog|要求|拉丁|interrogate 审问;arrogant 傲慢的;prerogative 特权
+rot|轮|拉丁|rotate 旋转;rotor 转子;rotunda 圆形建筑
+sacr|神圣|拉丁|sacred 神圣的;sacrifice 牺牲;sacrament 圣礼
+salv|救|拉丁|save 救;salvage 打捞;salvation 拯救
+sanct|神圣|拉丁|sanctuary 避难所;sanctify 使神圣;sanction 批准
+sat|足够|拉丁|satisfy 满足;satisfactory 令人满意的;saturate 浸透
+sci|知道|拉丁|science 科学;conscious 意识到的;conscience 良心;omniscient 全知的
+sequ|跟随|拉丁|sequence 顺序;consequence 后果;subsequent 随后的;consecutive 连续的
+sect|切|拉丁|section 部分;intersect 相交;dissect 解剖;sector 部门
+sent|感觉|拉丁|sense 感觉;sensation 感觉;sentiment 情感;consent 同意
+sens|感觉|拉丁|sensitive 敏感的;sensible 明智的;nonsense 胡说
+serv|服务;保存|拉丁|serve 服务;conserve 保护;preserve 保存;reserve 储备
+sign|标记|拉丁|sign 标志;signal 信号;design 设计;significant 重要的
+simil|相似|拉丁|similar 相似的;simulate 模拟;simultaneous 同时的;assimilate 同化
+soci|同伴|拉丁|social 社会的;society 社会;associate 联系;association 协会
+sol|太阳|拉丁|solar 太阳的;parasol 遮阳伞
+sol|单独|拉丁|solo 独奏;solitary 孤独的;solitude 独处;desolate 荒凉的
+solv|松开|拉丁|solve 解决;dissolve 溶解;absolute 绝对的;resolve 解决
+somn|睡|拉丁|insomnia 失眠;somnambulist 梦游者
+son|声音|拉丁|sound 声音;consonant 辅音;supersonic 超音速的;sonar 声呐
+spec|看|拉丁|species 物种;specimen 标本;suspicious 怀疑的;conspicuous 显眼的
+spic|看|拉丁|suspicious 怀疑的;auspicious 吉祥的;perspicacious 敏锐的
+sper|希望|拉丁|desperate 绝望的;prosper 繁荣;prosperity 繁荣
+spir|呼吸|拉丁|inspire 鼓舞;expire 到期;spirit 精神;perspire 出汗
+stell|星|拉丁|stellar 星的;constellation 星座
+strict|拉紧|拉丁|strict 严格的;constrain 限制;restrict 限制;district 地区
+sum|拿|拉丁|assume 假定;consume 消费;resume 恢复;presume 假定
+surg|升起|拉丁|surge 汹涌;insurgent 叛乱者
+tact|触摸|拉丁|contact 接触;intact 完整无缺的;tactile 触觉的;tact 机智
+tang|触摸|拉丁|tangible 可触摸的;tangent 切线;contingent 偶然的
+tect|覆盖|拉丁|protect 保护;detect 察觉;architect 建筑师
+tempor|时间|拉丁|temporary 临时的;contemporary 当代的;tempo 节奏;extempore 即兴的
+termin|边界|拉丁|terminal 终端;determine 决定;terminate 终止;exterminate 消灭
+terr|土地|拉丁|territory 领土;terrain 地形;terrestrial 陆地的;Mediterranean 地中海
+test|见证|拉丁|test 测试;testimony 证词;protest 抗议;contest 比赛;attest 证实
+text|编织|拉丁|text 文本;textile 纺织品;context 语境;pretext 借口
+tort|扭曲|拉丁|torture 折磨;distort 歪曲;retort 反驳;tortoise 乌龟
+trad|交付|拉丁|trade 贸易;tradition 传统;betray 背叛
+trib|分配|拉丁|tribute 贡品;contribute 贡献;tribe 部落;distribute 分配;attribute 归因于
+trud|推|拉丁|intrude 闯入;extrude 挤出;protrude 突出
+tut|看护|拉丁|tutor 导师;tuition 学费;intuition 直觉
+turb|搅动|拉丁|disturb 打扰;turbine 涡轮;perturb 使不安;turbulent 动荡的
+uni|一|拉丁|uniform 一致的;unite 联合;unique 独特的;universe 宇宙;unicorn 独角兽
+urb|城市|拉丁|urban 城市的;suburb 郊区;urbane 文雅的
+util|用|拉丁|use 使用;useful 有用的;utilize 利用;abuse 滥用
+vac|空|拉丁|vacation 假期;vacant 空的;evacuate 撤离;vacuum 真空
+vad|走|拉丁|invade 入侵;evade 逃避;pervade 弥漫
+vas|走|拉丁|evasion 逃避
+val|强;价值|拉丁|valid 有效的;value 价值;available 可获得的;prevail 盛行;valor 英勇
+vari|变化|拉丁|vary 变化;various 各种各样的;variety 多样性;variable 变量
+veh|携带|拉丁|vehicle 车辆;vehement 激烈的
+vect|携带|拉丁|convey 传达;vector 矢量;convex 凸面的
+vent|来|拉丁|adventure 冒险;event 事件;convenient 方便的;prevent 防止;venture 冒险
+ven|来|拉丁|revenue 收入;avenue 大道;intervene 干预
+ver|真|拉丁|verify 证实;verdict 裁决;veritable 真正的;veracity 真实
+verb|词|拉丁|verb 动词;verbal 言语的;adverb 副词;proverb 谚语
+vest|穿衣|拉丁|vest 背心;invest 投资;divest 脱去
+vi|路|拉丁|via 经由;deviate 偏离;previous 以前的;trivial 琐碎的;viaduct 高架桥
+vict|征服|拉丁|victory 胜利;convince 说服;province 省;evict 驱逐;convict 定罪
+vigil|醒着|拉丁|vigilant 警惕的;vigil 守夜;vigilante 治安维持者
+vir|男人|拉丁|virtue 美德;virile 男性的;triumvir 三巨头之一
+voc|叫;声音|拉丁|voice 声音;vocal 嗓音的;advocate 提倡;provoke 激怒;revoke 撤销
+vol|意志|拉丁|voluntary 自愿的;benevolent 仁慈的;volition 意志
+volv|滚|拉丁|revolve 旋转;evolve 进化;involve 涉及;volume 卷;revolution 革命
+vulner|伤|拉丁|vulnerable 脆弱的;invulnerable 刀枪不入的
+zo|动物|希腊|zoo 动物园;protozoa 原生动物;zoology 动物学
+zyg|结合|希腊|zygote 合子

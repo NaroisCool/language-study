@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不背单词 · 印尼语的底层逻辑</title>
+<style>
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --border:#E8E6DE; --border2:#D6D3C8;
+  --tx:#2C2C2A; --tx2:#6B6A63; --tx3:#96938A;
+  --blue:#185FA5; --blue-bg:#E6F1FB; --blue-bd:#B5D4F4;
+  --teal:#0F6E56; --teal-bg:#E1F5EE;
+  --amber:#854F0B; --amber-bg:#FAEEDA;
+  --red:#B23A2E; --red-bg:#FBEAE7;
+  --gray:#5F5E5A; --gray-bg:#F1EFE8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header.top{background:var(--card);border-bottom:1px solid var(--border);padding:34px 24px 26px;border-top:3px solid var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:26px;font-weight:600;letter-spacing:.5px}
+h1 .sub{font-size:15px;font-weight:400;color:var(--tx2);margin-left:14px;letter-spacing:0}
+.lead{color:var(--tx2);font-size:14px;margin-top:10px;max-width:880px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--gray-bg);border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--tx2)}
+.chip b{color:var(--tx);font-weight:600}
+
+.layout{display:flex;gap:28px;max-width:1180px;margin:24px auto;padding:0 24px;align-items:flex-start}
+nav.side{width:196px;flex:none;position:sticky;top:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+nav.side button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--tx2);cursor:pointer;line-height:1.4}
+nav.side button small{display:block;font-size:11.5px;color:var(--tx3);margin-top:1px}
+nav.side button:hover{background:var(--gray-bg);color:var(--tx)}
+nav.side button.on{background:var(--blue-bg);color:var(--blue);font-weight:600}
+nav.side button.on small{color:var(--blue)}
+main{flex:1;min-width:0}
+section{display:none}
+section.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+h2{font-size:19px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.muted{color:var(--tx2);font-size:13.5px}
+.big-quote{font-size:17px;font-weight:600;line-height:1.6;margin:2px 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pillar{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card)}
+.pillar .n{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.pillar h4{font-size:14.5px;font-weight:600;margin-bottom:6px}
+.pillar p{font-size:12.5px;color:var(--tx2);line-height:1.65}
+.steps{counter-reset:s;margin-top:10px}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 40px;font-size:13.5px;color:var(--tx2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-weight:600;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--tx)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.toolbar input[type=search]{flex:1;min-width:220px;border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:14px;background:var(--card);color:var(--tx)}
+.toolbar input[type=search]:focus{outline:2px solid var(--blue-bd);border-color:var(--blue)}
+.fchip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 13px;font-size:12.5px;color:var(--tx2);cursor:pointer}
+.fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:12.5px;color:var(--tx3);margin-left:auto}
+
+.root-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.root-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.root-card .rh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.root-card .rt{font-size:18px;font-weight:600;color:var(--blue)}
+.root-card .rm{font-size:13px;color:var(--tx2)}
+.root-card ul{list-style:none;margin-top:8px}
+.root-card li{font-size:12.5px;color:var(--tx2);padding:2.5px 0;border-top:1px dashed var(--border)}
+.root-card li b{color:var(--tx);font-weight:600}
+.root-card.flash{outline:2px solid var(--blue)}
+
+table.verbs{width:100%;border-collapse:collapse;font-size:13.5px}
+table.verbs th{text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border)}
+table.verbs td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.verbs tr:last-child td{border-bottom:none}
+table.verbs .v{font-weight:600;color:var(--blue);white-space:nowrap}
+table.verbs .h{color:var(--tx2);font-size:12.5px}
+.formula{background:var(--gray-bg);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--tx2);margin-bottom:14px}
+.formula b{color:var(--tx)}
+
+.story-layout{display:flex;gap:18px;align-items:flex-start}
+.ch-list{width:250px;flex:none;position:sticky;top:16px;max-height:calc(100vh - 60px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+.ch-group{font-size:11.5px;color:var(--tx3);padding:10px 8px 4px;font-weight:600}
+.ch-item{display:block;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px;color:var(--tx2);line-height:1.45}
+.ch-item:hover{background:var(--gray-bg)}
+.ch-item.on{background:var(--blue-bg);color:var(--blue)}
+.ch-item .t{font-weight:600;font-size:13px}
+.ch-item .m{font-size:11px;color:var(--tx3);margin-top:1px}
+.ch-item .rd{color:var(--teal);font-size:11px;margin-left:5px}
+.reader{flex:1;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px 30px}
+.reader h2{font-size:21px}
+.reader .intro{color:var(--tx2);font-size:13px;background:var(--gray-bg);border-left:3px solid var(--border2);padding:8px 14px;border-radius:0 8px 8px 0;margin:10px 0 18px}
+.reader p.story{font-size:16px;line-height:2.0;margin-bottom:1.1em;color:var(--tx)}
+.reader .nav{display:flex;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.btn{border:1px solid var(--border2);background:var(--card);border-radius:8px;padding:7px 16px;font-size:13px;color:var(--tx);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0F4C85;color:#fff}
+.btn.done{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+.vocab{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.vocab .vg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vchip{border:1px solid var(--border);border-radius:6px;padding:2px 9px;font-size:12px;color:var(--tx2);cursor:pointer;background:var(--card)}
+.vchip:hover{border-color:var(--blue);color:var(--blue)}
+.vchip.t1{border-color:var(--blue-bd);color:var(--blue)}
+.vchip.t2{border-color:#9FE1CB;color:var(--teal)}
+.vchip.t3{border-color:#FAC775;color:var(--amber)}
+.vchip.t4{border-color:var(--border2);color:var(--gray)}
+.progress{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.pbar{height:8px;background:var(--gray-bg);border-radius:99px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--tx2);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.w{cursor:pointer;border-radius:2px}
+.w:hover{background:var(--blue-bg)}
+.t1{border-bottom:2px solid rgba(24,95,165,.5)}
+.t2{border-bottom:2px solid rgba(15,110,86,.5)}
+.t3{border-bottom:2px solid rgba(133,79,11,.45)}
+.t4{border-bottom:2px solid rgba(95,94,90,.4)}
+.t0{border-bottom:2px dotted #B4B2A9}
+body.nohl .w{border-bottom:none}
+body.nohl .w:hover{background:none}
+
+#pop{position:fixed;z-index:50;background:var(--card);border:1px solid var(--border2);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:12px 16px;max-width:300px;display:none;font-size:13px}
+#pop .pw{font-size:16px;font-weight:600;color:var(--tx)}
+#pop .pt{font-size:11.5px;color:var(--tx3);margin:2px 0 6px}
+#pop .pg{color:var(--tx2);line-height:1.6}
+#pop .pr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--tx2)}
+#pop .pr b{color:var(--blue)}
+
+.word-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+.word-table th{position:sticky;top:0;background:var(--card);text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--border2);z-index:2}
+.word-table td{padding:6.5px 10px;border-bottom:1px solid var(--border)}
+.word-table tr:hover td{background:var(--gray-bg)}
+.word-table .ww{font-weight:600}
+.word-table .wg{color:var(--tx2);font-size:12.5px}
+.tier{font-size:10.5px;border-radius:5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.tier.t1{background:var(--blue-bg);color:var(--blue)}
+.tier.t2{background:var(--teal-bg);color:var(--teal)}
+.tier.t3{background:var(--amber-bg);color:var(--amber)}
+.tier.t4{background:var(--gray-bg);color:var(--gray)}
+.tier.t5{background:#F5F4EF;color:var(--tx3)}
+.pos{display:inline-block;font-size:10.5px;border-radius:5px;padding:1px 7px;font-weight:600;background:var(--gray-bg);color:var(--gray)}
+.sbadge{font-size:11px;color:var(--teal);cursor:pointer;white-space:nowrap}
+.sbadge:hover{text-decoration:underline}
+.tablewrap{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+
+footer{border-top:1px solid var(--border);padding:26px 24px 40px;color:var(--tx3);font-size:12.5px;text-align:center}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  nav.side{width:100%;position:static;display:flex;flex-wrap:wrap;gap:4px}
+  nav.side button{width:auto}
+  .story-layout{flex-direction:column}
+  .ch-list{width:100%;position:static;max-height:220px}
+  .reader{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>不背单词<span class="sub">印尼语的底层逻辑：拼音拼写 × 词缀公式 × 情景语块 —— 世界上最「诚实」的语言</span></h1>
+    <p class="lead">印尼语可能是对初学者最友好的语言：<b>写出来就是读出来</b>（拼音化拼写），动词<b>永远不变形</b>——没有变位、没有时态、没有阴阳性、没有单复数变化。它唯一的语法引擎是<b>词缀系统</b>（meN-/di-/ber-/ter-/peN-/ke-…-an），时间靠 sudah / sedang / akan 三个词直接表达。剩下的事，就是把 <b>几百个高频词 + 几十个生存语块</b>放进真实对话里反复遇见。</p>
+    <div class="chips" id="statChips"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main>
+    <section id="sec-method" class="on">
+      <div class="card">
+        <div class="big-quote">“印尼语把所有「语法难点」都换成了词缀公式：动词不变形，时间靠三个词，复数就是写两遍。”</div>
+        <p class="muted">这是全站的起点。如果说英语的基本粒子是空间介词、法语的基本粒子是发音规则，那么印尼语的基本粒子就是<b>词缀</b>。它没有动词变位：makan 永远是 makan，「吃了」= sudah makan，「正在吃」= sedang makan，「将吃」= akan makan。它真正的系统只有一个：<b>词根 + 词缀 = 一切</b>。meN- 把词根变主动动词（baca → membaca），di- 变被动（ditulis 被写），peN- 变「做这事的人」（penulis 作家），ke-…-an 变抽象名词（bahagia → kebahagiaan 幸福）。鼻音变化规律（p→mem、t→men、s→meny、k→meng）学会一套，两套（meN- 和 peN-）都会。而流利的对话，靠的是把高频词和生存语块放进真实情景里反复遇见。</p>
+        <div class="grid3">
+          <div class="pillar"><span class="n">系统一</span><h4>发音逻辑</h4><p>拼音化拼写，一字一音。只需记住少数特例：c=「吃」、e 两读、ng/ny/kh、词末 k 不爆破。看到词就能读。</p></div>
+          <div class="pillar"><span class="n">系统二</span><h4>词缀公式</h4><p>印尼语唯一的语法引擎。8 组词缀公式覆盖派生词；sudah/sedang/akan 三个词解决全部「时态」；没有阴阳性、没有变位。</p></div>
+          <div class="pillar"><span class="n">系统三</span><h4>情景语块</h4><p>语言是预制模块。母语者大脑存的是 terima kasih、boleh minta、berapa harganya，不是孤立单词。放进对话里学。</p></div>
+        </div>
+        <h3>故事层：高频词织进 10 篇情景对话</h3>
+        <p class="muted">十篇原创情景对话（咖啡馆、问路、酒店、市场砍价、交朋友、做客、餐厅、看病、电话、告别），覆盖日常交流的全部高频场景。核心高频词在对话中真实出现——阅读时点开任意带下划线的单词即可查看中文释义、词频层级与词性；带词缀的词（membaca、dijual、bukunya）会自动归并到词根（baca、jual、buku）。未覆盖的词可在「高频词表」中补强。</p>
+        <h3>如何使用本站</h3>
+        <ol class="steps">
+          <li><b>读对话。</b>从第 1 篇开始每天读一两篇，遇到带下划线的词点开看释义，先<b>猜</b>再验证——猜意思比查词典更重要。</li>
+          <li><b>标记已读。</b>每读完一篇点「标记读完」，顶部进度条会显示你已解锁的高频词。</li>
+          <li><b>攻破发音。</b>在「发音逻辑」页逐条读规则与例词——这是最快的一步，印尼语发音对中文母语者几乎没有障碍。</li>
+          <li><b>套用公式。</b>在「语法公式」页看词缀怎么派生单词、时间词怎么代替时态、疑问和否定怎么套模板。</li>
+          <li><b>查漏补缺。</b>在「高频词表」按层级或场景搜索任意单词，标有「对话」的说明你已在哪篇里遇过它。</li>
+        </ol>
+        <h3>关于“一个网站能否教会交流”的真相</h3>
+        <p class="muted">本站的定位是给你<b>完整的系统与工具包</b>：发音规则让你“读得对、听得懂”，词缀公式让你“造得出词”，情景对话让你“张得开嘴”。印尼语被语言学界公认为<b>最容易达到日常交流水平的语言之一</b>——读完本站、把 10 篇对话读到能脱稿复述，你已具备日常交流的表达骨架；再找语伴做 10–20 小时真实对话，就能稳定交流。网站负责“把系统装进你脑子”，练习负责“让系统跑起来”。</p>
+      </div>
+    </section>
+
+    <section id="sec-phonetics">
+      <div class="card">
+        <h2>发音逻辑 · 看到什么读什么</h2>
+        <p class="muted">印尼语用拉丁字母、拼写高度拼音化：一个字母基本只对应一个音。掌握下面这几条特例（c、e、ng、ny、kh、词末 k），你就能把任何生词直接读出来——这是三门语言里最省心的一步。</p>
+        <div class="toolbar">
+          <input type="search" id="phSearch" placeholder="搜索规则或例词，如 鼻音 / ng / makan…">
+          <span class="count" id="phCount"></span>
+        </div>
+        <div id="phList"></div>
+      </div>
+    </section>
+
+    <section id="sec-grammar">
+      <div class="card">
+        <h2>语法公式 · 词根 + 词缀 = 一切</h2>
+        <p class="muted">印尼语没有动词变位、没有时态、没有阴阳性。它的全部「语法」都在这一页：8 组词缀公式负责造词，3 个时间词（sudah/sedang/akan）负责「时态」，疑问词原地不动。看词缀如何派生、时间如何表达、否定如何分界。</p>
+        <div class="toolbar">
+          <span class="fchip on" data-g="all">全部</span>
+          <span class="fchip" data-g="verb">词缀公式</span>
+          <span class="fchip" data-g="tense">时间公式</span>
+          <span class="fchip" data-g="gender">名词与复数</span>
+          <span class="fchip" data-g="struct">疑问/否定</span>
+          <span class="count" id="grammarCount"></span>
+        </div>
+        <div id="grammarList"></div>
+      </div>
+    </section>
+
+    <section id="sec-story">
+      <div class="progress" id="progCard"></div>
+      <div class="story-layout">
+        <div class="ch-list" id="chList"></div>
+        <div class="reader" id="reader"></div>
+      </div>
+    </section>
+
+    <section id="sec-words">
+      <div class="card">
+        <h2>高频词表 · 完整参考</h2>
+        <p class="muted">按大致频率排序的核心高频词，标注词性与层级。「对话」列显示该词在情景对话中出现的篇章。带词缀的派生词（membantu、kesulitan）阅读时会自动归并到这里的词根。</p>
+        <div class="toolbar">
+          <input type="search" id="wordSearch" placeholder="搜索印尼语单词或中文释义…">
+          <span class="fchip on" data-t="0">全部</span>
+          <span class="fchip" data-t="1">第 1 级</span>
+          <span class="fchip" data-t="2">第 2 级</span>
+          <span class="fchip" data-t="3">第 3 级</span>
+          <span class="fchip" data-t="4">第 4 级</span>
+          <span class="fchip" id="onlyStory">只看对话出现过</span>
+          <span class="count" id="wordCount"></span>
+        </div>
+        <div class="tablewrap">
+          <table class="word-table">
+            <thead><tr><th style="width:150px">单词</th><th style="width:70px">词性</th><th style="width:70px">层级</th><th>释义</th><th style="width:110px">对话</th></tr></thead>
+            <tbody id="wordBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="pop"></div>
+<footer>不背单词 · 印尼语的底层逻辑 · 词频分层为基于通用语料的近似排序 · 发音规则为印尼语主流规律 · 全部内容可离线使用</footer>
+
+<script>
+const DATA = __DATA__;
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const TIER_NAME = {1:"第 1 级 · 最高频核心",2:"第 2 级 · 高频",3:"第 3 级 · 次高频",4:"第 4 级 · 常用",5:"拓展词汇",0:"对话词汇"};
+const PROG_KEY = "id_logic_progress_v1";
+
+function getProgress(){ try{ return JSON.parse(localStorage.getItem(PROG_KEY)||"[]"); }catch(e){ return []; } }
+function setProgress(a){ localStorage.setItem(PROG_KEY, JSON.stringify(a)); }
+
+const WORDS_MAP = {};
+DATA.words.forEach(r=>{ WORDS_MAP[r[0].toLowerCase()] = r; });
+Object.keys(DATA.extra).forEach(w=>{ if(!WORDS_MAP[w.toLowerCase()]) WORDS_MAP[w.toLowerCase()] = [w, DATA.extra[w], 0, "助"]; });
+
+function renderStats(){
+  const s = DATA.stats;
+  $("#statChips").innerHTML = [
+    ["发音规则", s.phonRules+" 条"],["语法公式", s.grammarCards+" 张"],["核心高频词", s.words+" 个"],
+    ["情景对话", s.chapters+" 篇"],["对话词数", s.tokens.toLocaleString()+" 词"],
+    ["对话覆盖核心词", s.covered+" / "+s.coreVocab+"（"+s.coveredPct+"%）"]
+  ].map(c=>'<span class="chip">'+c[0]+' <b>'+c[1]+'</b></span>').join("");
+}
+
+/* ---------- nav ---------- */
+const NAV = [["method","方法 · 三套系统","为什么印尼语可以不靠背"],["phonetics","发音逻辑","~"+DATA.stats.phonRules+" 条拼读规则"],["grammar","语法公式",DATA.stats.grammarCards+" 张可推导卡片"],["story","情景对话",DATA.stats.chapters+" 篇原创 · 点词即查"],["words","高频词表",DATA.stats.words+" 词 · 完整参考"]];
+function renderNav(){
+  $("#nav").innerHTML = NAV.map(n=>'<button data-s="'+n[0]+'">'+n[1]+'<small>'+n[2]+'</small></button>').join("");
+  $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+}
+function show(id){
+  $$("section").forEach(s=>s.classList.remove("on"));
+  $("#sec-"+id).classList.add("on");
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.s===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- phonetics ---------- */
+let phFilter = {q:""};
+function renderPhonetics(){
+  const q = phFilter.q.trim().toLowerCase();
+  let html = ""; let total = 0;
+  DATA.phonetics.forEach(cat=>{
+    const rules = cat.rules.filter(r=>{
+      if(!q) return true;
+      const hay = (r.name+" "+r.rule+" "+r.ex.map(e=>e.fr+" "+e.zh+" "+(e.ipa||"")+" "+(e.note||"")).join(" ")).toLowerCase();
+      return hay.includes(q);
+    });
+    if(!rules.length) return;
+    html += '<h3 style="margin-top:18px">'+cat.cat+'</h3>';
+    rules.forEach(r=>{
+      total++;
+      html += '<div class="root-card" style="margin-bottom:12px"><div class="rh"><span class="rt">'+r.name+'</span></div>'+
+        '<p class="muted" style="margin:6px 0 8px">'+r.rule+'</p>'+
+        '<table class="verbs"><thead><tr><th style="width:140px">拼写 / 词</th><th style="width:130px">读音提示</th><th style="width:100px">含义</th><th>说明</th></tr></thead><tbody>'+
+        r.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td class="h">'+(e.ipa||"")+'</td><td>'+e.zh+'</td><td class="h">'+(e.note||"")+'</td></tr>').join("")+
+        '</tbody></table></div>';
+    });
+  });
+  $("#phList").innerHTML = html || '<p class="muted">没有匹配的规则。</p>';
+  $("#phCount").textContent = total+" 条规则";
+}
+
+/* ---------- grammar ---------- */
+let gFilter = {type:"all"};
+const NUM = ["①","②","③","④","⑤","⑥","⑦","⑧"];
+function grammarCards(){
+  const G = DATA.grammar; const cards = [];
+  if(gFilter.type==="all"||gFilter.type==="verb"){
+    G.groups.forEach(g=>{
+      cards.push({type:"verb", title:"词缀公式 · "+g.pattern+"（"+g.model+"）", body:
+        '<p class="muted" style="margin-bottom:8px">'+g.zh+'</p>'+
+        '<table class="verbs"><tbody>'+g.present.map((p,i)=>'<tr><td class="v">'+NUM[i]+'</td><td>'+p+'</td></tr>').join("")+'</tbody></table>'+
+        (g.note?'<p class="muted" style="margin-top:8px">'+g.note+'</p>':'')});
+    });
+    G.irregulars.forEach(v=>{
+      cards.push({type:"verb", title:"万能助动词 · "+v.verb+"（"+v.zh+"）", body:
+        '<table class="verbs"><thead><tr><th style="width:180px">搭配</th><th>例句</th></tr></thead><tbody>'+
+        v.rows.map(r=>'<tr><td class="v">'+r[0]+'</td><td>'+r[1]+'</td></tr>').join("")+
+        '</tbody></table>'});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="tense"){
+    G.tenses.forEach(t=>{
+      cards.push({type:"tense", title:t.name, body:'<div class="formula">'+t.build+'</div><table class="verbs"><tbody>'+
+        t.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="gender"){
+    G.gender.forEach(g=>{
+      cards.push({type:"gender", title:"名词与复数 · "+g.rule, body:'<table class="verbs"><tbody>'+
+        g.ex.map(e=>'<tr><td class="v">'+e.w+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'+
+        (g.note?'<p class="muted" style="margin-top:6px">'+g.note+'</p>':'')});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="struct"){
+    G.struct.forEach(s=>{
+      cards.push({type:"struct", title:s.name, body:'<div class="formula">'+s.pattern+'</div><table class="verbs"><tbody>'+
+        s.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'});
+    });
+  }
+  return cards;
+}
+function renderGrammar(){
+  const cards = grammarCards();
+  $("#grammarCount").textContent = cards.length+" 张卡片";
+  $("#grammarList").innerHTML = cards.map(c=>'<div class="root-card" data-type="'+c.type+'" style="margin-bottom:12px"><div class="rh"><span class="rt">'+c.title+'</span></div>'+c.body+'</div>').join("");
+}
+
+/* ---------- story ---------- */
+let curCh = 0;
+function renderChapterList(){
+  const prog = getProgress();
+  let html = ""; let lastGroup = "";
+  DATA.chapters.forEach((c,i)=>{
+    if(c.group!==lastGroup){ html += '<div class="ch-group">'+c.group+'</div>'; lastGroup = c.group; }
+    const rd = prog.includes(c.id) ? '<span class="rd">✓ 已读</span>' : "";
+    html += '<button class="ch-item" data-i="'+i+'"><span class="t">'+(i+1)+'. '+c.title+'</span>'+rd+'<div class="m">'+c.ntok+' 词 · 核心词 '+c.core.length+'</div></button>';
+  });
+  $("#chList").innerHTML = html;
+  $$("#chList .ch-item").forEach(b=>b.onclick=()=>openChapter(+b.dataset.i));
+}
+function openChapter(i){
+  curCh = i;
+  const c = DATA.chapters[i];
+  const prog = getProgress();
+  const done = prog.includes(c.id);
+  $("#reader").innerHTML =
+    '<h2>'+(i+1)+'. '+c.title+'</h2>'+
+    '<div class="intro">'+c.intro+'</div>'+
+    c.paras.map(p=>'<p class="story">'+p+'</p>').join("")+
+    '<div class="legend">'+
+      '<span><span class="dot" style="background:#185FA5"></span>第 1 级</span>'+
+      '<span><span class="dot" style="background:#0F6E56"></span>第 2 级</span>'+
+      '<span><span class="dot" style="background:#854F0B"></span>第 3 级</span>'+
+      '<span><span class="dot" style="background:#5F5E5A"></span>第 4 级</span>'+
+      '<span><span class="dot" style="background:#B4B2A9"></span>对话词</span>'+
+      '<span style="margin-left:auto">点击带下划线的单词查看释义与词性</span>'+
+    '</div>'+
+    '<div class="vocab"><h3 style="margin:0">本篇核心词（'+c.core.length+'）</h3><div class="vg">'+
+      c.core.map(w=>{ return '<span class="vchip t'+tierOf(w)+'" data-w="'+w+'">'+w+'</span>'; }).join("")+
+    '</div></div>'+
+    '<div class="nav">'+
+      '<button class="btn" id="prevCh" '+(i===0?"disabled":"")+'>← 上一篇</button>'+
+      '<button class="btn '+(done?"done":"primary")+'" id="markCh">'+(done?"✓ 已读完（点击取消）":"标记读完本篇")+'</button>'+
+      '<button class="btn" id="nextCh" '+(i===DATA.chapters.length-1?"disabled":"")+'>下一篇 →</button>'+
+    '</div>';
+  $$("#reader .w, #reader .vchip").forEach(el=>el.onclick=e=>{ e.stopPropagation(); showPop(el, e); });
+  const mk = $("#markCh");
+  if(mk) mk.onclick=()=>{
+    let p = getProgress();
+    if(p.includes(c.id)) p = p.filter(x=>x!==c.id); else p.push(c.id);
+    setProgress(p); renderProgress(); renderChapterList(); openChapter(i);
+  };
+  const pv = $("#prevCh"); if(pv) pv.onclick=()=>openChapter(i-1);
+  const nx = $("#nextCh"); if(nx) nx.onclick=()=>openChapter(i+1);
+  $$("#chList .ch-item").forEach(b=>b.classList.toggle("on", +b.dataset.i===i));
+  $("#reader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function tierOf(w){
+  const r = WORDS_MAP[w.toLowerCase()];
+  return r ? (r[2]||0) : 5;
+}
+function renderProgress(){
+  const prog = getProgress();
+  const covered = new Set();
+  DATA.chapters.forEach(c=>{ if(prog.includes(c.id)) c.core.forEach(w=>covered.add(w)); });
+  const pct = DATA.stats.covered ? Math.round(covered.size/DATA.stats.covered*100) : 0;
+  const nohl = document.body.classList.contains("nohl");
+  $("#progCard").innerHTML =
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px">'+
+    '<span><b>阅读进度</b>　已读 <b>'+prog.length+'</b> / '+DATA.chapters.length+' 篇</span>'+
+    '<span><b>词汇解锁</b>　<b>'+covered.size+'</b> / '+DATA.stats.covered+' 个核心高频词（'+pct+'%）</span>'+
+    '<button class="btn" id="hlBtn" style="padding:3px 12px;font-size:12px">'+(nohl?"显示高亮":"隐藏高亮")+'</button></div>'+
+    '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="legend" style="margin-top:10px"><span style="color:var(--tx3)">提示：先通读 10 篇对话，再回看发音与语法公式，效果最佳。遇到不懂的词先猜，再点开验证。</span></div>';
+  const hb = $("#hlBtn");
+  if(hb) hb.onclick = ()=>{ document.body.classList.toggle("nohl"); renderProgress(); };
+}
+
+/* ---------- popover ---------- */
+function showPop(el, e){
+  const w = el.dataset.w;
+  if(!w) return;
+  const row = WORDS_MAP[w.toLowerCase()];
+  let tier = row ? row[2] : 0;
+  let g = row ? row[1] : "";
+  let pos = row ? row[3] : "";
+  let html = '<div class="pw">'+w+'</div>'+
+    '<div class="pt">'+(TIER_NAME[tier]||"")+(pos?(' · '+pos):'')+'</div>'+
+    '<div class="pg">'+(g||"（未收录释义）")+'</div>';
+  const pop = $("#pop");
+  pop.innerHTML = html;
+  pop.style.display = "block";
+  const x = Math.min(e.clientX+12, window.innerWidth-310);
+  const y = Math.min(e.clientY+14, window.innerHeight-160);
+  pop.style.left = x+"px"; pop.style.top = y+"px";
+}
+document.addEventListener("click", e=>{
+  const pop = $("#pop");
+  if(pop && !pop.contains(e.target) && !e.target.classList.contains("w") && !e.target.classList.contains("vchip")) pop.style.display="none";
+});
+
+/* ---------- words ---------- */
+let wordFilter = {q:"", t:0, story:false};
+let wordLimit = 800;
+function renderWords(){
+  const q = wordFilter.q.trim().toLowerCase();
+  const list = DATA.words.filter(r=>{
+    if(wordFilter.t && r[2]!==wordFilter.t) return false;
+    if(wordFilter.story && !r[4]) return false;
+    if(!q) return true;
+    return r[0].toLowerCase().includes(q) || (r[1]||"").toLowerCase().includes(q);
+  });
+  $("#wordCount").textContent = list.length+" 个";
+  const shown = list.slice(0, wordLimit);
+  $("#wordBody").innerHTML = shown.map(r=>{
+    const sb = r[4] ? '<span class="sbadge" data-ch="'+r[4]+'">对话 '+(r[5]>1?'+'+(r[5]-1):'')+'</span>' : '<span style="color:var(--tx3);font-size:11.5px">词表独有</span>';
+    const ps = r[3] ? '<span class="pos">'+r[3]+'</span>' : '';
+    return '<tr><td class="ww">'+r[0]+'</td><td>'+ps+'</td><td><span class="tier t'+r[2]+'">T'+r[2]+'</span></td><td class="wg">'+r[1]+'</td><td>'+sb+'</td></tr>';
+  }).join("");
+  const more = list.length > shown.length ? '<tr><td colspan="5" style="text-align:center;padding:14px"><button class="btn" id="loadMore">显示更多（还有 '+(list.length-shown.length)+' 个）</button></td></tr>' : "";
+  $("#wordBody").innerHTML += more;
+  const lm = $("#loadMore");
+  if(lm) lm.onclick = ()=>{ wordLimit += 800; renderWords(); };
+  $$("#wordBody .sbadge").forEach(b=>b.onclick=()=>{
+    const i = DATA.chapters.findIndex(c=>c.id===b.dataset.ch);
+    if(i>=0){ show("story"); openChapter(i); }
+  });
+}
+
+/* ---------- init ---------- */
+renderStats(); renderNav(); renderPhonetics(); renderGrammar(); renderChapterList(); openChapter(0); renderProgress(); renderWords();
+$("#phSearch").oninput = e=>{ phFilter.q = e.target.value; renderPhonetics(); };
+$$("#sec-grammar .fchip[data-g]").forEach(c=>c.onclick=()=>{
+  $$("#sec-grammar .fchip[data-g]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); gFilter.type = c.dataset.g; renderGrammar();
+});
+$("#wordSearch").oninput = e=>{ wordFilter.q = e.target.value; wordLimit = 800; renderWords(); };
+$$("#sec-words .fchip[data-t]").forEach(c=>{
+  c.onclick=()=>{
+    $$("#sec-words .fchip[data-t]").forEach(x=>x.classList.remove("on"));
+    c.classList.add("on"); wordFilter.t = +c.dataset.t; wordLimit = 800; renderWords();
+  };
+});
+$("#onlyStory").onclick = ()=>{
+  wordFilter.story = !wordFilter.story;
+  $("#onlyStory").classList.toggle("on", wordFilter.story);
+  wordLimit = 800; renderWords();
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Title: À l'hôtel
+Intro: 你抵达酒店，办理入住手续。注意阴性名词的「la clé（钥匙）」和楼层表达「au deuxième étage」。
+Bonsoir, monsieur. Vous avez une réservation ?
+Oui, j'ai une réservation. Le nom est Martin.
+Très bien, monsieur Martin. Votre chambre est au deuxième étage. Le numéro est 205.
+Merci. Où est la clé ?
+Voilà la clé. Le petit-déjeuner est à huit heures. Bonne nuit !
+Merci, bonne nuit.

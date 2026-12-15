@@ -1,0 +1,40 @@
+{
+  "groups":[
+    {"pattern":"meN-","model":"membaca","zh":"主动动词前缀：加在词根前 = 「做某事」。鼻音随词根首字母变化（这就是 N 的含义）：b/p → mem-（p 脱落）、d/t → men-（t 脱落）、s → meny-（s 脱落）、k/g/h/元音 → meng-（k 脱落）、l/m/n/r/w → me-。","present":["baca → membaca（读）","tulis → menulis（写）","sapu → menyapu（扫）","kirim → mengirim（寄）","lihat → melihat（看）","masak → memasak（做饭）"],"note":"口语里常直接用词根：mau makan?（要吃吗？）不必句句 meN-。"},
+    {"pattern":"di-","model":"ditulis","zh":"被动前缀：把动作的承受者放到句首。印尼人日常大量使用被动句，比英语的被动更常见。","present":["tulis → ditulis（被写）","jual → dijual（被出售）","buat → dibuat（被制作）","bantu → dibantu（被帮助）","pilih → dipilih（被选中）","baca → dibaca（被阅读）"],"note":"Rumah ini dijual. = 这房子在出售。招牌上极常见。"},
+    {"pattern":"ber-","model":"berjalan","zh":"「拥有 / 进行 / 穿戴」前缀：把一个名词或动词变成「正在做/拥有某物」的动词。","present":["jalan → berjalan（走路）","main → bermain（玩耍）","kerja → bekerja（工作）","bicara → berbicara（讲话）","kata → berkata（说道）","sepeda → bersepeda（骑自行车）"],"note":"少数词变形：ajar → belajar（学习）、tidur → tertidur 属 ter-。单独记忆即可。"},
+    {"pattern":"ter-","model":"terbesar","zh":"两个功能：①加形容词 = 最高级「最」；②加动词 = 「不小心 / 意外发生」。","present":["besar → terbesar（最大的）","baik → terbaik（最好的）","buka → terbuka（开着的）","tidur → tertidur（不小心睡着）","kenal → terkenal（出名的）","lambat → terlambat（迟到）"],"note":"最高级另一个说法是 paling + 形容词，更口语：paling enak（最好吃）。"},
+    {"pattern":"peN-","model":"penulis","zh":"「做这件事的人 / 工具」：构词逻辑与 meN- 完全平行（同样的鼻音变化），学会一套等于学会两套。","present":["tulis → penulis（作家）","baca → pembaca（读者）","ajar → pengajar（教师）","nyanyi → penyanyi（歌手）","main → pemain（球员 / 玩家）","bantu → pembantu（帮手）"],"note":"英语 -er（teach→teacher）的印尼版。"},
+    {"pattern":"ke-...-an","model":"kebahagiaan","zh":"两头夹住词根 = 抽象名词，相当于英语 -ness / -tion。这是印尼语最「公式化」的造词机器。","present":["bahagia → kebahagiaan（幸福）","sehat → kesehatan（健康）","aman → keamanan（安全）","indah → keindahan（美丽）","sulit → kesulitan（困难）","bersih → kebersihan（卫生）"],"note":"看到 ke-...-an 直接拆中间词根翻译，命中率极高。"},
+    {"pattern":"-kan","model":"bacakan","zh":"「为某人做 / 使…发生」：给动作加一个受益对象或使动含义。口语请求里超高频。","present":["baca → bacakan（读给我听）","kirim → kirimkan（寄给我）","masak → masakkan（做饭给他吃）","ambil → ambilkan（帮我拿）","buka → bukakan（帮我开）","jelas → jelaskan（解释清楚）"],"note":"Tolong ambilkan kunci saya. = 请帮我拿钥匙。"},
+    {"pattern":"-i","model":"duduki","zh":"「作用于对象 / 反复做」：动作直接落在某个地点或对象上。","present":["duduk → duduki（坐在…上）","masuk → masuki（进入某处）","datang → datangi（登门造访）","telepon → teleponi（打电话给某人）","tanya → tanyai（追问）","kirim → kirimi（一再寄给）"],"note":"初学者先把 -kan 用熟，-i 见到能认即可。"}
+  ],
+  "irregulars":[
+    {"verb":"bisa","zh":"能 / 会（能力）","rows":[["bisa + 动词","bisa bicara（会说）"],["bisa + 名词","bisa bahasa Indonesia（会印尼语）"],["口语反问","Bisa?（行不行？）"]]},
+    {"verb":"harus","zh":"必须 / 应该","rows":[["harus + 动词","harus pergi（必须走）"],["否定","tidak harus（不必）"]]},
+    {"verb":"mau","zh":"想要（最口语）","rows":[["mau + 动词","mau makan（想吃）"],["mau + 名词","mau kopi（要咖啡）"],["疑问","Mau ikut?（要一起吗？）"]]},
+    {"verb":"ingin","zh":"想要（稍正式）","rows":[["ingin + 动词","ingin belajar（想学）"],["书面常用","kami ingin...（我们想…）"]]},
+    {"verb":"boleh","zh":"可以（许可）","rows":[["boleh + 动词","boleh masuk?（可以进吗？）"],["禁止","tidak boleh（不可以）"]]},
+    {"verb":"perlu","zh":"需要","rows":[["perlu + 名词","perlu waktu（需要时间）"],["否定常用","tidak perlu（不用）= 不必客气"]]}
+  ],
+  "tenses":[
+    {"name":"时间公式 · sudah（已经）","build":"<b>sudah + 动词</b>——动词永远不变形。sudah makan = 已经吃了。回答时单说 Sudah. 就是「吃过了」。","ex":[{"fr":"Saya sudah makan.","zh":"我已经吃过了。"},{"fr":"Dia sudah pulang.","zh":"他已经回去了。"},{"fr":"Sudah siap?","zh":"准备好了吗？"}]},
+    {"name":"时间公式 · sedang（正在）","build":"<b>sedang + 动词</b> = 进行时。sedang makan = 正在吃。","ex":[{"fr":"Saya sedang bekerja.","zh":"我正在工作。"},{"fr":"Ibu sedang rapat.","zh":"（那位）女士正在开会。"}]},
+    {"name":"时间公式 · akan（将要）","build":"<b>akan + 动词</b> = 将来时。口语里更常用 nanti：nanti saya telepon = 我待会儿打给你。","ex":[{"fr":"Saya akan kembali.","zh":"我会回来的。"},{"fr":"Nanti kita makan bersama.","zh":"待会儿我们一起吃饭。"}]},
+    {"name":"时间公式 · belum（还没）","build":"<b>belum + 动词</b> = 还没做（暗示以后会做）。这是印尼人挂在嘴边的词。","ex":[{"fr":"Saya belum makan.","zh":"我还没吃。"},{"fr":"Belum tahu.","zh":"还不知道。"},{"fr":"Sudah beli? — Belum.","zh":"买了吗？——还没。"}]},
+    {"name":"时间公式 · pernah（曾经）","build":"<b>pernah + 动词</b> = 曾经做过；belum pernah = 从来没。","ex":[{"fr":"Saya pernah ke Bali.","zh":"我去过巴厘岛。"},{"fr":"Belum pernah coba.","zh":"从来没试过。"}]}
+  ],
+  "gender":[
+    {"rule":"复数 = 把名词写两遍（重叠）","ex":[{"w":"buku → buku-buku","zh":"书 → 多本书"},{"w":"anak → anak-anak","zh":"孩子 → 孩子们"},{"w":"rumah → rumah-rumah","zh":"房子 → 多栋房子"},{"w":"orang → orang-orang","zh":"人 → 人们"}],"note":"有数字或 banyak（很多）时不重叠：dua buku（两本书），不说 dua buku-buku。"},
+    {"rule":"-nya = 「这/那/他的」万能小尾巴","ex":[{"w":"buku → bukunya","zh":"那本书 / 他的书"},{"w":"nama → namanya","zh":"他的名字"},{"w":"kopi → kopinya","zh":"那杯咖啡"},{"w":"harga → harganya","zh":"它的价格"}],"note":"口语里 -nya 也单纯表示「那个」，是最高频后缀。"},
+    {"rule":"量词：数字和名词之间加「单位」","ex":[{"w":"tiga orang","zh":"三个人（人用 orang）"},{"w":"dua buah mangga","zh":"两个芒果（通用 buah）"},{"w":"seekor kucing","zh":"一只猫（动物用 ekor）"},{"w":"segelas air","zh":"一杯水"}],"note":"口语里常省略：tiga mangga 也能听懂。"},
+    {"rule":"语序：名词在前，修饰在后","ex":[{"w":"rumah besar","zh":"大房子（房子+大）"},{"w":"nasi goreng","zh":"炒饭（饭+炒）"},{"w":"bahasa Indonesia","zh":"印尼语（语言+印尼）"},{"w":"orang Tiongkok","zh":"中国人（人+中国）"}],"note":"和法语一样「先说东西再说特征」，和中文相反，套上公式就顺。"}
+  ],
+  "struct":[
+    {"name":"否定 · tidak 还是 bukan？","pattern":"<b>tidak</b> + 动词/形容词；<b>bukan</b> + 名词。就这一条分界。口语里 tidak 常说成 nggak / gak。","ex":[{"fr":"Saya tidak lapar.","zh":"我不饿。（形容词前 tidak）"},{"fr":"Dia tidak datang.","zh":"他没来。（动词前 tidak）"},{"fr":"Ini bukan buku saya.","zh":"这不是我的书。（名词前 bukan）"}]},
+    {"name":"疑问 · apakah 是非问","pattern":"<b>apakah + 陈述句</b> = 正式是非问；口语直接在句尾升调或加 -kah / kan：Sudah makan? Enak, kan?","ex":[{"fr":"Apakah Anda sudah makan?","zh":"您吃过了吗？（正式）"},{"fr":"Sudah makan?","zh":"吃了吗？（口语）"},{"fr":"Enak, kan?","zh":"好吃吧？（反问）"}]},
+    {"name":"疑问 · 疑问词原地不动","pattern":"疑问词<b>放在答案的位置上</b>，句子语序不变——不用倒装，比英法都简单。","ex":[{"fr":"Kamu tinggal di mana?","zh":"你住在哪里？（在+哪里）"},{"fr":"Ini berapa?","zh":"这个多少钱？（是+多少）"},{"fr":"Kapan berangkat?","zh":"什么时候出发？"}]},
+    {"name":"禁止 · jangan + 动词","pattern":"<b>jangan + 动词</b> = 别做某事。常见于标语和提醒。","ex":[{"fr":"Jangan khawatir.","zh":"别担心。"},{"fr":"Jangan lupa.","zh":"别忘了。"},{"fr":"Jangan makan yang pedas.","zh":"别吃辣的。"}]},
+    {"name":"礼貌请求 · tolong / silakan / coba","pattern":"<b>tolong</b> + 动词 = 请帮我…；<b>silakan</b> = 请自便；<b>coba</b> = 你试试（怂恿）。","ex":[{"fr":"Tolong bukakan pintu.","zh":"请帮忙开门。"},{"fr":"Silakan duduk.","zh":"请坐。"},{"fr":"Coba ini, enak!","zh":"尝尝这个，好吃！"}]}
+  ]
+}

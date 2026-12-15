@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不背单词 · 法语的底层逻辑</title>
+<style>
+:root{
+  --bg:#FAFAF8; --card:#FFFFFF; --border:#E8E6DE; --border2:#D6D3C8;
+  --tx:#2C2C2A; --tx2:#6B6A63; --tx3:#96938A;
+  --blue:#185FA5; --blue-bg:#E6F1FB; --blue-bd:#B5D4F4;
+  --teal:#0F6E56; --teal-bg:#E1F5EE;
+  --amber:#854F0B; --amber-bg:#FAEEDA;
+  --red:#B23A2E; --red-bg:#FBEAE7;
+  --gray:#5F5E5A; --gray-bg:#F1EFE8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+header.top{background:var(--card);border-bottom:1px solid var(--border);padding:34px 24px 26px;border-top:3px solid var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:26px;font-weight:600;letter-spacing:.5px}
+h1 .sub{font-size:15px;font-weight:400;color:var(--tx2);margin-left:14px;letter-spacing:0}
+.lead{color:var(--tx2);font-size:14px;margin-top:10px;max-width:880px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:var(--gray-bg);border:1px solid var(--border);border-radius:999px;padding:3px 12px;font-size:12.5px;color:var(--tx2)}
+.chip b{color:var(--tx);font-weight:600}
+
+.layout{display:flex;gap:28px;max-width:1180px;margin:24px auto;padding:0 24px;align-items:flex-start}
+nav.side{width:196px;flex:none;position:sticky;top:20px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+nav.side button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 12px;border-radius:8px;font-size:14px;color:var(--tx2);cursor:pointer;line-height:1.4}
+nav.side button small{display:block;font-size:11.5px;color:var(--tx3);margin-top:1px}
+nav.side button:hover{background:var(--gray-bg);color:var(--tx)}
+nav.side button.on{background:var(--blue-bg);color:var(--blue);font-weight:600}
+nav.side button.on small{color:var(--blue)}
+main{flex:1;min-width:0}
+section{display:none}
+section.on{display:block}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+h2{font-size:19px;font-weight:600;margin-bottom:6px}
+h3{font-size:15px;font-weight:600;margin:18px 0 8px}
+.muted{color:var(--tx2);font-size:13.5px}
+.big-quote{font-size:17px;font-weight:600;line-height:1.6;margin:2px 0 12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.pillar{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card)}
+.pillar .n{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:600;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.pillar h4{font-size:14.5px;font-weight:600;margin-bottom:6px}
+.pillar p{font-size:12.5px;color:var(--tx2);line-height:1.65}
+.steps{counter-reset:s;margin-top:10px}
+.steps li{list-style:none;counter-increment:s;position:relative;padding:8px 0 8px 40px;font-size:13.5px;color:var(--tx2)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--blue-bg);color:var(--blue);font-weight:600;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.steps li b{color:var(--tx)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.toolbar input[type=search]{flex:1;min-width:220px;border:1px solid var(--border2);border-radius:8px;padding:8px 12px;font-size:14px;background:var(--card);color:var(--tx)}
+.toolbar input[type=search]:focus{outline:2px solid var(--blue-bd);border-color:var(--blue)}
+.fchip{border:1px solid var(--border);background:var(--card);border-radius:999px;padding:4px 13px;font-size:12.5px;color:var(--tx2);cursor:pointer}
+.fchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.count{font-size:12.5px;color:var(--tx3);margin-left:auto}
+
+.root-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:12px}
+.root-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.root-card .rh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.root-card .rt{font-size:18px;font-weight:600;color:var(--blue)}
+.root-card .rm{font-size:13px;color:var(--tx2)}
+.root-card ul{list-style:none;margin-top:8px}
+.root-card li{font-size:12.5px;color:var(--tx2);padding:2.5px 0;border-top:1px dashed var(--border)}
+.root-card li b{color:var(--tx);font-weight:600}
+.root-card.flash{outline:2px solid var(--blue)}
+
+table.verbs{width:100%;border-collapse:collapse;font-size:13.5px}
+table.verbs th{text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--border)}
+table.verbs td{padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+table.verbs tr:last-child td{border-bottom:none}
+table.verbs .v{font-weight:600;color:var(--blue);white-space:nowrap}
+table.verbs .h{color:var(--tx2);font-size:12.5px}
+.formula{background:var(--gray-bg);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--tx2);margin-bottom:14px}
+.formula b{color:var(--tx)}
+
+.story-layout{display:flex;gap:18px;align-items:flex-start}
+.ch-list{width:250px;flex:none;position:sticky;top:16px;max-height:calc(100vh - 60px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px}
+.ch-group{font-size:11.5px;color:var(--tx3);padding:10px 8px 4px;font-weight:600}
+.ch-item{display:block;width:100%;text-align:left;background:none;border:none;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13px;color:var(--tx2);line-height:1.45}
+.ch-item:hover{background:var(--gray-bg)}
+.ch-item.on{background:var(--blue-bg);color:var(--blue)}
+.ch-item .t{font-weight:600;font-size:13px}
+.ch-item .m{font-size:11px;color:var(--tx3);margin-top:1px}
+.ch-item .rd{color:var(--teal);font-size:11px;margin-left:5px}
+.reader{flex:1;min-width:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:26px 30px}
+.reader h2{font-size:21px}
+.reader .intro{color:var(--tx2);font-size:13px;background:var(--gray-bg);border-left:3px solid var(--border2);padding:8px 14px;border-radius:0 8px 8px 0;margin:10px 0 18px}
+.reader p.story{font-size:16px;line-height:2.0;margin-bottom:1.1em;color:var(--tx)}
+.reader .nav{display:flex;justify-content:space-between;margin-top:22px;padding-top:16px;border-top:1px solid var(--border)}
+.btn{border:1px solid var(--border2);background:var(--card);border-radius:8px;padding:7px 16px;font-size:13px;color:var(--tx);cursor:pointer}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0F4C85;color:#fff}
+.btn.done{background:var(--teal-bg);border-color:var(--teal);color:var(--teal)}
+.vocab{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.vocab .vg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.vchip{border:1px solid var(--border);border-radius:6px;padding:2px 9px;font-size:12px;color:var(--tx2);cursor:pointer;background:var(--card)}
+.vchip:hover{border-color:var(--blue);color:var(--blue)}
+.vchip.t1{border-color:var(--blue-bd);color:var(--blue)}
+.vchip.t2{border-color:#9FE1CB;color:var(--teal)}
+.vchip.t3{border-color:#FAC775;color:var(--amber)}
+.vchip.t4{border-color:var(--border2);color:var(--gray)}
+.vchip.m{border-color:#B5D4F4;color:var(--blue);background:var(--blue-bg)}
+.vchip.f{border-color:#F4B9B2;color:var(--red);background:var(--red-bg)}
+.progress{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.pbar{height:8px;background:var(--gray-bg);border-radius:99px;overflow:hidden;margin-top:8px}
+.pbar i{display:block;height:100%;background:var(--blue);border-radius:99px;transition:width .4s}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--tx2);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+.w{cursor:pointer;border-radius:2px}
+.w:hover{background:var(--blue-bg)}
+.t1{border-bottom:2px solid rgba(24,95,165,.5)}
+.t2{border-bottom:2px solid rgba(15,110,86,.5)}
+.t3{border-bottom:2px solid rgba(133,79,11,.45)}
+.t4{border-bottom:2px solid rgba(95,94,90,.4)}
+.t0{border-bottom:2px dotted #B4B2A9}
+body.nohl .w{border-bottom:none}
+body.nohl .w:hover{background:none}
+
+#pop{position:fixed;z-index:50;background:var(--card);border:1px solid var(--border2);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:12px 16px;max-width:300px;display:none;font-size:13px}
+#pop .pw{font-size:16px;font-weight:600;color:var(--tx)}
+#pop .pt{font-size:11.5px;color:var(--tx3);margin:2px 0 6px}
+#pop .pg{color:var(--tx2);line-height:1.6}
+#pop .pr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:12.5px;color:var(--tx2)}
+#pop .pr b{color:var(--blue)}
+
+.word-table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+.word-table th{position:sticky;top:0;background:var(--card);text-align:left;font-size:12px;color:var(--tx3);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--border2);z-index:2}
+.word-table td{padding:6.5px 10px;border-bottom:1px solid var(--border)}
+.word-table tr:hover td{background:var(--gray-bg)}
+.word-table .ww{font-weight:600}
+.word-table .wg{color:var(--tx2);font-size:12.5px}
+.tier{font-size:10.5px;border-radius:5px;padding:1px 7px;font-weight:600;white-space:nowrap}
+.tier.t1{background:var(--blue-bg);color:var(--blue)}
+.tier.t2{background:var(--teal-bg);color:var(--teal)}
+.tier.t3{background:var(--amber-bg);color:var(--amber)}
+.tier.t4{background:var(--gray-bg);color:var(--gray)}
+.tier.t5{background:#F5F4EF;color:var(--tx3)}
+.gender{font-size:10.5px;border-radius:5px;padding:1px 7px;font-weight:600}
+.gender.m{background:var(--blue-bg);color:var(--blue)}
+.gender.f{background:var(--red-bg);color:var(--red)}
+.sbadge{font-size:11px;color:var(--teal);cursor:pointer;white-space:nowrap}
+.sbadge:hover{text-decoration:underline}
+.tablewrap{max-height:640px;overflow:auto;border:1px solid var(--border);border-radius:10px}
+
+footer{border-top:1px solid var(--border);padding:26px 24px 40px;color:var(--tx3);font-size:12.5px;text-align:center}
+@media (max-width:900px){
+  .layout{flex-direction:column}
+  nav.side{width:100%;position:static;display:flex;flex-wrap:wrap;gap:4px}
+  nav.side button{width:auto}
+  .story-layout{flex-direction:column}
+  .ch-list{width:100%;position:static;max-height:220px}
+  .reader{padding:20px 18px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>不背单词<span class="sub">法语的底层逻辑：发音规则 × 语法公式 × 情景语块 —— 不是背单词，是读懂系统</span></h1>
+    <p class="lead">法语不是「拼写怪异」的语言——恰恰相反，它是「会用规则读出来」的语言。它由三套可以<b>推导</b>的系统构成：~15 条发音规则把任何拼写变成正确读音，十几个不规则动词之外的全部动词都按三大公式变位，而 <b>800 个高频词 + 几十个生存语块</b>被织进 10 篇情景对话里——点开即查，读过即用。</p>
+    <div class="chips" id="statChips"></div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="nav"></nav>
+  <main>
+    <section id="sec-method" class="on">
+      <div class="card">
+        <div class="big-quote">“法语最反直觉的一点：写出来和读出来根本不是一回事。一旦你掌握‘拼写怎么变成声音’，它反而比英语更规律。”</div>
+        <p class="muted">这是全站的起点。英语的「基本粒子」是空间介词（up/down/in/out），法语的「基本粒子」是<b>发音规则</b>。法语真正的难点不在拼写，而在“看到词怎么读出来”：词末辅音大多不发音、联诵让相邻词黏在一起、省音吞掉元音、鼻化元音自成一类。一旦学会这套推导，你看到任何法语词都能读对九成。更妙的是——法语的<b>上层语法是“公式化”的</b>：动词 90% 属于 -er/-ir/-re 三类，规律极强；时态几乎都是拼出来的（将来时 = 不定式 + avoir 现在时；最近将来时 = aller + 不定式；复合过去时 = avoir/être + 过去分词）。而流利的对话，靠的是把高频词和生存语块放进真实情景里反复遇见。</p>
+        <div class="grid3">
+          <div class="pillar"><span class="n">系统一</span><h4>发音逻辑</h4><p>法语的“基本粒子”。~15 条拼写→声音规则：词末辅音、联诵、省音、鼻化元音。掌握后看到词就能读。</p></div>
+          <div class="pillar"><span class="n">系统二</span><h4>语法公式</h4><p>动词三大类 + 十几个例外。时态是公式拼出来的，阴阳性有 80% 可猜的后缀规律。不是背，是推导。</p></div>
+          <div class="pillar"><span class="n">系统三</span><h4>情景语块</h4><p>语言是预制模块。母语者大脑存的是 je voudrais、il y a、comment ça va，不是孤立单词。放进对话里学。</p></div>
+        </div>
+        <h3>故事层：800 高频词，织进 10 篇情景对话</h3>
+        <p class="muted">十篇原创情景对话（咖啡馆、地铁、酒店、集市、问路、家庭、餐厅、看病、电话、旅行），覆盖日常交流的全部高频场景。核心高频词在对话中真实出现——阅读时点开任意带下划线的单词即可查看中文释义、词频层级与阴阳性。未覆盖的词多为较书面表达，可在「高频词表」中按主题补强。</p>
+        <h3>如何使用本站</h3>
+        <ol class="steps">
+          <li><b>读对话。</b>从第 1 篇开始每天读一两篇，遇到带下划线的词点开看释义，先<b>猜</b>再验证——猜意思比查词典更重要。</li>
+          <li><b>标记已读。</b>每读完一篇点「标记读完」，顶部进度条会显示你已解锁的高频词。</li>
+          <li><b>攻破发音。</b>在「发音逻辑」页逐条读规则与例词，把“写出来≠读出来”刻进直觉。</li>
+          <li><b>套用公式。</b>在「语法公式」页看动词怎么按三大类变位、时态怎么拼出来、阴阳性怎么猜。</li>
+          <li><b>查漏补缺。</b>在「高频词表」按层级或场景搜索任意单词，标有「对话」的说明你已在哪篇里遇过它。</li>
+        </ol>
+        <h3>关于“一个网站能否教会交流”的真相</h3>
+        <p class="muted">本站的定位是给你<b>完整的系统与工具包</b>：发音规则让你“读得对、听得懂”，语法公式让你“说得通”，情景对话让你“张得开嘴”。但“和法国人正常交流”还差最后一步——<b>真实输出</b>。读完本站、把对话读到能脱稿复述，你已具备 A2 左右的表达骨架；再找语伴或老师做 10–20 小时真实对话，就能稳定达到日常交流。网站负责“把系统装进你脑子”，练习负责“让系统跑起来”。</p>
+      </div>
+    </section>
+
+    <section id="sec-phonetics">
+      <div class="card">
+        <h2>发音逻辑 · 拼写如何变成声音</h2>
+        <p class="muted">这是法语最独特的底层逻辑。法语读音≈规则推导：词末辅音大多不发音、联诵让词与词黏合、省音吞掉元音、鼻化元音自成一类。逐条读规则与例词，把“写出来≠读出来”变成直觉。</p>
+        <div class="toolbar">
+          <input type="search" id="phSearch" placeholder="搜索规则或例词，如 联诵 / liaison / bonjour…">
+          <span class="count" id="phCount"></span>
+        </div>
+        <div id="phList"></div>
+      </div>
+    </section>
+
+    <section id="sec-grammar">
+      <div class="card">
+        <h2>语法公式 · 可以推导的法语</h2>
+        <p class="muted">法语上层语法是高度“公式化”的。看动词如何按三大类变位、时态如何用公式拼出来、阴阳性如何用后缀猜、疑问与否定如何套模板。</p>
+        <div class="toolbar">
+          <span class="fchip on" data-g="all">全部</span>
+          <span class="fchip" data-g="verb">动词变位</span>
+          <span class="fchip" data-g="tense">时态公式</span>
+          <span class="fchip" data-g="gender">阴阳性</span>
+          <span class="fchip" data-g="struct">疑问/否定</span>
+          <span class="count" id="grammarCount"></span>
+        </div>
+        <div id="grammarList"></div>
+      </div>
+    </section>
+
+    <section id="sec-story">
+      <div class="progress" id="progCard"></div>
+      <div class="story-layout">
+        <div class="ch-list" id="chList"></div>
+        <div class="reader" id="reader"></div>
+      </div>
+    </section>
+
+    <section id="sec-words">
+      <div class="card">
+        <h2>高频词表 · 完整参考（A1–A2）</h2>
+        <p class="muted">按大致频率排序的核心高频词，标注阴阳性（名词/形容词）与层级。「对话」列显示该词在情景对话中出现的篇章。</p>
+        <div class="toolbar">
+          <input type="search" id="wordSearch" placeholder="搜索法语单词或中文释义…">
+          <span class="fchip on" data-t="0">全部</span>
+          <span class="fchip" data-t="1">第 1 级</span>
+          <span class="fchip" data-t="2">第 2 级</span>
+          <span class="fchip" data-t="3">第 3 级</span>
+          <span class="fchip" data-t="4">第 4 级</span>
+          <span class="fchip" id="onlyStory">只看对话出现过</span>
+          <span class="count" id="wordCount"></span>
+        </div>
+        <div class="tablewrap">
+          <table class="word-table">
+            <thead><tr><th style="width:150px">单词</th><th style="width:70px">性</th><th style="width:70px">层级</th><th>释义</th><th style="width:110px">对话</th></tr></thead>
+            <tbody id="wordBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="pop"></div>
+<footer>不背单词 · 法语的底层逻辑 · 词频分层为基于通用语料的近似排序 · 读音规则为法语拼读的主流规律（存在少量例外）· 全部内容可离线使用</footer>
+
+<script>
+const DATA = {"stats":{"words":465,"phonRules":11,"grammarCards":29,"chapters":10,"tokens":453,"coreVocab":347,"covered":112,"coveredPct":32},"phonetics":[{"cat":"一、词末辅音：写出来 ≠ 读出来","rules":[{"name":"词末辅音大多静默","rule":"法语单词末尾的辅音绝大多数不发音；只有以 c / f / l / r / t 结尾的少数词才发音。记忆口诀：CaFeLR（咖啡厅）。这是法语‘看词难读对’的根源，也是联诵的前提。","ex":[{"fr":"petit","ipa":"pə.ti","zh":"小的","note":"末尾 t 不发音"},{"fr":"Paris","ipa":"pa.ʁi","zh":"巴黎","note":"末尾 s 不发音"},{"fr":"avec","ipa":"a.vɛk","zh":"和","note":"末尾 c 发音（CaFeLR 中的 c）"},{"fr":"voir","ipa":"vwaʁ","zh":"看见","note":"末尾 r 发音（CaFeLR 中的 r）"},{"fr":"votre","ipa":"vɔtʁ","zh":"您的","note":"末尾 re 中 r 发音"}]}]},{"cat":"二、联诵 liaison：词与词黏合","rules":[{"name":"联诵","rule":"当前词以不发音辅音结尾、后词以元音开头时，这个辅音要‘发出来’并连到下一个词。s/x→[z]，d/t→[t]，n→[n]，z 不变。这是法语‘连成一串’听觉感的核心。","ex":[{"fr":"les amis","ipa":"le.z‿a.mi","zh":"朋友们","note":"s 联诵读作 z"},{"fr":"petit enfant","ipa":"pə.ti.t‿ɑ̃.fɑ̃","zh":"小孩","note":"t 联诵读作 t"},{"fr":"vous êtes","ipa":"vu.z‿ɛt","zh":"您是","note":"s 联诵读作 z"},{"fr":"très aimable","ipa":"tʁɛ.z‿ɛ.mabl","zh":"很亲切","note":"s 联诵读作 z"}]},{"name":"连读 enchaînement","rule":"即使没有联诵，词与词之间也几乎不停顿，整体像一整个词。法语节奏均匀（音节等时），不像英语重重轻轻。","ex":[{"fr":"il est à","ipa":"i.lɛ.ta","zh":"他在","note":"三词无缝连读"},{"fr":"elle habite","ipa":"ɛ.la.bit","zh":"她住在","note":"不拆开读"}]}]},{"cat":"三、省音与 h","rules":[{"name":"省音（省音撇 '）","rule":"元音开头的词前，单音节词尾的 e/i/a 被省略并加撇：le→l'、la→l'、je→j'、me→m'、te→t'、de→d'、ne→n'、ce→c'、que→qu'、se→s'。","ex":[{"fr":"l'arbre","ipa":"laʁbʁ","zh":"树","note":"le arbre → l'arbre"},{"fr":"j'aime","ipa":"ʒɛm","zh":"我爱","note":"je aime → j'aime"},{"fr":"c'est","ipa":"sɛ","zh":"这是","note":"ce est → c'est"},{"fr":"qu'il","ipa":"kil","zh":"他（que il）","note":"que il → qu'il"}]},{"name":"嘘音 h 与哑音 h","rule":"h 永远不发音。哑音 h（h muet）允许省音与联诵（l'heure）；嘘音 h（h aspiré）禁止省音与联诵（le héros，不连读）。初学者先记常见嘘音词即可。","ex":[{"fr":"l'heure","ipa":"lœʁ","zh":"小时","note":"哑音 h：可省音"},{"fr":"le héros","ipa":"lə.e.ʁo","zh":"英雄","note":"嘘音 h：不省音不联诵"},{"fr":"habiter","ipa":"a.bi.te","zh":"居住","note":"h 不发音"}]}]},{"cat":"四、鼻化元音","rules":[{"name":"鼻化元音","rule":"元音字母 + m/n（其后无元音）构成鼻化音：an/en→[ɑ̃]，in/ain/ein→[ɛ̃]，on→[ɔ̃]，un→[œ̃]。若 m/n 后紧跟元音，则不再鼻化（如 une [yn]）。","ex":[{"fr":"bon","ipa":"bɔ̃","zh":"好的","note":"on → [ɔ̃]"},{"fr":"vin","ipa":"vɛ̃","zh":"葡萄酒","note":"in → [ɛ̃]"},{"fr":"grand","ipa":"ɡʁɑ̃","zh":"大的","note":"an → [ɑ̃]"},{"fr":"brun","ipa":"bʁœ̃","zh":"棕色的","note":"un → [œ̃]"}]}]},{"cat":"五、元音字母组合","rules":[{"name":"元音组合读音","rule":"au/eau→[o]；eu→[ø]/[œ]；ou→[u]（圆唇，不是英语的 [aʊ]）；oi→[wa]；ai/ei→[ɛ]；词尾 ez/er→[e]；ain/ein→[ɛ̃]（鼻化）。","ex":[{"fr":"eau","ipa":"o","zh":"水","note":"eau → [o]"},{"fr":"oiseau","ipa":"wa.zo","zh":"鸟","note":"oi→[wa]，eau→[o]"},{"fr":"mai","ipa":"mɛ","zh":"五月","note":"ai → [ɛ]"},{"fr":"feu","ipa":"fø","zh":"火","note":"eu → [ø]"},{"fr":"roue","ipa":"ʁu","zh":"轮子","note":"ou → [u]"}]}]},{"cat":"六、音符、c/g 与固定组合","rules":[{"name":"音符改变读音","rule":"é 读 [e]（闭口、嘴角展开）；è/ê 读 [ɛ]（开口）；à 同 a [a]；ç 读 [s]（强制软化 c）。音符只定读音，不改变词性。","ex":[{"fr":"été","ipa":"e.te","zh":"夏天 / 是(过分)","note":"é → [e]"},{"fr":"père","ipa":"pɛʁ","zh":"父亲","note":"è → [ɛ]"},{"fr":"garçon","ipa":"ɡaʁ.sɔ̃","zh":"男孩","note":"ç → [s]"}]},{"name":"c / g 的软硬","rule":"c 在 a/o/u 前读 [k]，在 e/i/y 前读 [s]（加 ç 可强制软化）；g 在 e/i/y 前读 [ʒ]，在 a/o/u 前读 [ɡ]（加 u 如 -gue- 可保留硬音）。","ex":[{"fr":"ce","ipa":"sə","zh":"这","note":"c 在 e 前 → [s]"},{"fr":"cas","ipa":"ka","zh":"情况","note":"c 在 a 前 → [k]"},{"fr":"gage","ipa":"ɡaʒ","zh":"抵押","note":"g 在 a 后软化为 [ʒ]"},{"fr":"gare","ipa":"ɡaʁ","zh":"车站","note":"g 在 a 前 → [ɡ]"}]},{"name":"固定字母组合","rule":"gn→[ɲ]；ill 在元音后→[j]；ch→[ʃ]；ph→[f]；th→[t]；ss→[s]（区别于 s 在元音间读 [z]）。","ex":[{"fr":"montagne","ipa":"mɔ̃.taɲ","zh":"山","note":"gn → [ɲ]"},{"fr":"château","ipa":"ʃa.to","zh":"城堡","note":"ch → [ʃ]"},{"fr":"photo","ipa":"fɔ.to","zh":"照片","note":"ph → [f]"},{"fr":"travailler","ipa":"tʁa.va.je","zh":"工作","note":"ill → [j]"}]}]},{"cat":"七、重音与节奏","rules":[{"name":"重音永远在末音节","rule":"法语单词重音落在最后一个音节，整句节奏均匀，句末语调通常略降。这与英语‘重轻重轻’截然不同，是‘法语腔’的关键。","ex":[{"fr":"téléphone","ipa":"te.le.fɔn","zh":"电话","note":"重音在 phone"},{"fr":"professeur","ipa":"pʁɔ.fɛ.sœʁ","zh":"老师","note":"重音在末音节"}]}]}],"grammar":{"groups":[{"pattern":"-er 类","model":"parler（说）","zh":"约 90% 的法语动词属于 -er 类，变位完全规律：去掉 -er 加 -e / -es / -e / -ons / -ez / -ent。注意 parlent 词末 t 不发音，与 parle 同音。","present":["je parle","tu parles","il / elle parle","nous parlons","vous parlez","ils / elles parlent"],"note":"记住这一套，你就掌握了绝大多数法语动词的现在时。"},{"pattern":"-ir 类（finir 型）","model":"finir（完成）","zh":"第二组 -ir：词根 + -is / -is / -it / -issons / -issez / -issent。","present":["je finis","tu finis","il / elle finit","nous finissons","vous finissez","ils / elles finissent"],"note":"与 -er 不同，单数用 -is/-it，复数才出现 -iss-。"},{"pattern":"-re 类（规则型）","model":"vendre（卖）","zh":"第三组 -re（规则型）：去 e 加 -s / -s / -d / -ons / -ez / -ent。","present":["je vends","tu vends","il / elle vend","nous vendons","vous vendez","ils / elles vendent"],"note":"注意 il vend 词末 d 不发音。"}],"irregulars":[{"verb":"être","zh":"是","present":["je suis","tu es","il / elle est","nous sommes","vous êtes","ils / elles sont"],"passe":["j'ai été","tu as été","il a été","nous avons été","vous avez été","ils ont été"],"imparfait":["j'étais","tu étais","il était","nous étions","vous étiez","ils étaient"],"futur":["je serai","tu seras","il sera","nous serons","vous serez","ils seront"]},{"verb":"avoir","zh":"有","present":["j'ai","tu as","il / elle a","nous avons","vous avez","ils / elles ont"],"passe":["j'ai eu","tu as eu","il a eu","nous avons eu","vous avez eu","ils ont eu"],"imparfait":["j'avais","tu avais","il avait","nous avions","vous aviez","ils avaient"],"futur":["j'aurai","tu auras","il aura","nous aurons","vous aurez","ils auront"]},{"verb":"aller","zh":"去","present":["je vais","tu vas","il / elle va","nous allons","vous allez","ils / elles vont"],"passe":["je suis allé(e)","tu es allé(e)","il est allé","nous sommes allé(e)s","vous êtes allé(e)s","ils sont allés"],"imparfait":["j'allais","tu allais","il allait","nous allions","vous alliez","ils allaient"],"futur":["j'irai","tu iras","il ira","nous irons","vous irez","ils iront"]},{"verb":"faire","zh":"做 / 使","present":["je fais","tu fais","il / elle fait","nous faisons","vous faites","ils / elles font"],"passe":["j'ai fait","tu as fait","il a fait","nous avons fait","vous avez fait","ils ont fait"],"imparfait":["je faisais","tu faisais","il faisait","nous faisions","vous faisiez","ils faisaient"],"futur":["je ferai","tu feras","il fera","nous ferons","vous ferez","ils feront"]},{"verb":"pouvoir","zh":"能","present":["je peux","tu peux","il / elle peut","nous pouvons","vous pouvez","ils / elles peuvent"],"passe":["j'ai pu","tu as pu","il a pu","nous avons pu","vous avez pu","ils ont pu"],"imparfait":["je pouvais","tu pouvais","il pouvait","nous pouvions","vous pouviez","ils pouvaient"],"futur":["je pourrai","tu pourras","il pourra","nous pourrons","vous pourrez","ils pourront"]},{"verb":"vouloir","zh":"想","present":["je veux","tu veux","il / elle veut","nous voulons","vous voulez","ils / elles veulent"],"passe":["j'ai voulu","tu as voulu","il a voulu","nous avons voulu","vous avez voulu","ils ont voulu"],"imparfait":["je voulais","tu voulais","il voulait","nous voulions","vous vouliez","ils voulaient"],"futur":["je voudrai","tu voudras","il voudra","nous voudrons","vous voudrez","ils voudront"]},{"verb":"devoir","zh":"必须 / 应该","present":["je dois","tu dois","il / elle doit","nous devons","vous devez","ils / elles doivent"],"passe":["j'ai dû","tu as dû","il a dû","nous avons dû","vous avez dû","ils ont dû"],"imparfait":["je devais","tu devais","il devait","nous devions","vous deviez","ils devaient"],"futur":["je devrai","tu devras","il devra","nous devrons","vous devrez","ils devront"]},{"verb":"savoir","zh":"知道","present":["je sais","tu sais","il / elle sait","nous savons","vous savez","ils / elles savent"],"passe":["j'ai su","tu as su","il a su","nous avons su","vous avez su","ils ont su"],"imparfait":["je savais","tu savais","il savait","nous savions","vous saviez","ils savaient"],"futur":["je saurai","tu sauras","il saura","nous saurons","vous saurez","ils sauront"]},{"verb":"venir","zh":"来","present":["je viens","tu viens","il / elle vient","nous venons","vous venez","ils / elles viennent"],"passe":["je suis venu(e)","tu es venu(e)","il est venu","nous sommes venus","vous êtes venus","ils sont venus"],"imparfait":["je venais","tu venais","il venait","nous venions","vous veniez","ils venaient"],"futur":["je viendrai","tu viendras","il viendra","nous viendrons","vous viendrez","ils viendront"],"note":"venir 类（tenir, devenir, revenir…）变位同形。"},{"verb":"prendre","zh":"拿 / 吃","present":["je prends","tu prends","il / elle prend","nous prenons","vous prenez","ils / elles prennent"],"passe":["j'ai pris","tu as pris","il a pris","nous avons pris","vous avez pris","ils ont pris"],"imparfait":["je prenais","tu prenais","il prenait","nous prenions","vous preniez","ils prenaient"],"futur":["je prendrai","tu prendras","il prendra","nous prendrons","vous prendrez","ils prendront"]},{"verb":"voir","zh":"看见","present":["je vois","tu vois","il / elle voit","nous voyons","vous voyez","ils / elles voient"],"passe":["j'ai vu","tu as vu","il a vu","nous avons vu","vous avez vu","ils ont vu"],"imparfait":["je voyais","tu voyais","il voyait","nous voyions","vous voyiez","ils voyaient"],"futur":["je verrai","tu verras","il verra","nous verrons","vous verrez","ils verront"]},{"verb":"dire","zh":"说","present":["je dis","tu dis","il / elle dit","nous disons","vous dites","ils / elles disent"],"passe":["j'ai dit","tu as dit","il a dit","nous avons dit","vous avez dit","ils ont dit"],"imparfait":["je disais","tu disais","il disait","nous disions","vous disiez","ils disaient"],"futur":["je dirai","tu diras","il dira","nous dirons","vous direz","ils diront"]},{"verb":"mettre","zh":"放 / 穿","present":["je mets","tu mets","il / elle met","nous mettons","vous mettez","ils / elles mettent"],"passe":["j'ai mis","tu as mis","il a mis","nous avons mis","vous avez mis","ils ont mis"],"imparfait":["je mettais","tu mettais","il mettait","nous mettions","vous mettiez","ils mettaient"],"futur":["je mettrai","tu mettras","il mettra","nous mettrons","vous mettrez","ils mettront"]}],"tenses":[{"name":"复合过去时 Passé composé","build":"构成：助动词 avoir 或 être 的现在时 + 过去分词。绝大多数动词用 avoir；约 15 个表‘位移/状态变化’的动词用 être（aller, venir, partir, arriver, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, devenir, revenir, passer）。用 être 时，过去分词要与主语性数配合。","ex":[{"fr":"j'ai mangé","zh":"我吃了"},{"fr":"elle est allée","zh":"她去了"},{"fr":"nous sommes partis","zh":"我们离开了"}]},{"name":"最近将来时 Futur proche","build":"构成：aller 现在时 + 动词不定式。最口语、最高频的‘将来’，相当于‘我正要去…’。","ex":[{"fr":"je vais manger","zh":"我要去吃"},{"fr":"il va pleuvoir","zh":"要下雨了"},{"fr":"nous allons partir","zh":"我们这就出发"}]},{"name":"简单将来时 Futur simple","build":"构成：-er/-ir 取不定式（er 先去 e）加 -ai/-as/-a/-ons/-ez/-ont；-re 去 e 加同样词尾。可在上表不规则动词的‘简单将来时’列直接查。","ex":[{"fr":"je parlerai","zh":"我将说"},{"fr":"tu finiras","zh":"你将完成"},{"fr":"ils vendront","zh":"他们将卖"}]},{"name":"未完成过去时 Imparfait","build":"构成：现在时 nous 形式去 -ons，加 -ais/-ais/-ait/-ions/-iez/-aient。用于描述过去的状态、习惯、背景（‘以前常…’）。","ex":[{"fr":"je mangeais","zh":"我（那时）吃 / 以前常吃"},{"fr":"il était","zh":"他当时是"},{"fr":"nous habitions","zh":"我们（那时）住"}]},{"name":"命令式 Impératif","build":"构成：去掉主语，用 tu/nous/vous 形式；-er 动词的 tu 要去掉 s（parle! 而非 parles!）。用于祈使、建议。","ex":[{"fr":"viens !","zh":"来！"},{"fr":"parlons !","zh":"我们说吧！"},{"fr":"excusez-moi","zh":"抱歉（命令式 + 代词）"}]}],"gender":[{"rule":"以 -tion / -sion / -té / -ure / -ie / -ance / -ence / -ette 结尾 → 多数为阴性","gender":"f","ex":[{"w":"nation","zh":"民族 / 国家"},{"w":"question","zh":"问题"},{"w":"liberté","zh":"自由"},{"w":"nature","zh":"自然"},{"w":"cuisine","zh":"厨房"},{"w":"chance","zh":"运气"},{"w":"fourchette","zh":"叉子"}]},{"rule":"以 -age / -ment / -isme / -eau / -in / -ong / 多数 -er(名词) 结尾 → 多数为阳性","gender":"m","ex":[{"w":"voyage","zh":"旅行"},{"w":"département","zh":"部门 / 省"},{"w":"bateau","zh":"船"},{"w":"vin","zh":"葡萄酒"},{"w":"pain","zh":"面包"},{"w":"chocolat","zh":"巧克力"}]},{"rule":"以 -e 结尾的名词约 80% 为阴性，但有一批常见例外是阳性","gender":"f","ex":[{"w":"table","zh":"桌子"},{"w":"porte","zh":"门"},{"w":"femme","zh":"女人"},{"w":"ville","zh":"城市"}],"note":"常见阳性例外要单独记：le livre（书）、le nom（名字）、le jour（白天）、le garçon（男孩）。"},{"rule":"以辅音结尾（非上述阴性后缀）的名词多为阳性","gender":"m","ex":[{"w":"livre","zh":"书"},{"w":"chat","zh":"猫"},{"w":"train","zh":"火车"},{"w":"garçon","zh":"男孩"}]}],"struct":[{"name":"一般疑问 est-ce que","pattern":"在陈述句前加 est-ce que，最口语、最安全：Tu parles français ? → Est-ce que tu parles français ?","ex":[{"fr":"est-ce que vous avez... ?","zh":"您有…吗？"},{"fr":"est-ce que c'est... ?","zh":"这是…吗？"}]},{"name":"主谓倒装疑问","pattern":"把代词主语倒装到动词后并加连字符，较正式：Parlez-vous français ? / Où habitez-vous ?","ex":[{"fr":"Parlez-vous français ?","zh":"您讲法语吗？"},{"fr":"Où habitez-vous ?","zh":"您住哪儿？"}]},{"name":"否定 ne...pas","pattern":"在变位动词前后夹 ne...pas：Je ne parle pas. 口语中 ne 常省略（je parle pas）。","ex":[{"fr":"je ne comprends pas","zh":"我不懂"},{"fr":"il n'est pas","zh":"他不是（n' 为省音）"}]},{"name":"礼貌请求公式","pattern":"Je voudrais...（我想要…，比 je veux 礼貌）；Pourriez-vous...?（您能否…？）；句末加 s'il vous plaît（请）。","ex":[{"fr":"je voudrais un café","zh":"我想要一杯咖啡"},{"fr":"l'addition, s'il vous plaît","zh":"买单，谢谢"}]}]},"extra":{"oui":"是","non":"不","merci":"谢谢","madame":"夫人 / 女士","monsieur":"先生","mademoiselle":"小姐","salut":"你好 / 再见（熟人）","au revoir":"再见","très":"很 / 非常","plus":"更 / 更多","moins":"更少","aussi":"也","déjà":"已经","encore":"再 / 仍然","toujours":"总是 / 仍然","ici":"这里","là":"那里","bon":"好的（阳性）","combien":"多少","pourquoi":"为什么","quand":"什么时候","après":"在…之后","avant":"在…之前"},"chapters":[{"id":"ch01","title":"Au café","intro":"在巴黎街角的小咖啡馆，你点了一杯咖啡和一杯茶。注意「je voudrais」（我想要）是最礼貌的点单句式。","paras":["<span class=\"w t1\" data-w=\"bonjour\">Bonjour</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>. <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"vouloir\">voudrais</span> <span class=\"w t1\" data-w=\"un\">un</span> <span class=\"w t1\" data-w=\"café\">café</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"un\">un</span> <span class=\"w t1\" data-w=\"thé\">thé</span>, <span class=\"w t1\" data-w=\"il\">s'il</span> <span class=\"w t1\" data-w=\"vous\">vous</span> plaît.","<span class=\"w t3\" data-w=\"très\">Très</span> <span class=\"w t1\" data-w=\"bien\">bien</span>. <span class=\"w t1\" data-w=\"un\">Un</span> <span class=\"w t1\" data-w=\"café\">café</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"un\">un</span> <span class=\"w t1\" data-w=\"thé\">thé</span>. <span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"vouloir\">voulez</span> <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t1\" data-w=\"eau\">l'eau</span> ?","<span class=\"w t1\" data-w=\"non\">Non</span>, <span class=\"w t1\" data-w=\"merci\">merci</span>. L'addition, <span class=\"w t1\" data-w=\"il\">s'il</span> <span class=\"w t1\" data-w=\"vous\">vous</span> plaît.","Voilà. <span class=\"w t1\" data-w=\"est\">C'est</span> trois <span class=\"w t2\" data-w=\"euro\">euros</span>. <span class=\"w t1\" data-w=\"merci\">Merci</span>, au revoir !","Au revoir, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>. <span class=\"w t1\" data-w=\"à\">À</span> <span class=\"w t3\" data-w=\"bientôt\">bientôt</span>."],"group":"情景对话 · Conversations du quotidien","core":["bien","bientôt","bonjour","café","de","eau","est","et","euro","il","je","merci","monsieur","non","thé","très","un","vouloir","vous","à"],"ntok":41},{"id":"ch02","title":"Le métro","intro":"你第一次来巴黎，在地铁站向工作人员问路。练熟「où est…」（…在哪里）和左右方向词。","paras":["<span class=\"w t2\" data-w=\"excusez-moi\">Excusez-moi</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>. <span class=\"w t2\" data-w=\"où\">Où</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t4\" data-w=\"station\">station</span> <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t2\" data-w=\"métro\">métro</span> ?","<span class=\"w t1\" data-w=\"la\">La</span> <span class=\"w t4\" data-w=\"station\">station</span> ? <span class=\"w t1\" data-w=\"elle\">Elle</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t2\" data-w=\"là\">là</span>, <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t4\" data-w=\"gauche\">gauche</span>. <span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t4\" data-w=\"tourner\">tournez</span> <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t4\" data-w=\"gauche\">gauche</span>.","<span class=\"w t1\" data-w=\"et\">Et</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t2\" data-w=\"rue\">rue</span> Saint-Michel, <span class=\"w t1\" data-w=\"est\">c'est</span> <span class=\"w t4\" data-w=\"près\">près</span> <span class=\"w t2\" data-w=\"ici\">d'ici</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"est\">c'est</span> <span class=\"w t3\" data-w=\"tout\">tout</span> <span class=\"w t4\" data-w=\"droit\">droit</span>, <span class=\"w t3\" data-w=\"après\">après</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t2\" data-w=\"place\">place</span>. <span class=\"w t1\" data-w=\"merci\">Merci</span> <span class=\"w t3\" data-w=\"beaucoup\">beaucoup</span> !","<span class=\"w t1\" data-w=\"de\">De</span> rien. <span class=\"w t1\" data-w=\"bon\">Bon</span> <span class=\"w t2\" data-w=\"voyage\">voyage</span> !"],"group":"情景对话 · Conversations du quotidien","core":["après","beaucoup","bon","de","droit","elle","est","et","excusez-moi","gauche","ici","la","là","merci","monsieur","métro","oui","où","place","près","rue","station","tourner","tout","vous","voyage","à"],"ntok":39},{"id":"ch03","title":"À l'hôtel","intro":"你抵达酒店，办理入住手续。注意阴性名词的「la clé（钥匙）」和楼层表达「au deuxième étage」。","paras":["<span class=\"w t2\" data-w=\"bonsoir\">Bonsoir</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>. <span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"avoir\">avez</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t4\" data-w=\"réservation\">réservation</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"avoir\">j'ai</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t4\" data-w=\"réservation\">réservation</span>. <span class=\"w t1\" data-w=\"le\">Le</span> <span class=\"w t2\" data-w=\"nom\">nom</span> <span class=\"w t1\" data-w=\"est\">est</span> Martin.","<span class=\"w t3\" data-w=\"très\">Très</span> <span class=\"w t1\" data-w=\"bien\">bien</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span> Martin. Votre <span class=\"w t2\" data-w=\"chambre\">chambre</span> <span class=\"w t1\" data-w=\"est\">est</span> au deuxième <span class=\"w t4\" data-w=\"étage\">étage</span>. <span class=\"w t1\" data-w=\"le\">Le</span> <span class=\"w t3\" data-w=\"numéro\">numéro</span> <span class=\"w t1\" data-w=\"est\">est</span> 205.","<span class=\"w t1\" data-w=\"merci\">Merci</span>. <span class=\"w t2\" data-w=\"où\">Où</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t4\" data-w=\"clé\">clé</span> ?","Voilà <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t4\" data-w=\"clé\">clé</span>. <span class=\"w t1\" data-w=\"le\">Le</span> <span class=\"w t2\" data-w=\"petit-déjeuner\">petit-déjeuner</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t1\" data-w=\"à\">à</span> huit <span class=\"w t3\" data-w=\"heure\">heures</span>. <span class=\"w t2\" data-w=\"bonne\">Bonne</span> nuit !","<span class=\"w t1\" data-w=\"merci\">Merci</span>, <span class=\"w t2\" data-w=\"bonne\">bonne</span> nuit."],"group":"情景对话 · Conversations du quotidien","core":["avoir","bien","bonne","bonsoir","chambre","clé","est","heure","la","le","merci","monsieur","nom","numéro","oui","où","petit-déjeuner","réservation","très","une","vous","à","étage"],"ntok":46},{"id":"ch04","title":"Au marché","intro":"周末的集市上，你买水果和蔬菜。重点练「combien coûtent…」（…多少钱）和「bon marché（便宜）」。","paras":["<span class=\"w t1\" data-w=\"bonjour\">Bonjour</span>, <span class=\"w t2\" data-w=\"madame\">madame</span>. <span class=\"w t2\" data-w=\"combien\">Combien</span> <span class=\"w t4\" data-w=\"coûter\">coûtent</span> <span class=\"w t1\" data-w=\"le\">les</span> <span class=\"w t2\" data-w=\"pomme\">pommes</span> ?","<span class=\"w t1\" data-w=\"le\">Les</span> <span class=\"w t2\" data-w=\"pomme\">pommes</span> ? <span class=\"w t2\" data-w=\"deux\">Deux</span> <span class=\"w t2\" data-w=\"euro\">euros</span> <span class=\"w t1\" data-w=\"le\">le</span> kilo. <span class=\"w t1\" data-w=\"elles\">Elles</span> <span class=\"w t1\" data-w=\"être\">sont</span> <span class=\"w t3\" data-w=\"très\">très</span> <span class=\"w t2\" data-w=\"bonne\">bonnes</span>.","<span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"vouloir\">voudrais</span> <span class=\"w t1\" data-w=\"un\">un</span> kilo <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t2\" data-w=\"pomme\">pommes</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"de\">des</span> <span class=\"w t2\" data-w=\"tomate\">tomates</span>.","Voilà. <span class=\"w t1\" data-w=\"est\">C'est</span> <span class=\"w t2\" data-w=\"cher\">cher</span> ? <span class=\"w t1\" data-w=\"non\">Non</span>, <span class=\"w t1\" data-w=\"est\">c'est</span> <span class=\"w t1\" data-w=\"bon\">bon</span> <span class=\"w t2\" data-w=\"marché\">marché</span> <span class=\"w t3\" data-w=\"aujourd'hui\">aujourd'hui</span>.","<span class=\"w t1\" data-w=\"merci\">Merci</span>, <span class=\"w t2\" data-w=\"madame\">madame</span>. Au revoir !","Au revoir, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>."],"group":"情景对话 · Conversations du quotidien","core":["aujourd'hui","bon","bonjour","bonne","cher","combien","coûter","de","deux","elles","est","et","euro","je","le","madame","marché","merci","monsieur","non","pomme","tomate","très","un","vouloir","être"],"ntok":40},{"id":"ch05","title":"Ma famille","intro":"你向新朋友介绍自己的家人。注意物主形容词「mon / ma / mes」与名词阴阳性的配合。","paras":["<span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t2\" data-w=\"appeler\">m'appelle</span> Paul. Voici ma <span class=\"w t2\" data-w=\"famille\">famille</span>.","<span class=\"w t1\" data-w=\"est\">C'est</span> ton <span class=\"w t2\" data-w=\"père\">père</span> ? <span class=\"w t1\" data-w=\"il\">Il</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t2\" data-w=\"grand\">grand</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t2\" data-w=\"content\">content</span>.","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"est\">c'est</span> mon <span class=\"w t2\" data-w=\"père\">père</span>. <span class=\"w t1\" data-w=\"et\">Et</span> voici ma <span class=\"w t2\" data-w=\"mère\">mère</span>, ma sœur <span class=\"w t1\" data-w=\"et\">et</span> mon <span class=\"w t2\" data-w=\"frère\">frère</span>.","<span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t2\" data-w=\"habiter\">habitez</span> <span class=\"w t1\" data-w=\"à\">à</span> Paris ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"nous\">nous</span> <span class=\"w t2\" data-w=\"habiter\">habitons</span> <span class=\"w t2\" data-w=\"ici\">ici</span> <span class=\"w t1\" data-w=\"avec\">avec</span> notre <span class=\"w t2\" data-w=\"fils\">fils</span> <span class=\"w t1\" data-w=\"et\">et</span> notre <span class=\"w t2\" data-w=\"fille\">fille</span>.","Quelle <span class=\"w t2\" data-w=\"belle\">belle</span> <span class=\"w t2\" data-w=\"famille\">famille</span> !"],"group":"情景对话 · Conversations du quotidien","core":["appeler","avec","belle","content","est","et","famille","fille","fils","frère","grand","habiter","ici","il","je","mère","nous","oui","père","vous","à"],"ntok":45},{"id":"ch06","title":"Au restaurant","intro":"你和朋友在餐厅吃饭，点了前菜、主菜和甜点。注意「je voudrais…」在点餐中的重复使用。","paras":["<span class=\"w t2\" data-w=\"bonsoir\">Bonsoir</span>. <span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"avoir\">avez</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t4\" data-w=\"réservation\">réservation</span> <span class=\"w t1\" data-w=\"pour\">pour</span> <span class=\"w t2\" data-w=\"deux\">deux</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t2\" data-w=\"table\">table</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t4\" data-w=\"près\">près</span> <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t2\" data-w=\"fenêtre\">fenêtre</span>.","Voilà <span class=\"w t1\" data-w=\"le\">le</span> <span class=\"w t2\" data-w=\"menu\">menu</span>. <span class=\"w t2\" data-w=\"entrée\">L'entrée</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t2\" data-w=\"salade\">salade</span>, <span class=\"w t1\" data-w=\"le\">le</span> plat <span class=\"w t1\" data-w=\"est\">est</span> du <span class=\"w t2\" data-w=\"poisson\">poisson</span>.","<span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"vouloir\">voudrais</span> <span class=\"w t1\" data-w=\"le\">le</span> <span class=\"w t2\" data-w=\"poisson\">poisson</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"un\">un</span> dessert, <span class=\"w t1\" data-w=\"il\">s'il</span> <span class=\"w t1\" data-w=\"vous\">vous</span> plaît.","<span class=\"w t3\" data-w=\"très\">Très</span> <span class=\"w t1\" data-w=\"bien\">bien</span>. L'addition, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"merci\">merci</span>. <span class=\"w t1\" data-w=\"être\">C'était</span> délicieux !"],"group":"情景对话 · Conversations du quotidien","core":["avoir","bien","bonsoir","de","deux","entrée","est","et","fenêtre","il","je","la","le","menu","merci","monsieur","oui","poisson","pour","près","réservation","salade","table","très","un","une","vouloir","vous","être"],"ntok":45},{"id":"ch07","title":"Chez le médecin","intro":"你感觉不舒服，去看了医生。重点学身体部位和「il faut…」（必须/应该…）表达建议。","paras":["<span class=\"w t1\" data-w=\"bonjour\">Bonjour</span>, <span class=\"w t3\" data-w=\"docteur\">docteur</span>. <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"ne\">ne</span> me <span class=\"w t3\" data-w=\"sentir\">sens</span> <span class=\"w t1\" data-w=\"pas\">pas</span> <span class=\"w t1\" data-w=\"bien\">bien</span>.","Qu'est-ce <span class=\"w t1\" data-w=\"que\">que</span> <span class=\"w t1\" data-w=\"vous\">vous</span> <span class=\"w t1\" data-w=\"avoir\">avez</span> ? <span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"avoir\">avez</span> <span class=\"w t3\" data-w=\"mal\">mal</span> <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"tête\">tête</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"avoir\">j'ai</span> <span class=\"w t3\" data-w=\"mal\">mal</span> <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"tête\">tête</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"gorge\">gorge</span>. <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t4\" data-w=\"tousser\">tousse</span> <span class=\"w t3\" data-w=\"beaucoup\">beaucoup</span>.","<span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"avoir\">avez</span> <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"fièvre\">fièvre</span> ? <span class=\"w t1\" data-w=\"pas\">Pas</span> <span class=\"w t3\" data-w=\"très\">très</span> <span class=\"w t3\" data-w=\"fort\">forte</span>. <span class=\"w t1\" data-w=\"il\">Il</span> <span class=\"w t2\" data-w=\"falloir\">faut</span> <span class=\"w t2\" data-w=\"prendre\">prendre</span> <span class=\"w t1\" data-w=\"ce\">ce</span> <span class=\"w t3\" data-w=\"médicament\">médicament</span>.","<span class=\"w t1\" data-w=\"merci\">Merci</span>, <span class=\"w t3\" data-w=\"docteur\">docteur</span>. Voilà <span class=\"w t3\" data-w=\"ordonnance\">l'ordonnance</span>.","Reposez-vous. <span class=\"w t1\" data-w=\"à\">À</span> <span class=\"w t3\" data-w=\"bientôt\">bientôt</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>."],"group":"情景对话 · Conversations du quotidien","core":["avoir","beaucoup","bien","bientôt","bonjour","ce","de","docteur","et","falloir","fièvre","fort","gorge","il","je","la","mal","merci","monsieur","médicament","ne","ordonnance","oui","pas","prendre","que","sentir","tousser","très","tête","vous","à"],"ntok":52},{"id":"ch08","title":"Au téléphone","intro":"你打电话找朋友，但他不在。练「je voudrais parler à…」（我想和…说话）和留言表达。","paras":["Allô ? <span class=\"w t1\" data-w=\"est\">C'est</span> Paul <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t3\" data-w=\"appareil\">l'appareil</span>.","<span class=\"w t1\" data-w=\"bonjour\">Bonjour</span>, Paul. <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"vouloir\">voudrais</span> <span class=\"w t1\" data-w=\"parler\">parler</span> <span class=\"w t1\" data-w=\"à\">à</span> Marie.","<span class=\"w t1\" data-w=\"elle\">Elle</span> <span class=\"w t1\" data-w=\"est\">n'est</span> <span class=\"w t1\" data-w=\"pas\">pas</span> <span class=\"w t2\" data-w=\"là\">là</span>. <span class=\"w t1\" data-w=\"elle\">Elle</span> <span class=\"w t1\" data-w=\"est\">est</span> au <span class=\"w t2\" data-w=\"travail\">travail</span>.","Ah, dommage. Pouvez-vous lui <span class=\"w t2\" data-w=\"donner\">donner</span> <span class=\"w t1\" data-w=\"un\">un</span> <span class=\"w t3\" data-w=\"message\">message</span> ?","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"bien\">bien</span> sûr. <span class=\"w t1\" data-w=\"je\">Je</span> lui <span class=\"w t4\" data-w=\"rappeler\">rappelle</span> <span class=\"w t1\" data-w=\"ce\">ce</span> <span class=\"w t3\" data-w=\"soir\">soir</span>.","<span class=\"w t1\" data-w=\"merci\">Merci</span> <span class=\"w t3\" data-w=\"beaucoup\">beaucoup</span>. Au revoir !","Au revoir."],"group":"情景对话 · Conversations du quotidien","core":["appareil","beaucoup","bien","bonjour","ce","donner","elle","est","je","là","merci","message","oui","parler","pas","rappeler","soir","travail","un","vouloir","à"],"ntok":41},{"id":"ch09","title":"Dans le magasin","intro":"你在服装店买一件衣服，试了尺码。注意颜色形容词的阴阳性变化（bleu → bleue）。","paras":["<span class=\"w t1\" data-w=\"bonjour\">Bonjour</span>, <span class=\"w t2\" data-w=\"mademoiselle\">mademoiselle</span>. <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t2\" data-w=\"chercher\">cherche</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t3\" data-w=\"robe\">robe</span> <span class=\"w t2\" data-w=\"bleu\">bleue</span>.","Voici <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t3\" data-w=\"robe\">robe</span>. Quelle <span class=\"w t1\" data-w=\"est\">est</span> votre <span class=\"w t4\" data-w=\"taille\">taille</span> ?","<span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t1\" data-w=\"faire\">fais</span> du 38. Cette <span class=\"w t2\" data-w=\"couleur\">couleur</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t3\" data-w=\"très\">très</span> <span class=\"w t2\" data-w=\"joli\">jolie</span>.","<span class=\"w t1\" data-w=\"vous\">Vous</span> <span class=\"w t1\" data-w=\"pouvoir\">pouvez</span> <span class=\"w t4\" data-w=\"essayer\">essayer</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"robe\">robe</span> <span class=\"w t4\" data-w=\"dans\">dans</span> <span class=\"w t1\" data-w=\"la\">la</span> cabine.","<span class=\"w t1\" data-w=\"elle\">Elle</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t3\" data-w=\"parfait\">parfaite</span> ! <span class=\"w t1\" data-w=\"je\">Je</span> <span class=\"w t2\" data-w=\"prendre\">prends</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"robe\">robe</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"je\">je</span> <span class=\"w t4\" data-w=\"payer\">paie</span> <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t4\" data-w=\"caisse\">caisse</span>.","<span class=\"w t3\" data-w=\"très\">Très</span> <span class=\"w t1\" data-w=\"bien\">bien</span>, <span class=\"w t2\" data-w=\"monsieur\">monsieur</span>. Voilà votre <span class=\"w t4\" data-w=\"carte\">carte</span> <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"le\">le</span> <span class=\"w t4\" data-w=\"sac\">sac</span>. <span class=\"w t1\" data-w=\"merci\">Merci</span> !"],"group":"情景对话 · Conversations du quotidien","core":["bien","bleu","bonjour","caisse","carte","chercher","couleur","dans","elle","essayer","est","et","faire","je","joli","la","le","mademoiselle","merci","monsieur","parfait","payer","pouvoir","prendre","robe","sac","taille","très","une","vous","à"],"ntok":53},{"id":"ch10","title":"Le départ","intro":"旅程结束，你在车站和朋友告别。这是全站最后一篇，把前面学的问候、方位、将来时都用上了。","paras":["<span class=\"w t3\" data-w=\"demain\">Demain</span>, <span class=\"w t1\" data-w=\"je\">je</span> <span class=\"w t2\" data-w=\"prendre\">prends</span> <span class=\"w t1\" data-w=\"le\">le</span> <span class=\"w t2\" data-w=\"train\">train</span> <span class=\"w t1\" data-w=\"pour\">pour</span> Lyon. <span class=\"w t1\" data-w=\"le\">Le</span> <span class=\"w t4\" data-w=\"départ\">départ</span> <span class=\"w t1\" data-w=\"est\">est</span> <span class=\"w t1\" data-w=\"à\">à</span> neuf <span class=\"w t3\" data-w=\"heure\">heures</span>.","<span class=\"w t3\" data-w=\"déjà\">Déjà</span> ? <span class=\"w t1\" data-w=\"le\">Le</span> <span class=\"w t2\" data-w=\"voyage\">voyage</span> <span class=\"w t1\" data-w=\"aller\">va</span> <span class=\"w t1\" data-w=\"être\">être</span> long. <span class=\"w t1\" data-w=\"bon\">Bon</span> <span class=\"w t2\" data-w=\"voyage\">voyage</span>, Paul !","<span class=\"w t1\" data-w=\"merci\">Merci</span>. On se <span class=\"w t1\" data-w=\"voir\">voit</span> <span class=\"w t1\" data-w=\"la\">la</span> <span class=\"w t3\" data-w=\"semaine\">semaine</span> <span class=\"w t3\" data-w=\"prochain\">prochaine</span>, <span class=\"w t4\" data-w=\"espérer\">j'espère</span>.","<span class=\"w t1\" data-w=\"oui\">Oui</span>, <span class=\"w t1\" data-w=\"à\">à</span> <span class=\"w t3\" data-w=\"bientôt\">bientôt</span>. <span class=\"w t4\" data-w=\"oublier\">N'oublie</span> <span class=\"w t1\" data-w=\"pas\">pas</span> <span class=\"w t1\" data-w=\"de\">de</span> <span class=\"w t4\" data-w=\"envoyer\">m'envoyer</span> <span class=\"w t1\" data-w=\"une\">une</span> <span class=\"w t4\" data-w=\"carte\">carte</span> postale !","Promis ! Au revoir, <span class=\"w t1\" data-w=\"et\">et</span> <span class=\"w t1\" data-w=\"merci\">merci</span> <span class=\"w t1\" data-w=\"pour\">pour</span> <span class=\"w t3\" data-w=\"tout\">tout</span>.","Au revoir. Porte-toi <span class=\"w t1\" data-w=\"bien\">bien</span> !"],"group":"情景对话 · Conversations du quotidien","core":["aller","bien","bientôt","bon","carte","de","demain","déjà","départ","envoyer","espérer","est","et","heure","je","la","le","merci","oublier","oui","pas","pour","prendre","prochain","semaine","tout","train","une","voir","voyage","à","être"],"ntok":51}],"words":[["je","我",1,"","ch01",8],["tu","你",1,"","",0],["il","他",1,"","ch01",4],["elle","她",1,"","ch02",3],["nous","我们",1,"","ch05",1],["vous","您/你们",1,"","ch01",7],["ils","他们",1,"","",0],["elles","她们",1,"","ch04",1],["être","是",1,"","ch04",3],["avoir","有",1,"","ch03",3],["le","阳性定冠词",1,"m","ch03",5],["la","阴性定冠词",1,"f","ch02",6],["un","一个(阳)",1,"m","ch01",4],["une","一个(阴)",1,"f","ch03",4],["et","和",1,"","ch01",8],["est","是(三单)",1,"","ch01",9],["ce","这",1,"","ch07",2],["ne","不(否定)",1,"","ch07",1],["pas","不",1,"","ch07",3],["que","que/that",1,"","ch07",1],["de","的/从",1,"","ch01",6],["à","在/向",1,"","ch01",8],["en","在…里",1,"","",0],["pour","为了",1,"","ch06",2],["avec","和/用",1,"","ch05",1],["café","咖啡",1,"m","ch01",1],["eau","水",1,"f","ch01",1],["thé","茶",1,"m","ch01",1],["bon","好的(阳)",1,"m","ch02",3],["bien","好",1,"","ch01",7],["maison","房子",1,"f","",0],["jour","天/日",1,"m","",0],["temps","时间/天气",1,"m","",0],["aller","去",1,"","ch10",1],["faire","做",1,"","ch09",1],["parler","说/讲",1,"","ch08",1],["voir","看见",1,"","ch10",1],["venir","来",1,"","",0],["vouloir","想",1,"","ch01",4],["pouvoir","能",1,"","ch09",1],["devoir","应该",1,"","",0],["savoir","知道",1,"","",0],["manger","吃",1,"","",0],["boire","喝",1,"","",0],["comment","怎样",1,"","",0],["oui","是",1,"","ch02",7],["non","不",1,"","ch01",2],["merci","谢谢",1,"","ch01",9],["bonjour","你好/早安",1,"","ch01",5],["madame","夫人/女士",2,"f","ch04",1],["monsieur","先生",2,"m","ch01",7],["mademoiselle","小姐",2,"f","ch09",1],["salut","你好(熟人)",2,"","",0],["au revoir","再见",2,"","",0],["merci beaucoup","非常感谢",2,"","",0],["s'il vous plaît","请",2,"","",0],["excusez-moi","抱歉",2,"","ch02",1],["pardon","对不起",2,"","",0],["comment ça va","你好吗",2,"","",0],["ça va","还好",2,"","",0],["ici","这里",2,"","ch02",2],["là","那里",2,"","ch02",2],["où","哪里",2,"","ch02",2],["quand","何时",2,"","",0],["pourquoi","为什么",2,"","",0],["combien","多少",2,"","ch04",1],["quel","哪个(阳)",2,"m","",0],["qui","谁",2,"","",0],["nom","名字",2,"m","ch03",1],["prénom","名",2,"m","",0],["ami","朋友(阳)",2,"m","",0],["amie","朋友(阴)",2,"f","",0],["famille","家庭",2,"f","ch05",1],["père","父亲",2,"m","ch05",1],["mère","母亲",2,"f","ch05",1],["frère","兄弟",2,"m","ch05",1],["sœur","姐妹",2,"f","",0],["fils","儿子",2,"m","ch05",1],["fille","女儿/女孩",2,"f","ch05",1],["enfant","孩子",2,"m","",0],["homme","男人",2,"m","",0],["femme","女人",2,"f","",0],["personne","人",2,"f","",0],["travail","工作",2,"m","ch08",1],["école","学校",2,"f","",0],["ville","城市",2,"f","",0],["pays","国家",2,"m","",0],["monde","世界",2,"m","",0],["rue","街道",2,"f","ch02",1],["place","广场/地方",2,"f","ch02",1],["gare","车站",2,"f","",0],["aéroport","机场",2,"m","",0],["hôtel","酒店",2,"m","",0],["restaurant","餐厅",2,"m","",0],["magasin","商店",2,"m","",0],["marché","市场",2,"m","ch04",1],["boulangerie","面包店",2,"f","",0],["argent","钱",2,"m","",0],["euro","欧元",2,"m","ch01",2],["prix","价格",2,"m","",0],["livre","书",2,"m","",0],["stylo","钢笔",2,"m","",0],["téléphone","电话",2,"m","",0],["ordinateur","电脑",2,"m","",0],["voiture","汽车",2,"f","",0],["vélo","自行车",2,"m","",0],["train","火车",2,"m","ch10",1],["métro","地铁",2,"m","ch02",1],["bus","公交",2,"m","",0],["avion","飞机",2,"m","",0],["porte","门",2,"f","",0],["fenêtre","窗户",2,"f","ch06",1],["table","桌子",2,"f","ch06",1],["chaise","椅子",2,"f","",0],["lit","床",2,"m","",0],["chambre","房间/卧室",2,"f","ch03",1],["cuisine","厨房",2,"f","",0],["jardin","花园",2,"m","",0],["pain","面包",2,"m","",0],["fromage","奶酪",2,"m","",0],["viande","肉",2,"f","",0],["poisson","鱼",2,"m","ch06",1],["œuf","蛋",2,"m","",0],["lait","牛奶",2,"m","",0],["sucre","糖",2,"m","",0],["sel","盐",2,"m","",0],["fruit","水果",2,"m","",0],["légume","蔬菜",2,"m","",0],["pomme","苹果",2,"f","ch04",1],["banane","香蕉",2,"f","",0],["orange","橙子",2,"f","",0],["tomate","番茄",2,"f","ch04",1],["frites","薯条",2,"f","",0],["vin","葡萄酒",2,"m","",0],["bière","啤酒",2,"f","",0],["repas","餐",2,"m","",0],["petit-déjeuner","早餐",2,"m","ch03",1],["déjeuner","午餐",2,"m","",0],["dîner","晚餐",2,"m","",0],["menu","菜单",2,"m","ch06",1],["assiette","盘子",2,"f","",0],["verre","杯子",2,"m","",0],["couteau","刀",2,"m","",0],["fourchette","叉子",2,"f","",0],["cuillère","勺",2,"f","",0],["grand","大的(阳)",2,"m","ch05",1],["petit","小的(阳)",2,"m","",0],["beau","美丽的(阳)",2,"m","",0],["joli","漂亮的(阳)",2,"m","ch09",1],["nouveau","新的(阳)",2,"m","",0],["vieux","老的(阳)",2,"m","",0],["jeune","年轻的",2,"","",0],["mauvais","坏的(阳)",2,"m","",0],["chaud","热的(阳)",2,"m","",0],["froid","冷的(阳)",2,"m","",0],["cher","贵的(阳)",2,"m","ch04",1],["bon marché","便宜的",2,"","",0],["propre","干净的",2,"","",0],["sale","脏的",2,"","",0],["plein","满的",2,"","",0],["vide","空的",2,"","",0],["content","高兴的(阳)",2,"m","ch05",1],["triste","伤心的",2,"","",0],["fatigué","累的(阳)",2,"m","",0],["malade","生病的",2,"","",0],["libre","自由的/有空的",2,"","",0],["occupé","忙碌的(阳)",2,"m","",0],["facile","容易的",2,"","",0],["difficile","困难的",2,"","",0],["rouge","红色的",2,"","",0],["bleu","蓝色的(阳)",2,"m","ch09",1],["vert","绿色的(阳)",2,"m","",0],["noir","黑色的(阳)",2,"m","",0],["blanc","白色的(阳)",2,"m","",0],["jaune","黄色的",2,"","",0],["gris","灰色的(阳)",2,"m","",0],["couleur","颜色",2,"f","ch09",1],["prendre","拿/吃",2,"","ch07",3],["mettre","放/穿",2,"","",0],["donner","给",2,"","ch08",1],["acheter","买",2,"","",0],["vendre","卖",2,"","",0],["demander","问/请求",2,"","",0],["répondre","回答",2,"","",0],["comprendre","理解",2,"","",0],["apprendre","学习",2,"","",0],["attendre","等",2,"","",0],["chercher","寻找",2,"","ch09",1],["trouver","找到",2,"","",0],["penser","想/认为",2,"","",0],["aimer","爱/喜欢",2,"","",0],["détester","讨厌",2,"","",0],["voyager","旅行",2,"","",0],["habiter","居住",2,"","ch05",1],["travailler","工作",2,"","",0],["étudier","学习",2,"","",0],["commencer","开始",2,"","",0],["finir","完成",2,"","",0],["choisir","选择",2,"","",0],["ouvrir","打开",2,"","",0],["fermer","关闭",2,"","",0],["entrer","进入",2,"","",0],["sortir","出去",2,"","",0],["partir","离开",2,"","",0],["arriver","到达",2,"","",0],["rester","停留",2,"","",0],["rentrer","回",2,"","",0],["monter","上",2,"","",0],["descendre","下",2,"","",0],["passer","经过/度过",2,"","",0],["rendre","归还",2,"","",0],["aider","帮助",2,"","",0],["appeler","叫/打电话",2,"","ch05",1],["écouter","听",2,"","",0],["regarder","看",2,"","",0],["lire","读",2,"","",0],["écrire","写",2,"","",0],["dormir","睡",2,"","",0],["vivre","生活",2,"","",0],["connaître","认识/知道",2,"","",0],["croire","相信",2,"","",0],["falloir","必须(il faut)",2,"","ch07",1],["pleuvoir","下雨",2,"","",0],["matin","早晨",3,"m","",0],["soir","晚上",3,"m","ch08",1],["midi","中午",3,"m","",0],["minuit","午夜",3,"m","",0],["heure","小时",3,"f","ch03",2],["journée","一天",3,"f","",0],["semaine","周",3,"f","ch10",1],["mois","月",3,"m","",0],["année","年",3,"f","",0],["aujourd'hui","今天",3,"","ch04",1],["hier","昨天",3,"","",0],["demain","明天",3,"","ch10",1],["maintenant","现在",3,"","",0],["tôt","早",3,"","",0],["tard","晚",3,"","",0],["souvent","经常",3,"","",0],["rarement","很少",3,"","",0],["jamais","从不",3,"","",0],["déjà","已经",3,"","ch10",1],["encore","再",3,"","",0],["toujours","总是",3,"","",0],["beaucoup","很多",3,"","ch02",3],["peu","少",3,"","",0],["trop","太多",3,"","",0],["assez","足够",3,"","",0],["très","很",3,"","ch01",6],["plus","更多",3,"","",0],["moins","更少",3,"","",0],["aussi","也",3,"","",0],["donc","所以",3,"","",0],["mais","但是",3,"","",0],["ou","或者",3,"","",0],["parce que","因为",3,"","",0],["si","如果",3,"","",0],["alors","那么",3,"","",0],["numéro","号码",3,"m","ch03",1],["adresse","地址",3,"f","",0],["téléphone portable","手机",3,"m","",0],["e-mail","电子邮件",3,"m","",0],["lettre","信",3,"f","",0],["message","消息",3,"m","ch08",1],["page","页",3,"f","",0],["site","网站",3,"m","",0],["internet","网络",3,"m","",0],["photo","照片",3,"f","",0],["image","图像",3,"f","",0],["musique","音乐",3,"f","",0],["film","电影",3,"m","",0],["chanson","歌",3,"f","",0],["histoire","故事",3,"f","",0],["jeu","游戏",3,"m","",0],["sport","运动",3,"m","",0],["football","足球",3,"m","",0],["piscine","泳池",3,"f","",0],["plage","海滩",3,"f","",0],["montagne","山",3,"f","",0],["rivière","河",3,"f","",0],["lac","湖",3,"m","",0],["forêt","森林",3,"f","",0],["ciel","天空",3,"m","",0],["soleil","太阳",3,"m","",0],["lune","月亮",3,"f","",0],["étoile","星星",3,"f","",0],["pluie","雨",3,"f","",0],["neige","雪",3,"f","",0],["vent","风",3,"m","",0],["météo","天气",3,"f","",0],["saison","季节",3,"f","",0],["printemps","春天",3,"m","",0],["été","夏天",3,"m","",0],["automne","秋天",3,"m","",0],["hiver","冬天",3,"m","",0],["chapeau","帽子",3,"m","",0],["chemise","衬衫",3,"f","",0],["robe","连衣裙",3,"f","ch09",1],["pantalon","裤子",3,"m","",0],["veste","外套",3,"f","",0],["chaussure","鞋",3,"f","",0],["manteau","大衣",3,"m","",0],["pull","毛衣",3,"m","",0],["tête","头",3,"f","ch07",1],["main","手",3,"f","",0],["bras","手臂",3,"m","",0],["jambe","腿",3,"f","",0],["pied","脚",3,"m","",0],["œil","眼睛",3,"m","",0],["oreille","耳朵",3,"f","",0],["bouche","嘴",3,"f","",0],["dent","牙",3,"f","",0],["doigt","手指",3,"m","",0],["cœur","心",3,"m","",0],["corps","身体",3,"m","",0],["médecin","医生",3,"m","",0],["hôpital","医院",3,"m","",0],["pharmacie","药店",3,"f","",0],["ordonnance","处方",3,"f","ch07",1],["médicament","药",3,"m","ch07",1],["maladie","病",3,"f","",0],["douleur","疼痛",3,"f","",0],["toux","咳嗽",3,"f","",0],["fièvre","发烧",3,"f","ch07",1],["santé","健康",3,"f","",0],["docteur","医生(阳)",3,"m","ch07",1],["infirmier","护士(阳)",3,"m","",0],["mal","疼/坏",3,"","ch07",1],["mieux","更好",3,"","",0],["guéri","痊愈的",3,"","",0],["gauche","左边",4,"f","ch02",1],["droite","右边",4,"f","",0],["tout droit","直走",4,"","",0],["près","靠近",4,"","ch02",2],["loin","远",4,"","",0],["devant","在…前",4,"","",0],["derrière","在…后",4,"","",0],["entre","在…之间",4,"","",0],["sous","在…下",4,"","",0],["sur","在…上",4,"","",0],["dans","在…里",4,"","ch09",1],["hors de","在…外",4,"","",0],["carte","地图/卡片",4,"f","ch09",2],["plan","平面图",4,"m","",0],["direction","方向",4,"f","",0],["itinéraire","路线",4,"m","",0],["arrêt","站/停",4,"m","",0],["station","车站",4,"f","ch02",1],["billet","票",4,"m","",0],["guichet","售票处",4,"m","",0],["contrôle","检查",4,"m","",0],["composteur","检票机",4,"m","",0],["siège","座位",4,"m","",0],["couloir","走廊",4,"m","",0],["quai","站台",4,"m","",0],["valise","行李箱",4,"f","",0],["sac","包",4,"m","ch09",1],["passeport","护照",4,"m","",0],["visa","签证",4,"m","",0],["réservation","预订",4,"f","ch03",2],["réception","前台",4,"f","",0],["clé","钥匙",4,"f","ch03",1],["ascenseur","电梯",4,"m","",0],["étage","楼层",4,"m","ch03",1],["serviette","毛巾",4,"f","",0],["douche","淋浴",4,"f","",0],["réveil","闹钟",4,"m","",0],["réserver","预订",4,"","",0],["commander","点餐/命令",4,"","",0],["goûter","品尝",4,"","",0],["servir","服务",4,"","",0],["apporter","带来",4,"","",0],["emporter","带走",4,"","",0],["payer","支付",4,"","ch09",1],["compter","数",4,"","",0],["monnaie","零钱",4,"f","",0],["facture","账单",4,"f","",0],["client","顾客(阳)",4,"m","",0],["vendeur","售货员(阳)",4,"m","",0],["solde","折扣",4,"m","",0],["taille","尺码",4,"f","ch09",1],["essayer","试",4,"","ch09",1],["couper","剪/切",4,"","",0],["laver","洗",4,"","",0],["sécher","晾干",4,"","",0],["repasser","熨",4,"","",0],["balayer","扫",4,"","",0],["cuisiner","做饭",4,"","",0],["féliciter","祝贺",4,"","",0],["inviter","邀请",4,"","",0],["recevoir","收到",4,"","",0],["envoyer","发送",4,"","ch10",1],["poster","寄",4,"","",0],["prêter","借出",4,"","",0],["emprunter","借入",4,"","",0],["partager","分享",4,"","",0],["offrir","提供/送",4,"","",0],["préférer","更喜欢",4,"","",0],["décider","决定",4,"","",0],["espérer","希望",4,"","ch10",1],["réaliser","实现",4,"","",0],["vérifier","核实",4,"","",0],["proposer","提议",4,"","",0],["accepter","接受",4,"","",0],["refuser","拒绝",4,"","",0],["expliquer","解释",4,"","",0],["montrer","展示",4,"","",0],["prouver","证明",4,"","",0],["indiquer","指示",4,"","",0],["signaler","报告",4,"","",0],["prévenir","通知",4,"","",0],["avertir","警告",4,"","",0],["conseiller","建议",4,"","",0],["renseigner","提供信息",4,"","",0],["renseignement","信息",4,"m","",0],["information","信息",4,"f","",0],["nouvelle","新闻(阴)",4,"f","",0],["actualité","时事",4,"f","",0],["journal","报纸",4,"m","",0],["radio","广播",4,"f","",0],["télé","电视",4,"f","",0],["documentaire","纪录片",4,"m","",0],["émission","节目",4,"f","",0],["série","连续剧",4,"f","",0],["acteur","演员(阳)",4,"m","",0],["actrice","演员(阴)",4,"f","",0],["scène","场景",4,"f","",0],["théâtre","剧院",4,"m","",0],["concert","音乐会",4,"m","",0],["exposition","展览",4,"f","",0],["musée","博物馆",4,"m","",0],["spectacle","演出",4,"m","",0],["fête","节日",4,"f","",0],["anniversaire","生日",4,"m","",0],["cadeau","礼物",4,"m","",0],["fleur","花",4,"f","",0],["bouquet","花束",4,"m","",0],["souvenir","纪念品",4,"m","",0],["drapeau","旗帜",4,"m","",0],["deux","二",2,"m","ch04",2],["tout","全部/都",3,"m","ch02",2],["droit","直的/右(阳)",4,"m","ch02",1],["après","在…之后",3,"","ch02",1],["belle","美丽的(阴)",2,"f","ch05",1],["sentir","感觉",3,"","ch07",1],["bonsoir","晚上好",2,"","ch03",2],["bientôt","不久",3,"","ch01",3],["prochain","下一个(阳)",3,"m","ch10",1],["coûter","花费",4,"","ch04",1],["tourner","转弯",4,"","ch02",1],["rappeler","回电话",4,"","ch08",1],["oublier","忘记",4,"","ch10",1],["tousser","咳嗽",4,"","ch07",1],["reposer","休息",4,"","",0],["fort","强的(阳)",3,"m","ch07",1],["parfait","完美的(阳)",3,"m","ch09",1],["appareil","设备/话筒",3,"m","ch08",1],["gorge","喉咙",3,"f","ch07",1],["salade","沙拉",2,"f","ch06",1],["caisse","收银台",4,"f","ch09",1],["départ","出发",4,"m","ch10",1],["voyage","旅行",2,"m","ch02",2],["entrée","前菜/入口",2,"f","ch06",1],["bonne","好的(阴)",2,"f","ch03",2],["avant","在…之前",0,"","",0]]};
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const TIER_NAME = {1:"第 1 级 · 最高频核心",2:"第 2 级 · 高频",3:"第 3 级 · 次高频",4:"第 4 级 · 常用",5:"拓展词汇",0:"对话词汇"};
+const PROG_KEY = "fr_logic_progress_v1";
+
+function getProgress(){ try{ return JSON.parse(localStorage.getItem(PROG_KEY)||"[]"); }catch(e){ return []; } }
+function setProgress(a){ localStorage.setItem(PROG_KEY, JSON.stringify(a)); }
+
+const WORDS_MAP = {};
+DATA.words.forEach(r=>{ WORDS_MAP[r[0].toLowerCase()] = r; });
+Object.keys(DATA.extra).forEach(w=>{ if(!WORDS_MAP[w.toLowerCase()]) WORDS_MAP[w.toLowerCase()] = [w, DATA.extra[w], 0, ""]; });
+
+function renderStats(){
+  const s = DATA.stats;
+  $("#statChips").innerHTML = [
+    ["发音规则", s.phonRules+" 条"],["语法公式", s.grammarCards+" 张"],["核心高频词", s.words+" 个"],
+    ["情景对话", s.chapters+" 篇"],["对话词数", s.tokens.toLocaleString()+" 词"],
+    ["对话覆盖核心词", s.covered+" / "+s.coreVocab+"（"+s.coveredPct+"%）"]
+  ].map(c=>'<span class="chip">'+c[0]+' <b>'+c[1]+'</b></span>').join("");
+}
+
+/* ---------- nav ---------- */
+const NAV = [["method","方法 · 三套系统","为什么法语可以不靠背"],["phonetics","发音逻辑","~"+DATA.stats.phonRules+" 条拼读规则"],["grammar","语法公式",DATA.stats.grammarCards+" 张可推导卡片"],["story","情景对话",DATA.stats.chapters+" 篇原创 · 点词即查"],["words","高频词表",DATA.stats.words+" 词 · 完整参考"]];
+function renderNav(){
+  $("#nav").innerHTML = NAV.map(n=>'<button data-s="'+n[0]+'">'+n[1]+'<small>'+n[2]+'</small></button>').join("");
+  $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.s));
+}
+function show(id){
+  $$("section").forEach(s=>s.classList.remove("on"));
+  $("#sec-"+id).classList.add("on");
+  $$("#nav button").forEach(b=>b.classList.toggle("on", b.dataset.s===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- phonetics ---------- */
+let phFilter = {q:""};
+function renderPhonetics(){
+  const q = phFilter.q.trim().toLowerCase();
+  let html = ""; let total = 0;
+  DATA.phonetics.forEach(cat=>{
+    const rules = cat.rules.filter(r=>{
+      if(!q) return true;
+      const hay = (r.name+" "+r.rule+" "+r.ex.map(e=>e.fr+" "+e.zh+" "+(e.ipa||"")+" "+(e.note||"")).join(" ")).toLowerCase();
+      return hay.includes(q);
+    });
+    if(!rules.length) return;
+    html += '<h3 style="margin-top:18px">'+cat.cat+'</h3>';
+    rules.forEach(r=>{
+      total++;
+      html += '<div class="root-card" style="margin-bottom:12px"><div class="rh"><span class="rt">'+r.name+'</span></div>'+
+        '<p class="muted" style="margin:6px 0 8px">'+r.rule+'</p>'+
+        '<table class="verbs"><thead><tr><th style="width:140px">拼写 / 词</th><th style="width:130px">读音提示</th><th style="width:100px">含义</th><th>说明</th></tr></thead><tbody>'+
+        r.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td class="h">'+(e.ipa||"")+'</td><td>'+e.zh+'</td><td class="h">'+(e.note||"")+'</td></tr>').join("")+
+        '</tbody></table></div>';
+    });
+  });
+  $("#phList").innerHTML = html || '<p class="muted">没有匹配的规则。</p>';
+  $("#phCount").textContent = total+" 条规则";
+}
+
+/* ---------- grammar ---------- */
+let gFilter = {type:"all"};
+function grammarCards(){
+  const G = DATA.grammar; const cards = [];
+  if(gFilter.type==="all"||gFilter.type==="verb"){
+    G.groups.forEach(g=>{
+      cards.push({type:"verb", title:"规则动词 · "+g.pattern+"（"+g.model+"）", body:
+        '<p class="muted" style="margin-bottom:8px">'+g.zh+'</p>'+
+        '<table class="verbs"><tbody>'+g.present.map((p,i)=>'<tr><td class="v">'+["je","tu","il / elle","nous","vous","ils / elles"][i]+'</td><td>'+p+'</td></tr>').join("")+'</tbody></table>'+
+        (g.note?'<p class="muted" style="margin-top:8px">'+g.note+'</p>':'')});
+    });
+    G.irregulars.forEach(v=>{
+      cards.push({type:"verb", title:"不规则动词 · "+v.verb+"（"+v.zh+"）", body:
+        '<table class="verbs"><thead><tr><th>现在时</th><th>复合过去时</th><th>未完成过去时</th><th>简单将来时</th></tr></thead><tbody>'+
+        [0,1,2,3,4,5].map(i=>'<tr><td class="v">'+v.present[i]+'</td><td>'+v.passe[i]+'</td><td>'+v.imparfait[i]+'</td><td>'+v.futur[i]+'</td></tr>').join("")+
+        '</tbody></table>'});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="tense"){
+    G.tenses.forEach(t=>{
+      cards.push({type:"tense", title:t.name, body:'<div class="formula">'+t.build+'</div><table class="verbs"><tbody>'+
+        t.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="gender"){
+    G.gender.forEach(g=>{
+      cards.push({type:"gender", title:"阴阳性 · "+g.rule, body:'<table class="verbs"><tbody>'+
+        g.ex.map(e=>'<tr><td class="v">'+e.w+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'+
+        (g.note?'<p class="muted" style="margin-top:6px">'+g.note+'</p>':'')});
+    });
+  }
+  if(gFilter.type==="all"||gFilter.type==="struct"){
+    G.struct.forEach(s=>{
+      cards.push({type:"struct", title:s.name, body:'<div class="formula">'+s.pattern+'</div><table class="verbs"><tbody>'+
+        s.ex.map(e=>'<tr><td class="v">'+e.fr+'</td><td>'+e.zh+'</td></tr>').join("")+'</tbody></table>'});
+    });
+  }
+  return cards;
+}
+function renderGrammar(){
+  const cards = grammarCards();
+  $("#grammarCount").textContent = cards.length+" 张卡片";
+  $("#grammarList").innerHTML = cards.map(c=>'<div class="root-card" data-type="'+c.type+'" style="margin-bottom:12px"><div class="rh"><span class="rt">'+c.title+'</span></div>'+c.body+'</div>').join("");
+}
+
+/* ---------- story ---------- */
+let curCh = 0;
+function renderChapterList(){
+  const prog = getProgress();
+  let html = ""; let lastGroup = "";
+  DATA.chapters.forEach((c,i)=>{
+    if(c.group!==lastGroup){ html += '<div class="ch-group">'+c.group+'</div>'; lastGroup = c.group; }
+    const rd = prog.includes(c.id) ? '<span class="rd">✓ 已读</span>' : "";
+    html += '<button class="ch-item" data-i="'+i+'"><span class="t">'+(i+1)+'. '+c.title+'</span>'+rd+'<div class="m">'+c.ntok+' 词 · 核心词 '+c.core.length+'</div></button>';
+  });
+  $("#chList").innerHTML = html;
+  $$("#chList .ch-item").forEach(b=>b.onclick=()=>openChapter(+b.dataset.i));
+}
+function openChapter(i){
+  curCh = i;
+  const c = DATA.chapters[i];
+  const prog = getProgress();
+  const done = prog.includes(c.id);
+  $("#reader").innerHTML =
+    '<h2>'+(i+1)+'. '+c.title+'</h2>'+
+    '<div class="intro">'+c.intro+'</div>'+
+    c.paras.map(p=>'<p class="story">'+p+'</p>').join("")+
+    '<div class="legend">'+
+      '<span><span class="dot" style="background:#185FA5"></span>第 1 级</span>'+
+      '<span><span class="dot" style="background:#0F6E56"></span>第 2 级</span>'+
+      '<span><span class="dot" style="background:#854F0B"></span>第 3 级</span>'+
+      '<span><span class="dot" style="background:#5F5E5A"></span>第 4 级</span>'+
+      '<span><span class="dot" style="background:#B4B2A9"></span>对话词</span>'+
+      '<span style="margin-left:auto">点击带下划线的单词查看释义与词性</span>'+
+    '</div>'+
+    '<div class="vocab"><h3 style="margin:0">本篇核心词（'+c.core.length+'）</h3><div class="vg">'+
+      c.core.map(w=>{ const r=WORDS_MAP[w.toLowerCase()]; const g=r&&r[3]?(' '+r[3]):''; return '<span class="vchip t'+tierOf(w)+g.trim()+'" data-w="'+w+'">'+w+'</span>'; }).join("")+
+    '</div></div>'+
+    '<div class="nav">'+
+      '<button class="btn" id="prevCh" '+(i===0?"disabled":"")+'>← 上一篇</button>'+
+      '<button class="btn '+(done?"done":"primary")+'" id="markCh">'+(done?"✓ 已读完（点击取消）":"标记读完本篇")+'</button>'+
+      '<button class="btn" id="nextCh" '+(i===DATA.chapters.length-1?"disabled":"")+'>下一篇 →</button>'+
+    '</div>';
+  $$("#reader .w, #reader .vchip").forEach(el=>el.onclick=e=>{ e.stopPropagation(); showPop(el, e); });
+  const mk = $("#markCh");
+  if(mk) mk.onclick=()=>{
+    let p = getProgress();
+    if(p.includes(c.id)) p = p.filter(x=>x!==c.id); else p.push(c.id);
+    setProgress(p); renderProgress(); renderChapterList(); openChapter(i);
+  };
+  const pv = $("#prevCh"); if(pv) pv.onclick=()=>openChapter(i-1);
+  const nx = $("#nextCh"); if(nx) nx.onclick=()=>openChapter(i+1);
+  $$("#chList .ch-item").forEach(b=>b.classList.toggle("on", +b.dataset.i===i));
+  $("#reader").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function tierOf(w){
+  const r = WORDS_MAP[w.toLowerCase()];
+  return r ? (r[2]||0) : 5;
+}
+function renderProgress(){
+  const prog = getProgress();
+  const covered = new Set();
+  DATA.chapters.forEach(c=>{ if(prog.includes(c.id)) c.core.forEach(w=>covered.add(w)); });
+  const pct = DATA.stats.covered ? Math.round(covered.size/DATA.stats.covered*100) : 0;
+  const nohl = document.body.classList.contains("nohl");
+  $("#progCard").innerHTML =
+    '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13.5px">'+
+    '<span><b>阅读进度</b>　已读 <b>'+prog.length+'</b> / '+DATA.chapters.length+' 篇</span>'+
+    '<span><b>词汇解锁</b>　<b>'+covered.size+'</b> / '+DATA.stats.covered+' 个核心高频词（'+pct+'%）</span>'+
+    '<button class="btn" id="hlBtn" style="padding:3px 12px;font-size:12px">'+(nohl?"显示高亮":"隐藏高亮")+'</button></div>'+
+    '<div class="pbar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="legend" style="margin-top:10px"><span style="color:var(--tx3)">提示：先通读 10 篇对话，再回看发音与语法公式，效果最佳。遇到不懂的词先猜，再点开验证。</span></div>';
+  const hb = $("#hlBtn");
+  if(hb) hb.onclick = ()=>{ document.body.classList.toggle("nohl"); renderProgress(); };
+}
+
+/* ---------- popover ---------- */
+function showPop(el, e){
+  const w = el.dataset.w;
+  if(!w) return;
+  const row = WORDS_MAP[w.toLowerCase()];
+  let tier = row ? row[2] : 0;
+  let g = row ? row[1] : "";
+  let gender = row ? row[3] : "";
+  let html = '<div class="pw">'+w+'</div>'+
+    '<div class="pt">'+(TIER_NAME[tier]||"")+(gender?(' · '+gender.toUpperCase()):'')+'</div>'+
+    '<div class="pg">'+(g||"（未收录释义）")+'</div>';
+  const pop = $("#pop");
+  pop.innerHTML = html;
+  pop.style.display = "block";
+  const x = Math.min(e.clientX+12, window.innerWidth-310);
+  const y = Math.min(e.clientY+14, window.innerHeight-160);
+  pop.style.left = x+"px"; pop.style.top = y+"px";
+}
+document.addEventListener("click", e=>{
+  const pop = $("#pop");
+  if(pop && !pop.contains(e.target) && !e.target.classList.contains("w") && !e.target.classList.contains("vchip")) pop.style.display="none";
+});
+
+/* ---------- words ---------- */
+let wordFilter = {q:"", t:0, story:false};
+let wordLimit = 800;
+function renderWords(){
+  const q = wordFilter.q.trim().toLowerCase();
+  const list = DATA.words.filter(r=>{
+    if(wordFilter.t && r[2]!==wordFilter.t) return false;
+    if(wordFilter.story && !r[4]) return false;
+    if(!q) return true;
+    return r[0].toLowerCase().includes(q) || (r[1]||"").toLowerCase().includes(q);
+  });
+  $("#wordCount").textContent = list.length+" 个";
+  const shown = list.slice(0, wordLimit);
+  $("#wordBody").innerHTML = shown.map(r=>{
+    const sb = r[4] ? '<span class="sbadge" data-ch="'+r[4]+'">对话 '+(r[5]>1?'+'+(r[5]-1):'')+'</span>' : '<span style="color:var(--tx3);font-size:11.5px">词表独有</span>';
+    const gd = r[3] ? '<span class="gender '+r[3]+'">'+r[3].toUpperCase()+'</span>' : '';
+    return '<tr><td class="ww">'+r[0]+'</td><td>'+gd+'</td><td><span class="tier t'+r[2]+'">T'+r[2]+'</span></td><td class="wg">'+r[1]+'</td><td>'+sb+'</td></tr>';
+  }).join("");
+  const more = list.length > shown.length ? '<tr><td colspan="5" style="text-align:center;padding:14px"><button class="btn" id="loadMore">显示更多（还有 '+(list.length-shown.length)+' 个）</button></td></tr>' : "";
+  $("#wordBody").innerHTML += more;
+  const lm = $("#loadMore");
+  if(lm) lm.onclick = ()=>{ wordLimit += 800; renderWords(); };
+  $$("#wordBody .sbadge").forEach(b=>b.onclick=()=>{
+    const i = DATA.chapters.findIndex(c=>c.id===b.dataset.ch);
+    if(i>=0){ show("story"); openChapter(i); }
+  });
+}
+
+/* ---------- init ---------- */
+renderStats(); renderNav(); renderPhonetics(); renderGrammar(); renderChapterList(); openChapter(0); renderProgress(); renderWords();
+$("#phSearch").oninput = e=>{ phFilter.q = e.target.value; renderPhonetics(); };
+$$("#sec-grammar .fchip[data-g]").forEach(c=>c.onclick=()=>{
+  $$("#sec-grammar .fchip[data-g]").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); gFilter.type = c.dataset.g; renderGrammar();
+});
+$("#wordSearch").oninput = e=>{ wordFilter.q = e.target.value; wordLimit = 800; renderWords(); };
+$$("#sec-words .fchip[data-t]").forEach(c=>{
+  c.onclick=()=>{
+    $$("#sec-words .fchip[data-t]").forEach(x=>x.classList.remove("on"));
+    c.classList.add("on"); wordFilter.t = +c.dataset.t; wordLimit = 800; renderWords();
+  };
+});
+$("#onlyStory").onclick = ()=>{
+  wordFilter.story = !wordFilter.story;
+  $("#onlyStory").classList.toggle("on", wordFilter.story);
+  wordLimit = 800; renderWords();
+};
+</script>
+</body>
+</html>
